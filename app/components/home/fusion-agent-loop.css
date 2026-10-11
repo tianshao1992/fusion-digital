@@ -1,0 +1,31 @@
+.faIllustration { margin:42px auto 0; max-width:1120px; color:var(--color-ink); }
+.faSceneLabels { display:grid; grid-template-columns:1fr .72fr 1fr; align-items:center; gap:20px; text-align:center; position:relative; z-index:1; }
+.faSceneLabel > span { color:var(--color-ink-muted); font-size:12px; letter-spacing:.1em; }
+.faSceneLabel h3 { margin:8px 0 6px; font-size:clamp(24px,2.3vw,36px); font-weight:500; letter-spacing:-.04em; }
+.faSceneLabel p { margin:0; color:var(--color-ink-muted); font-size:13px; line-height:1.7; }
+.faExchange { display:flex; flex-direction:column; gap:9px; color:var(--color-info-strong); font-size:12px; }
+.faExchange > span { display:flex; align-items:center; justify-content:center; gap:12px; }
+.faExchange > span:first-child { color:var(--color-accent-strong); }
+.faExchange b { font:400 25px/1 Arial,sans-serif; }
+.faSceneImage { display:block; width:100%; height:auto; aspect-ratio:2.15; object-fit:cover; object-position:center; margin:4px 0 0; }
+.faEvolution { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:10px 16px; padding:14px 0 20px; color:var(--color-ink-muted); font-size:14px; }
+.faEvolution > span:first-child { font-size:28px; line-height:1; color:var(--color-accent-strong); }
+.faEvolution strong { font-size:13px; color:var(--color-accent-strong); font-weight:500; letter-spacing:.07em; }
+.faVersion { font:500 21px/1.4 Georgia,serif; color:var(--color-info-strong); }
+.faScope { display:flex; align-items:baseline; justify-content:space-between; gap:20px; padding-top:14px; border-top:1px solid var(--color-border); font-size:11px; color:var(--color-ink-muted); }
+.faScope details { max-width:600px; text-align:right; }
+.faScope summary { cursor:pointer; }
+.faScope details p { text-align:left; line-height:1.85; font-size:14px; }
+@media(max-width:800px) {
+  .faIllustration { margin-top:30px; }
+  .faSceneLabels { grid-template-columns:1fr 1fr; gap:14px; }
+  .faSceneLabel > span { font-size:10px; letter-spacing:.03em; }
+  .faSceneLabel h3 { font-size:clamp(20px,4.2vw,28px); }
+  .faSceneLabel p { font-size:11px; }
+  .faExchange { grid-column:1/-1; grid-row:2; flex-direction:row; justify-content:center; gap:10px 24px; flex-wrap:wrap; font-size:11px; }
+  .faExchange b { font-size:20px; }
+  .faSceneImage { aspect-ratio:3/2; margin:0; }
+  .faEvolution { font-size:12px; gap:8px 11px; padding-top:0; }
+  .faVersion { font-size:18px; }
+  .faScope { align-items:flex-start; font-size:10px; }
+}

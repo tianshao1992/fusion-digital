@@ -2,6 +2,7 @@ import PlasmaTrajectories from './PlasmaTrajectories';
 import StoryProgress from './StoryProgress';
 import StoryControlTimeline from './StoryControlTimeline';
 import AgentLearningCycle from './AgentLearningCycle';
+import FusionAgentLoop from './FusionAgentLoop';
 import { LayerDiagram } from './ArchitectureVisuals';
 import PowerConversionMap from './PowerConversionMap';
 import { capabilities } from './home-content';
@@ -57,10 +58,8 @@ export default function FusionStory({ en }: { en: boolean }) {
 
     <section className="ssSection ssFuture" id="agent-future" data-story="5" aria-labelledby="future-heading">
       <Chapter number="06" label="THE NEXT POSSIBILITY" en={en}/>
-      <div className="ssFutureHeading"><h2 id="future-heading">{en ? <>Give agents a world<br/>where ideas <em>can be tested.</em></> : <>让智能体，<br/>拥有一个<em>可验证的试验场。</em></>}</h2><p>{en ? 'An agent proposes a question. A digital twin explores the possibilities. Experiments turn the answer into new knowledge.' : '智能体提出问题，数字孪生推演可能，真实实验让答案成为新的知识。'}</p></div>
-      <div className="ssFutureVisual"><div className="ssFutureBridge"><div><small>{en ? 'ASK BETTER QUESTIONS' : '提出更好的问题'}</small><strong>FusionEvolve</strong></div><span aria-hidden="true">×</span><div><small>{en ? 'TEST MORE POSSIBILITIES' : '检验更多的可能'}</small><strong>FusionDigital</strong></div></div>
-      <figure className="ssArt ssTwinArt"><img src="/images/story/agent-twin.png" width="1536" height="1024" loading="lazy" alt={en ? 'Concept illustration linking a physical device with its digital twin' : '实体装置与数字孪生对应关系的概念插画'}/><figcaption>{en ? 'PHYSICAL × DIGITAL · CONCEPT ILLUSTRATION' : '物理 × 数字 · 概念插画'}</figcaption></figure></div>
-      <ol className="ssFutureLoop">{(en ? ['Form a hypothesis', 'Run the twin', 'Compare evidence', 'Design an experiment', 'Learn & refine'] : ['提出假设', '调用孪生', '比较证据', '设计实验', '学习与迭代']).map((text, i) => <li key={text}><span>{String(i + 1).padStart(2, '0')}</span>{text}</li>)}</ol>
+      <div className="ssFutureHeading"><h2 id="future-heading">{en ? <>Give agents a world<br/>where ideas <em>can be tested.</em></> : <>让智能体，<br/>拥有一个<em>可验证的试验场。</em></>}</h2><p>{en ? 'An agent forms hypotheses, explores a virtual fusion environment and learns from evaluation.' : '智能体在虚拟聚变环境中提出假设、推演方案，并从评测反馈中学习。'}</p></div>
+      <FusionAgentLoop en={en}/>
       <div className="ssFutureActions"><a className="ssButton" href="/ai">{en ? 'Explore fusion AI' : '探索聚变人工智能'}</a><a className="ssUnderlink" href="mailto:liutianyuan@enn.cn">{en ? 'Start a conversation' : '与我们交流'}</a><small>{en ? 'Future direction · expert-guided experiments' : '未来方向 · 专家引导的实验探索'}</small></div>
       <div className="ssWorkspace" id="capabilities"><span>{en ? 'YOUR WORKSPACE' : '进入功能区'}</span><div>{capabilities.map(item => <a key={item.id} href={item.href}>{item.title[en ? 1 : 0]}</a>)}</div><a href="/explore">{en ? 'All research fields' : '全部研究领域'}</a></div>
       <footer className="ssFooter" id="about"><span>FusionDigital</span><span>{en ? 'ENN Fusion AI Team' : '新奥聚变人工智能团队'}</span><a href="mailto:liutianyuan@enn.cn">liutianyuan@enn.cn</a><a href="/platform">{en ? 'Platform' : '平台架构与接入'}</a></footer>

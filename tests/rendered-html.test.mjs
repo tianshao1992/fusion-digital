@@ -462,7 +462,7 @@ test('each homepage chapter includes a themed visual with truthful image scope',
   assert.equal(sections.length, 6);
   for (const section of sections) assert.match(section[0], /<svg\b|<img\b/, `chapter ${section[1]} needs a visual`);
   assert.doesNotMatch(html, /螺旋磁约束|高温等离子体|ssPlasmaLabels/);
-  for (const file of ['fusion-energy-source.png', 'power-conversion-atlas.png', 'electric-grid.png', 'agent-twin.png']) {
+  for (const file of ['fusion-energy-source.png', 'power-conversion-atlas.png', 'electric-grid.png', 'agent-modular-environment.png']) {
     assert.ok(html.includes(`/images/story/${file}`));
     assert.ok((await stat(new URL(`../public/images/story/${file}`, import.meta.url))).size > 1000);
   }
@@ -524,6 +524,33 @@ test('agent value chapter visualizes validation, exploration and conditional sel
   const styles = await readFile(new URL('../app/components/home/agent-learning-cycle.css', import.meta.url), 'utf8');
   for (const token of ['--color-ink', '--color-info-strong', '--color-accent-strong', '--color-surface']) assert.ok(styles.includes(`var(${token})`));
   assert.match(styles, /prefers-reduced-motion:reduce/);
+});
+
+test('future chapter illustrates an agent and virtual fusion environment without text panels', async () => {
+  for (const en of [false, true]) {
+    const response = await render('/', en ? { cookie: 'fusiondigital_locale=en' } : {});
+    const html = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    const section = html.match(/<section\b[^>]*id="agent-future"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(section);
+    assert.deepEqual([...section.matchAll(/data-actor="([^"]+)"/g)].map(m => m[1]), ['agent', 'virtual-environment']);
+    for (const relation of ['data-from="agent" data-to="virtual-environment"', 'data-from="virtual-environment" data-to="agent"']) assert.ok(section.includes(relation));
+    assert.match(section, /<img[^>]*class="faSceneImage"[^>]*src="\/images\/story\/agent-modular-environment\.png"[^>]*width="1536" height="1024"/);
+    assert.match(section, /模块化计算核心|modular computational core/);
+    assert.doesNotMatch(section, /计算脑|computational brain/);
+    assert.match(section, /聚变科研智能体|RESEARCH AGENT/);
+    assert.match(section, /虚拟聚变环境|VIRTUAL FUSION ENVIRONMENT/);
+    assert.match(section, /评测通过，再更新策略与工具|Refine strategies &amp; tools only after passing evaluation/);
+    assert.match(section, /AI 生成 · 协同概念示意|AI-GENERATED COLLABORATION CONCEPT/);
+    assert.match(section, /不代表已部署自主实验闭环|not a claim of a deployed autonomous loop/);
+    assert.match(section, /软件智能体的视觉隐喻|visual metaphor for a software agent/);
+    assert.doesNotMatch(section, /agent-twin\.png|ssFutureBridge|ssFutureLoop|faActor|faSteps|faContext|data-agent-step|exl50u-device\.jpg/);
+    assert.doesNotMatch(section, /<details\b[^>]*\sopen(?:[\s=>])/);
+    if (en) assert.doesNotMatch(section, /[\u4e00-\u9fff]/);
+  }
+  const css = await readFile(new URL('../app/components/home/fusion-agent-loop.css', import.meta.url), 'utf8');
+  for (const token of ['--color-ink', '--color-info-strong', '--color-accent-strong']) assert.ok(css.includes(`var(${token})`));
+  assert.match(css, /max-width:800px/);
+  assert.doesNotMatch(css, /animation:|@keyframes/);
 });
 
 test('homepage keeps scientific scope notes collapsed and presents confirmed rates in both languages', async () => {
