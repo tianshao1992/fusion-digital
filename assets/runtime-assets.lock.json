@@ -8,9 +8,9 @@
       "public/models/iter-high-detail-v1/",
       "public/models/exl50u-general-assembly-v1/*.glb"
     ],
-    "fileCount": 903,
-    "totalBytes": 397934454,
-    "treeSha256": "fd16a597dc471c0b9c72278553acfe723ed46fce9c6f579afec289e1cba4b702",
+    "fileCount": 912,
+    "totalBytes": 398758946,
+    "treeSha256": "bb0d21ef54fded5bd923d6d9a68535447a405e95437ee3c22f6f4773b7672626",
     "files": [
       {
         "path": "public/FusionDigital-technical-roadmap-2026-08-15.docx",
@@ -3816,6 +3816,51 @@
         "path": "public/globe.svg",
         "bytes": 1035,
         "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+      },
+      {
+        "path": "public/images/beijing-challenge/cam.webp",
+        "bytes": 143426,
+        "sha256": "b52391139158dd4355ede10516b58cba963ac78fd8ece792d257ab7667d7707c"
+      },
+      {
+        "path": "public/images/beijing-challenge/coupling.webp",
+        "bytes": 25736,
+        "sha256": "b8ea70d29718113944c06fefd19b401e4d8098c2d678f807e1ad93d99aea382d"
+      },
+      {
+        "path": "public/images/beijing-challenge/device.webp",
+        "bytes": 80306,
+        "sha256": "632fe6382ed79363355b03435c1e0f0d74d81244806457620f95d27894d3616b"
+      },
+      {
+        "path": "public/images/beijing-challenge/digital.webp",
+        "bytes": 87880,
+        "sha256": "6d9570bb563109e2eb85e976d717171c2a19df9d234b6c7aa30abac09be2a024"
+      },
+      {
+        "path": "public/images/beijing-challenge/eq.webp",
+        "bytes": 45316,
+        "sha256": "fca6a7e4ab05bc19c7c074248fb497f623edd0436f224c8e4b49bf3dd115743a"
+      },
+      {
+        "path": "public/images/beijing-challenge/hall.webp",
+        "bytes": 252456,
+        "sha256": "23b58aeea91bf909408cc42300a3f328e8347a2b1420215f766f5f60caf5bb6d"
+      },
+      {
+        "path": "public/images/beijing-challenge/loadchain.webp",
+        "bytes": 84102,
+        "sha256": "de04785f2501c95ac12e3501f70850a2491b51746b07209ea414ca2dd0c740fb"
+      },
+      {
+        "path": "public/images/beijing-challenge/model.webp",
+        "bytes": 14616,
+        "sha256": "fda401ddda8552b8edc9261064998e155901f55f07920421c5e62d69885856d7"
+      },
+      {
+        "path": "public/images/beijing-challenge/multiscale.webp",
+        "bytes": 90654,
+        "sha256": "dbefc43d50c1a6559036edadd1f9f52e0f142892ea4b3d04290053cd427fa485"
       },
       {
         "path": "public/images/exl50u-control-20261001.png",

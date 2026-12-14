@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北京 AI 与聚变挑战赛赛题规划</title>
+<meta name="description" content="北京 AI 与聚变挑战赛整体规划（讨论稿）：三道赛题、赛制、价值与筹办分工。">
+<link rel="icon" href="/fusiondigital-mark.png">
+<link rel="canonical" href="https://fusiondigital.club/beijing-challenge">
+<script>document.documentElement.setAttribute('data-view',/^#(?!home$|o-)[\w-]+$/.test(location.hash)?'detail':'home')</script>
+<style>
+:root{
+  /* 版式：一个文件两个视图。首页是五步简版，每步一屏左右；详细规划沿同样五步展开。三道赛题各用一种强调色（灰绿 / 赭石 / 雾蓝），示意图为内嵌 SVG */
+  --paper:#F2F4F5; --card:#FFFFFF; --ink:#2F4156; --body:#3B4856; --muted:#5F6B77; --line:#D5DBE0; --tint:#E7EBEE;
+  --sage:#6E8F76;  --sage-ink:#4A6B53;  --sage-tint:#E3ECE5;
+  --ochre:#A8874A; --ochre-ink:#7C632E; --ochre-tint:#F1EADB;
+  --haze:#557891;  --haze-ink:#3F617A;  --haze-tint:#E0E9EF;
+  --terra:#A9756A; --on-acc:#FFFFFF;
+  --display:Georgia,"Source Han Serif SC","Noto Serif SC","Songti SC","STZhongsong","SimSun",serif;
+  --text:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;
+  --acc:var(--haze); --acc-ink:var(--haze-ink); --acc-tint:var(--haze-tint);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#1A242F; --card:#243140; --ink:#F6F8FA; --body:#DCE2E7; --muted:#A3AFBA; --line:#3A4A5B; --tint:#22303D;
+    --sage:#7FA088;  --sage-ink:#A9C2AF;  --sage-tint:#27382F;
+    --ochre:#B89A60; --ochre-ink:#D2BE95; --ochre-tint:#393427;
+    --haze:#6C8FA8;  --haze-ink:#A3BACA;  --haze-tint:#263848;
+    --terra:#BD8C82; --on-acc:#14202A;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#1A242F; --card:#243140; --ink:#F6F8FA; --body:#DCE2E7; --muted:#A3AFBA; --line:#3A4A5B; --tint:#22303D;
+  --sage:#7FA088;  --sage-ink:#A9C2AF;  --sage-tint:#27382F;
+  --ochre:#B89A60; --ochre-ink:#D2BE95; --ochre-tint:#393427;
+  --haze:#6C8FA8;  --haze-ink:#A3BACA;  --haze-tint:#263848;
+  --terra:#BD8C82; --on-acc:#14202A;
+}
+.t1{--acc:var(--sage);  --acc-ink:var(--sage-ink);  --acc-tint:var(--sage-tint)}
+.t2{--acc:var(--ochre); --acc-ink:var(--ochre-ink); --acc-tint:var(--ochre-tint)}
+.t3{--acc:var(--haze);  --acc-ink:var(--haze-ink);  --acc-tint:var(--haze-tint)}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--body);font:16.5px/1.85 var(--text)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+section,.topic{scroll-margin-top:64px}
+.prose{max-width:41em;display:grid;gap:14px}
+figcaption{font-size:13.5px;line-height:1.65;color:var(--muted);margin-top:10px;max-width:46em}
+.scroller{overflow-x:auto}
+
+/* 视图切换 */
+html[data-view="home"] #detail,html[data-view="detail"] #home,
+html[data-view="home"] .nav-detail,html[data-view="detail"] .nav-home{display:none}
+
+/* 顶部导航 */
+.nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:52px}
+.nav > .wrap > b{font-family:var(--display);color:var(--ink);font-size:15px;white-space:nowrap}
+.seg{display:flex;flex:none;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg a{padding:4px 14px;font-size:14px;line-height:1.7;color:var(--muted);text-decoration:none;white-space:nowrap}
+.seg a[aria-current]{background:var(--ink);color:var(--paper)}
+.nav ul{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav ul a{display:block;padding:6px 9px;border-radius:6px;font-size:14px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav ul a:hover{background:var(--tint);color:var(--ink)}
+
+/* 首页首屏 */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center;padding:52px 0 44px}
+.eyebrow{font-size:13.5px;letter-spacing:.14em;color:var(--muted)}
+.hero h1{font-family:var(--display);font-size:clamp(34px,5.2vw,58px);line-height:1.2;margin:14px 0 18px;font-weight:700}
+.lead{font-size:19px;line-height:1.8;max-width:29em}
+.trio-stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border-top:2px solid var(--ink)}
+.trio-stat li{padding:14px 16px 0 0;font-size:14.5px;line-height:1.65}
+.trio-stat li + li{padding-left:16px;border-left:1px solid var(--line)}
+.trio-stat b{display:block;font-family:var(--display);font-size:24px;line-height:1.3;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-block;padding:9px 20px;border-radius:8px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-size:15px;font-weight:600;line-height:1.6}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn:hover{opacity:.86}
+.hero figure{min-width:0}
+.hero svg{display:block;width:100%;height:auto;color:var(--body)}
+
+/* 五步章节（首页与详细规划共用） */
+.hsec,.part{padding:54px 0;border-top:1px solid var(--line)}
+.step{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.18em;color:var(--muted);margin-bottom:12px}
+.step b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--display);font-size:15px;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center}
+.claim{font-family:var(--display);font-size:clamp(25px,3.3vw,36px);line-height:1.35;max-width:24em;margin-bottom:28px}
+.part .claim{font-size:clamp(23px,3vw,31px);margin-bottom:22px}
+.sub{font-family:var(--display);font-size:20px;color:var(--ink);margin:38px 0 14px}
+.part > .prose + *,.hsec > .prose + *{margin-top:28px}
+
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);margin-bottom:32px}
+.points li{padding:16px 24px 4px 0;font-size:15.5px;line-height:1.8}
+.points li + li{padding-left:24px;border-left:1px solid var(--line)}
+.points b{display:block;font-family:var(--display);font-size:22px;color:var(--ink);margin-bottom:4px}
+
+/* 研发链条图 */
+.chain{min-width:720px;display:grid;grid-template-columns:118px repeat(4,minmax(0,1fr));gap:8px;font-size:14px;line-height:1.5}
+.chain .rowlab{align-self:center;color:var(--muted);font-size:13px;line-height:1.5;padding-right:6px}
+.chain .stage{background:var(--ink);color:var(--paper);text-align:center;padding:9px 6px;font-weight:600;letter-spacing:.06em}
+.chain .stage.first{border-radius:6px 0 0 6px}
+.chain .stage.last{border-radius:0 6px 6px 0}
+.chain .cell{border:1px dashed var(--line);border-radius:6px;padding:9px 10px;display:grid;gap:6px;align-content:start;min-height:74px}
+.chain .cell.none{color:var(--muted);align-content:center;text-align:center}
+.pt{display:flex;gap:7px;align-items:baseline}
+.pt::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--muted);transform:translateY(-1px)}
+.pt small{color:var(--muted);font-size:12px;white-space:nowrap}
+.band{background:var(--acc-tint);border:1.5px solid var(--acc);border-radius:6px;padding:10px 12px}
+.band b{display:block;color:var(--acc-ink);font-size:13px;letter-spacing:.06em}
+.band strong{display:block;color:var(--ink);font-size:15px}
+.band span{display:block;color:var(--body);font-size:13px}
+.chain .final{grid-column:2 / -1;text-align:center;border-radius:6px;padding:9px 10px;border:1.5px solid var(--ink);color:var(--ink);font-weight:600}
+
+/* 首页赛题卡 */
+.tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tcard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--acc);border-radius:0 0 10px 10px;padding:20px 22px;display:flex;flex-direction:column}
+.tcard .hd{display:flex;align-items:center;gap:12px}
+.tcard .n{font-family:var(--display);font-size:40px;line-height:1;color:var(--acc);font-variant-numeric:tabular-nums}
+.tcard .k{font-size:12.5px;letter-spacing:.1em;color:var(--acc-ink);background:var(--acc-tint);padding:2px 10px;border-radius:99px}
+.tcard h3{font-family:var(--display);font-size:21px;line-height:1.4;margin:14px 0 4px}
+.tcard .sl{font-family:var(--display);color:var(--acc-ink);font-size:15.5px;line-height:1.6;margin-bottom:14px}
+.tcard dl{display:grid;gap:10px;font-size:14.5px;line-height:1.7;margin-bottom:16px}
+.tcard dl div{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px}
+.tcard dt{color:var(--acc-ink);font-weight:600}
+.tcard .ft{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);line-height:1.6}
+.tcard .more{display:inline-block;margin-top:6px;color:var(--acc-ink);font-weight:600;text-decoration:none;font-size:14.5px}
+.tcard .more:hover{text-decoration:underline}
+
+/* 流程步骤 */
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));counter-reset:s;margin-top:14px}
+.stepper.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+.stepper li{counter-increment:s;position:relative;padding:18px 18px 4px 0;border-top:2px solid var(--ink);font-size:14.5px;line-height:1.7}
+.stepper li::before{content:counter(s);position:absolute;top:-13px;left:0;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 13px/24px var(--text);text-align:center}
+.stepper b{display:block;font-family:var(--display);font-size:18px;color:var(--ink);margin-bottom:2px}
+.mech{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.mech li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px;line-height:1.7}
+.mech b{display:block;color:var(--ink);font-size:16px}
+
+/* 价值三栏 */
+.value3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
+.value3 > div{padding:18px 24px 4px 0}
+.value3 > div + div{padding-left:24px;border-left:1px solid var(--line)}
+.value3 h3{font-family:var(--display);font-size:21px;margin-bottom:10px}
+.value3 ul,.value ul{display:grid;gap:10px;font-size:15.5px;line-height:1.75}
+.value3 li,.value li{padding-left:18px;position:relative}
+.value3 li::before,.value li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--acc)}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:collapse;font-size:15px;line-height:1.65;min-width:680px}
+.tbl th,.tbl td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl thead th{font-size:13px;letter-spacing:.1em;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink);white-space:nowrap}
+.tbl tbody th{color:var(--ink);font-family:var(--display);font-size:16.5px;white-space:nowrap}
+.tbl tr.t1 th,.tbl tr.t2 th,.tbl tr.t3 th,.tbl thead th.t1,.tbl thead th.t2,.tbl thead th.t3{color:var(--acc-ink)}
+.tbl td ul{display:grid;gap:2px}
+.tbl small{color:var(--muted)}
+.todo{display:flex;flex-wrap:wrap;gap:8px}
+.todo li{font-size:14.5px;padding:6px 12px;border:1px dashed var(--muted);border-radius:6px;line-height:1.5}
+.note{font-size:14px;color:var(--muted);margin-top:12px;line-height:1.7}
+
+/* 详细规划：题头 */
+.dhead{padding:44px 0 36px}
+.dhead h1{font-family:var(--display);font-size:clamp(30px,4.2vw,44px);line-height:1.25;margin:12px 0 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:1px solid var(--line);border-radius:99px;background:var(--card);text-decoration:none;font-size:14.5px;color:var(--ink)}
+.toc a b{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font-family:var(--display);font-size:13.5px;display:inline-flex;align-items:center;justify-content:center}
+.toc a:hover{border-color:var(--ink)}
+
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.facts li{padding:18px 20px 20px 0}
+.facts li + li{padding-left:20px;border-left:1px solid var(--line)}
+.facts b{display:block;font-family:var(--display);font-size:28px;line-height:1.25;color:var(--ink);font-variant-numeric:tabular-nums}
+.facts span{display:block;font-size:14.5px;line-height:1.7;margin-top:6px}
+.gaps{display:grid;gap:8px;font-size:15.5px;max-width:46em}
+.gaps li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;line-height:1.75}
+.gaps b{color:var(--acc-ink)}
+
+
+/* 详细规划：赛题章节 */
+.topic{padding:52px 0 56px;border-top:3px solid var(--acc)}
+.topic-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:start;margin-bottom:30px}
+.topic-head h2{font-family:var(--display);font-size:clamp(24px,3.1vw,33px);line-height:1.3}
+.num{font-family:var(--display);font-size:76px;line-height:.9;color:var(--acc);font-variant-numeric:tabular-nums}
+.kicker{display:inline-block;font-size:13px;letter-spacing:.12em;color:var(--acc-ink);background:var(--acc-tint);padding:2px 10px;border-radius:99px;margin-bottom:8px}
+.slogan{font-family:var(--display);font-size:clamp(19px,2.3vw,24px);color:var(--acc-ink);margin-top:8px;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:start}
+.topic h3{font-size:17px;letter-spacing:.08em;color:var(--acc-ink);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.topic h3 i{font-style:normal;font-size:12.5px;letter-spacing:.1em;color:var(--on-acc);background:var(--acc);padding:1px 9px;border-radius:99px;white-space:nowrap}
+.topic h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.stack{display:grid;gap:36px;margin-top:36px}
+.task{background:var(--acc-tint);border-radius:10px;padding:22px 24px}
+.task h3::after{background:var(--acc);opacity:.35}
+.task .io{display:grid;gap:8px;margin-top:14px;font-size:15px;line-height:1.7}
+.task .io div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px}
+.task .io dt{color:var(--acc-ink);font-weight:600}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 18px 16px}
+.fig .scroller svg{display:block;min-width:700px;width:100%;height:auto;color:var(--body)}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ladder li{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:0 0 8px 8px;padding:14px 18px 16px;font-size:15px;line-height:1.75}
+.ladder .lv{font-size:13px;letter-spacing:.1em;color:var(--acc-ink)}
+.ladder strong{display:block;font-family:var(--display);font-size:19px;color:var(--ink);margin:2px 0 6px}
+.ladder em{display:block;font-style:normal;color:var(--acc-ink);margin-top:8px;font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags li{font-size:14.5px;line-height:1.5;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card)}
+.list{display:grid;gap:9px;font-size:15.5px}
+.list li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;line-height:1.75}
+.list b{color:var(--ink)}
+.weights{display:flex;gap:3px;height:34px;border-radius:6px;overflow:hidden;margin-bottom:14px}
+.weights span{background:var(--acc);color:var(--on-acc);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;min-width:0;font-variant-numeric:tabular-nums}
+.wlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;font-size:15px;line-height:1.7}
+.wlist div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px}
+.wlist dt{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.verify{border-left:4px solid var(--acc);background:var(--card);padding:14px 20px;border-radius:0 8px 8px 0;font-size:15.5px}
+.prep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.prep li{border:1px dashed var(--acc);border-radius:8px;padding:12px 16px;font-size:14.5px;line-height:1.7}
+.prep b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.value{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink)}
+.value > div{padding:18px 26px 4px 0}
+.value > div + div{padding-left:26px;padding-right:0;border-left:1px solid var(--line)}
+.value h4{font-family:var(--display);font-size:20px;color:var(--ink);margin:0 0 10px}
+
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 36px;font-size:15.5px}
+.rules li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:12px;line-height:1.75}
+.rules b{color:var(--ink)}
+.clauses{counter-reset:c;display:grid;gap:8px;font-size:15px;max-width:52em}
+.clauses li{counter-increment:c;display:grid;grid-template-columns:1.8em minmax(0,1fr);line-height:1.75}
+.clauses li::before{content:counter(c);font-family:var(--display);color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13.5px;color:var(--muted);line-height:1.7}
+
+/* 图片 */
+img{max-width:100%}
+.porthole{margin:0 auto;max-width:400px;width:100%}
+.porthole img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;background:#000;border:6px solid var(--card);outline:1px solid var(--line)}
+.porthole figcaption{text-align:center;margin:14px auto 0}
+.tcard .ban{display:block;width:calc(100% + 44px);max-width:none;height:150px;margin:-20px -22px 16px;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+.tcard .ban.contain{object-fit:contain;padding:12px 14px}
+.shot{display:block;width:100%;height:auto;background:#fff;border-radius:6px;padding:10px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair figure{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px}
+.pair img{display:block;width:100%;height:280px;object-fit:contain;border-radius:6px}
+.pair img.white{background:#fff}
+.pair img.dark{background:#000}
+.pair.wide img{height:auto;aspect-ratio:16/10;object-fit:cover}
+.photo{display:block;width:100%;height:auto;border-radius:10px}
+.support{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.sup-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sup-list li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:0 8px 8px 0;padding:12px 16px;font-size:14.5px;line-height:1.7}
+.sup-list b{display:block;color:var(--ink);font-size:16px}
+.xsec{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:center;margin-bottom:30px}
+.xsec svg{display:block;width:100%;height:auto;color:var(--body)}
+
+.on-white{--paper:#F2F4F5;--card:#FFFFFF;--ink:#2F4156;--body:#3B4856;--muted:#5F6B77;--line:#D5DBE0;--sage:#6E8F76;--ochre:#A8874A;--terra:#A9756A;--haze:#557891;--acc:#557891;--acc-ink:#3F617A;--acc-tint:#E0E9EF;color:#3B4856}
+.tcard .ban2{display:grid;grid-template-columns:1fr 1fr;padding:0;position:relative}
+.tcard .ban2 svg{display:block;width:100%;height:149px;box-sizing:border-box;padding:6px 0}
+.tcard .ban2 img{display:block;width:100%;height:149px;max-width:none;object-fit:cover;object-position:50% 50%;border-left:1px solid var(--line);background:#050f0c}
+.tcard .ban2 .lab{position:absolute;top:8px;font-size:11.5px;letter-spacing:.1em;color:var(--acc-ink);background:rgba(255,255,255,.88);padding:0 8px;border-radius:99px;border:1px solid var(--line);line-height:1.7}
+.tcard .ban2 .lab.l{left:10px}
+.tcard .ban2 .lab.r{left:calc(50% + 10px)}
+.fig.narrow{max-width:640px}
+.fig + .fig{margin-top:16px}
+.facts.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px}
+
+/* SVG 着色 */
+.s-cur{stroke:currentColor}.f-cur{fill:currentColor}
+.s-acc{stroke:var(--acc)}.f-acc{fill:var(--acc)}.f-tint{fill:var(--acc-tint)}.t-acc{fill:var(--acc-ink)}
+.f-card{fill:var(--card)}.f-paper{fill:var(--paper)}.s-line{stroke:var(--line)}.f-line{fill:var(--line)}
+.t-muted{fill:var(--muted)}.t-ink{fill:var(--ink)}.s-muted{stroke:var(--muted)}
+.s-sage{stroke:var(--sage)}.f-sage-tint{fill:var(--sage-tint)}.t-sage{fill:var(--sage-ink)}
+.s-ochre{stroke:var(--ochre)}.f-ochre-tint{fill:var(--ochre-tint)}.t-ochre{fill:var(--ochre-ink)}
+.s-haze{stroke:var(--haze)}.f-haze{fill:var(--haze)}.f-haze-tint{fill:var(--haze-tint)}.t-haze{fill:var(--haze-ink)}
+.s-terra{stroke:var(--terra)}
+svg text{font-family:var(--text)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:34px 0 30px}
+  .hero figure{max-width:400px}
+  .two,.value,.wlist,.rules{grid-template-columns:minmax(0,1fr)}
+  .points,.tcards,.ladder,.facts,.facts.four,.value3,.prep,.trio-stat,.pair,.support,.sup-list,.xsec{grid-template-columns:minmax(0,1fr)}
+  .xsec figure{max-width:320px}
+  .points li + li,.facts li + li,.trio-stat li + li{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .trio-stat li{padding:12px 0}
+  .value > div + div,.value3 > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  .mech{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stepper,.stepper.six{grid-template-columns:minmax(0,1fr);gap:22px}
+  .topic-head{grid-template-columns:minmax(0,1fr);gap:10px}
+  .num{font-size:56px}
+  .nav > .wrap > b{display:none}
+}
+@media (max-width:520px){
+  .wrap{padding:0 16px}
+  body{font-size:16px}
+  .list li,.rules li,.gaps li{grid-template-columns:minmax(0,1fr);gap:0}
+  .wlist div{grid-template-columns:minmax(0,1fr);gap:0}
+  .mech{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  .nav,.btns{display:none}
+  .fig,.ladder li,.tcard,.task,.pair figure{break-inside:avoid}
+  .topic{break-before:page}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="页面导航">
+  <div class="wrap">
+    <b>北京 AI 与聚变挑战赛</b>
+    <div class="seg">
+      <a href="#home">首页</a><a href="#detail">详细规划</a>
+    </div>
+    <ul class="nav-home">
+      <li><a href="#o-why">为什么办</a></li>
+      <li><a href="#o-topics">赛什么</a></li>
+      <li><a href="#o-how">怎么赛</a></li>
+      <li><a href="#o-value">带来什么</a></li>
+      <li><a href="#o-plan">怎么办成</a></li>
+    </ul>
+    <ul class="nav-detail">
+      <li><a href="#why">为什么办</a></li>
+      <li><a href="#t1">赛题一</a></li>
+      <li><a href="#t2">赛题二</a></li>
+      <li><a href="#t3">赛题三</a></li>
+      <li><a href="#how">怎么赛</a></li>
+      <li><a href="#value">带来什么</a></li>
+      <li><a href="#plan">怎么办成</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================ 首页 ============================ -->
+<main class="view wrap" id="home">
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">整体规划 · 讨论稿 · 2026 年 12 月</p>
+    <h1>北京 AI 与聚变挑战赛</h1>
+    <p class="lead">面向全球人工智能与科学计算人才，用三道赛题贯穿聚变研发的模拟、运行、设计三个环节。线上比算法，优秀方案在真实聚变装置上验证。</p>
+    <ul class="trio-stat">
+      <li><b>三道赛题</b>算清一次放电，接管一次放电，设计一座聚变堆</li>
+      <li><b>三种赛制</b>算法打榜，实验评测，专家评审</li>
+      <li><b>一个检验场</b>真实聚变装置</li>
+    </ul>
+    <div class="btns">
+      <a class="btn solid" href="#o-topics">看三道赛题</a>
+      <a class="btn" href="#detail">进入详细规划</a>
+    </div>
+  </div>
+  <figure class="porthole">
+    <img src="/images/beijing-challenge/cam.webp" width="860" height="860" alt="真实聚变装置内部的照片：中心柱周围是一圈粉色的等离子体辉光。">
+    <figcaption>真实聚变装置里的等离子体。粉色辉光来自温度较低的边缘，高温的芯部几乎不发可见光。</figcaption>
+  </figure>
+</header>
+
+<!-- 一 为什么办 -->
+<section class="hsec" id="o-why">
+  <p class="step"><b>一</b>为什么办</p>
+  <h2 class="claim">人工智能已进入聚变研发的各个环节，覆盖全链条的赛事仍是空白</h2>
+  <ul class="points">
+    <li><b>时机</b>2022 年，深度强化学习首次在托卡马克上控制等离子体位形。2025、2026 年，聚变赛题连续两年出现在 NeurIPS，国内科学智能旗舰赛事也首次设立聚变赛道。</li>
+    <li><b>空白</b>已有公开赛事各攻一个环节。一次放电的全过程模拟、全流程控制，以及物理与工程联动的系统级设计，还没有赛事覆盖。</li>
+    <li><b>基础</b>2026 年世界科学智能大赛可控核聚变赛道吸引千余名选手，8 支队伍在真实装置上完成 23 炮控制实验。从仿真到真机的路已经走通。</li>
+  </ul>
+  <figure>
+    <div class="scroller">
+      <div class="chain">
+        <div></div>
+        <div class="stage first">装置设计</div><div class="stage">放电模拟</div><div class="stage">状态感知</div><div class="stage last">运行控制</div>
+        <div class="rowlab">已有公开赛事<br>2023–2026</div>
+        <div class="cell"><span class="pt"><span>仿星器边界形状优化 <small>2025</small></span></span></div>
+        <div class="cell none">尚无赛事</div>
+        <div class="cell"><span class="pt"><span>多装置破裂预测 <small>2023</small></span></span><span class="pt"><span>无磁诊断平衡重建 <small>2026</small></span></span></div>
+        <div class="cell"><span class="pt"><span>等离子体位形控制 <small>2026</small></span></span></div>
+        <div class="rowlab">本次三道赛题</div>
+        <div class="band t3"><b>赛题三</b><strong>聚变堆智能设计</strong><span>物理与工程联动的系统级设计</span></div>
+        <div class="band t1"><b>赛题一</b><strong>全过程集成模拟</strong><span>整炮放电，多装置数据集</span></div>
+        <div class="band t2" style="grid-column:span 2"><b>赛题二</b><strong>放电全流程智能接管</strong><span>感知、决策、控制一体，从等离子体建立到安全熄灭</span></div>
+        <div></div>
+        <div class="final">优秀方案最终在真实聚变装置上验证</div>
+      </div>
+    </div>
+    <figcaption>已有赛事各占研发链条上的一个点，本次三道赛题各覆盖一段完整流程。</figcaption>
+  </figure>
+</section>
+
+<!-- 二 赛什么 -->
+<section class="hsec" id="o-topics">
+  <p class="step"><b>二</b>赛什么</p>
+  <h2 class="claim">三道赛题，对应聚变研发的三件大事</h2>
+  <div class="tcards">
+    <article class="tcard t1">
+      <img class="ban contain" src="/images/beijing-challenge/eq.webp" loading="lazy" alt="一次放电中八个时刻的等离子体截面，形状随时间变化。">
+      <div class="hd"><span class="n">01</span><span class="k">算法打榜</span></div>
+      <h3>聚变放电全过程集成模拟加速</h3>
+      <p class="sl">用 AI，让仿真跑赢等离子体</p>
+      <dl>
+        <div><dt>做什么</dt><dd>给定装置和控制指令，预测整炮放电的演化。要和现有模拟程序一样准，而且快得多。</dd></div>
+        <div><dt>怎么比</dt><dd>比精度、速度、鲁棒性，留出一台没见过的装置做盲测。</dd></div>
+        <div><dt>怎么验</dt><dd>先提交预测，再由真实装置放电，用实验对答案。</dd></div>
+      </dl>
+      <div class="ft">面向科学计算、AI for Science 团队<br><a class="more" href="#t1">详细规划 →</a></div>
+    </article>
+    <article class="tcard t2">
+      <img class="ban" style="object-position:50% 42%" src="/images/beijing-challenge/device.webp" loading="lazy" alt="聚变装置的剖面渲染图，中间彩色区域是等离子体截面。">
+      <div class="hd"><span class="n">02</span><span class="k">实验评测</span></div>
+      <h3>装置放电全流程智能接管</h3>
+      <p class="sl">用 AI，完成一次聚变放电的起飞、巡航与降落</p>
+      <dl>
+        <div><dt>做什么</dt><dd>由 AI 自主完成一次 400–600 kA 的完整放电，从等离子体建立到安全熄灭。</dd></div>
+        <div><dt>怎么比</dt><dd>先在仿真环境里闭环打榜，通过安全审查后上机，以实验结果定名次。</dd></div>
+        <div><dt>怎么验</dt><dd>入围队伍在真实聚变装置上机实验。</dd></div>
+      </dl>
+      <div class="ft">面向控制、强化学习、智能体团队<br><a class="more" href="#t2">详细规划 →</a></div>
+    </article>
+    <article class="tcard t3">
+      <div class="ban ban2 on-white">
+<!-- PHYS-BAN -->
+<svg viewBox="0 0 170 150" role="img" aria-label="环形等离子体的截面：左右两侧各有一组嵌套的磁面。">
+<line x1="85" y1="10" x2="85" y2="140" class="s-muted" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M166.1 75.0L166.1 73.1L166.0 71.2L165.8 69.3L165.5 67.3L165.2 65.3L164.7 63.3L164.2 61.2L163.5 59.0L162.7 56.7L161.7 54.3L160.6 51.9L159.2 49.2L157.7 46.5L155.8 43.6L153.6 40.5L151.0 37.3L148.0 33.9L144.4 30.4L140.2 26.8L135.3 23.5L129.9 20.9L124.2 19.7L119.1 20.8L115.2 24.5L112.6 29.7L111.0 35.2L110.0 40.6L109.3 45.6L108.8 50.1L108.5 54.3L108.3 58.2L108.1 61.8L108.0 65.3L107.9 68.6L107.9 71.8L107.9 75.0L107.9 78.2L107.9 81.4L108.0 84.7L108.1 88.2L108.3 91.8L108.5 95.7L108.8 99.9L109.3 104.4L110.0 109.4L111.0 114.8L112.6 120.3L115.2 125.5L119.1 129.2L124.2 130.3L129.9 129.1L135.3 126.5L140.2 123.2L144.4 119.6L148.0 116.1L151.0 112.7L153.6 109.5L155.8 106.4L157.7 103.5L159.2 100.8L160.6 98.1L161.7 95.7L162.7 93.3L163.5 91.0L164.2 88.8L164.7 86.7L165.2 84.7L165.5 82.7L165.8 80.7L166.0 78.8L166.1 76.9Z" class="f-tint s-acc" stroke-width="1.8"/>
+<path d="M163.5 75.0L163.5 73.3L163.4 71.6L163.3 69.9L163.0 68.2L162.7 66.4L162.3 64.6L161.8 62.8L161.3 60.8L160.6 58.8L159.7 56.7L158.7 54.5L157.5 52.2L156.1 49.8L154.5 47.3L152.5 44.7L150.2 42.0L147.5 39.2L144.4 36.5L140.8 34.1L136.8 32.2L132.6 31.2L128.6 31.6L125.0 33.5L122.3 36.7L120.2 40.5L118.8 44.5L117.8 48.4L117.1 52.1L116.5 55.5L116.1 58.7L115.9 61.7L115.7 64.5L115.5 67.3L115.4 69.9L115.4 72.5L115.3 75.0L115.4 77.5L115.4 80.1L115.5 82.7L115.7 85.5L115.9 88.3L116.1 91.3L116.5 94.5L117.1 97.9L117.8 101.6L118.8 105.5L120.2 109.5L122.3 113.3L125.0 116.5L128.6 118.4L132.6 118.8L136.8 117.8L140.8 115.9L144.4 113.5L147.5 110.8L150.2 108.0L152.5 105.3L154.5 102.7L156.1 100.2L157.5 97.8L158.7 95.5L159.7 93.3L160.6 91.2L161.3 89.2L161.8 87.2L162.3 85.4L162.7 83.6L163.0 81.8L163.3 80.1L163.4 78.4L163.5 76.7Z" fill="none" class="s-acc" stroke-width="1.1"/>
+<path d="M159.6 75.0L159.6 73.7L159.5 72.3L159.4 71.0L159.2 69.6L159.0 68.2L158.7 66.7L158.3 65.2L157.9 63.7L157.3 62.1L156.6 60.4L155.8 58.6L154.9 56.8L153.8 54.9L152.4 52.9L150.8 50.9L149.0 48.9L146.8 47.1L144.4 45.4L141.7 44.1L138.8 43.4L135.9 43.5L133.3 44.5L131.0 46.3L129.2 48.7L127.8 51.3L126.7 54.0L125.9 56.5L125.3 59.0L124.9 61.3L124.5 63.5L124.3 65.6L124.1 67.6L123.9 69.5L123.8 71.4L123.8 73.2L123.8 75.0L123.8 76.8L123.8 78.6L123.9 80.5L124.1 82.4L124.3 84.4L124.5 86.5L124.9 88.7L125.3 91.0L125.9 93.5L126.7 96.0L127.8 98.7L129.2 101.3L131.0 103.7L133.3 105.5L135.9 106.5L138.8 106.6L141.7 105.9L144.4 104.6L146.8 102.9L149.0 101.1L150.8 99.1L152.4 97.1L153.8 95.1L154.9 93.2L155.8 91.4L156.6 89.6L157.3 87.9L157.9 86.3L158.3 84.8L158.7 83.3L159.0 81.8L159.2 80.4L159.4 79.0L159.5 77.7L159.6 76.3Z" fill="none" class="s-sage" stroke-width="1.1"/>
+<path d="M153.6 75.0L153.6 74.2L153.5 73.4L153.5 72.6L153.4 71.7L153.2 70.9L153.1 70.0L152.8 69.1L152.6 68.1L152.2 67.1L151.8 66.1L151.4 65.0L150.8 63.9L150.1 62.8L149.2 61.7L148.3 60.5L147.1 59.5L145.8 58.6L144.4 58.0L142.9 57.7L141.3 57.7L139.9 58.2L138.6 59.1L137.5 60.2L136.6 61.5L135.9 62.8L135.3 64.2L134.8 65.5L134.5 66.7L134.2 67.9L134.0 69.0L133.8 70.1L133.7 71.1L133.6 72.1L133.6 73.1L133.5 74.1L133.5 75.0L133.5 75.9L133.6 76.9L133.6 77.9L133.7 78.9L133.8 79.9L134.0 81.0L134.2 82.1L134.5 83.3L134.8 84.5L135.3 85.8L135.9 87.2L136.6 88.5L137.5 89.8L138.6 90.9L139.9 91.8L141.3 92.3L142.9 92.3L144.4 92.0L145.8 91.4L147.1 90.5L148.3 89.5L149.2 88.3L150.1 87.2L150.8 86.1L151.4 85.0L151.8 83.9L152.2 82.9L152.6 81.9L152.8 80.9L153.1 80.0L153.2 79.1L153.4 78.3L153.5 77.4L153.5 76.6L153.6 75.8Z" fill="none" class="s-ochre" stroke-width="1.1"/>
+<path d="M3.9 75.0L3.9 73.1L4.0 71.2L4.2 69.3L4.5 67.3L4.8 65.3L5.3 63.3L5.8 61.2L6.5 59.0L7.3 56.7L8.3 54.3L9.4 51.9L10.8 49.2L12.3 46.5L14.2 43.6L16.4 40.5L19.0 37.3L22.0 33.9L25.6 30.4L29.8 26.8L34.7 23.5L40.1 20.9L45.8 19.7L50.9 20.8L54.8 24.5L57.4 29.7L59.0 35.2L60.0 40.6L60.7 45.6L61.2 50.1L61.5 54.3L61.7 58.2L61.9 61.8L62.0 65.3L62.1 68.6L62.1 71.8L62.1 75.0L62.1 78.2L62.1 81.4L62.0 84.7L61.9 88.2L61.7 91.8L61.5 95.7L61.2 99.9L60.7 104.4L60.0 109.4L59.0 114.8L57.4 120.3L54.8 125.5L50.9 129.2L45.8 130.3L40.1 129.1L34.7 126.5L29.8 123.2L25.6 119.6L22.0 116.1L19.0 112.7L16.4 109.5L14.2 106.4L12.3 103.5L10.8 100.8L9.4 98.1L8.3 95.7L7.3 93.3L6.5 91.0L5.8 88.8L5.3 86.7L4.8 84.7L4.5 82.7L4.2 80.7L4.0 78.8L3.9 76.9Z" class="f-tint s-acc" stroke-width="1.8"/>
+<path d="M6.5 75.0L6.5 73.3L6.6 71.6L6.7 69.9L7.0 68.2L7.3 66.4L7.7 64.6L8.2 62.8L8.7 60.8L9.4 58.8L10.3 56.7L11.3 54.5L12.5 52.2L13.9 49.8L15.5 47.3L17.5 44.7L19.8 42.0L22.5 39.2L25.6 36.5L29.2 34.1L33.2 32.2L37.4 31.2L41.4 31.6L45.0 33.5L47.7 36.7L49.8 40.5L51.2 44.5L52.2 48.4L52.9 52.1L53.5 55.5L53.9 58.7L54.1 61.7L54.3 64.5L54.5 67.3L54.6 69.9L54.6 72.5L54.7 75.0L54.6 77.5L54.6 80.1L54.5 82.7L54.3 85.5L54.1 88.3L53.9 91.3L53.5 94.5L52.9 97.9L52.2 101.6L51.2 105.5L49.8 109.5L47.7 113.3L45.0 116.5L41.4 118.4L37.4 118.8L33.2 117.8L29.2 115.9L25.6 113.5L22.5 110.8L19.8 108.0L17.5 105.3L15.5 102.7L13.9 100.2L12.5 97.8L11.3 95.5L10.3 93.3L9.4 91.2L8.7 89.2L8.2 87.2L7.7 85.4L7.3 83.6L7.0 81.8L6.7 80.1L6.6 78.4L6.5 76.7Z" fill="none" class="s-acc" stroke-width="1.1"/>
+<path d="M10.4 75.0L10.4 73.7L10.5 72.3L10.6 71.0L10.8 69.6L11.0 68.2L11.3 66.7L11.7 65.2L12.1 63.7L12.7 62.1L13.4 60.4L14.2 58.6L15.1 56.8L16.2 54.9L17.6 52.9L19.2 50.9L21.0 48.9L23.2 47.1L25.6 45.4L28.3 44.1L31.2 43.4L34.1 43.5L36.7 44.5L39.0 46.3L40.8 48.7L42.2 51.3L43.3 54.0L44.1 56.5L44.7 59.0L45.1 61.3L45.5 63.5L45.7 65.6L45.9 67.6L46.1 69.5L46.2 71.4L46.2 73.2L46.2 75.0L46.2 76.8L46.2 78.6L46.1 80.5L45.9 82.4L45.7 84.4L45.5 86.5L45.1 88.7L44.7 91.0L44.1 93.5L43.3 96.0L42.2 98.7L40.8 101.3L39.0 103.7L36.7 105.5L34.1 106.5L31.2 106.6L28.3 105.9L25.6 104.6L23.2 102.9L21.0 101.1L19.2 99.1L17.6 97.1L16.2 95.1L15.1 93.2L14.2 91.4L13.4 89.6L12.7 87.9L12.1 86.3L11.7 84.8L11.3 83.3L11.0 81.8L10.8 80.4L10.6 79.0L10.5 77.7L10.4 76.3Z" fill="none" class="s-sage" stroke-width="1.1"/>
+<path d="M16.4 75.0L16.4 74.2L16.5 73.4L16.5 72.6L16.6 71.7L16.8 70.9L16.9 70.0L17.2 69.1L17.4 68.1L17.8 67.1L18.2 66.1L18.6 65.0L19.2 63.9L19.9 62.8L20.8 61.7L21.7 60.5L22.9 59.5L24.2 58.6L25.6 58.0L27.1 57.7L28.7 57.7L30.1 58.2L31.4 59.1L32.5 60.2L33.4 61.5L34.1 62.8L34.7 64.2L35.2 65.5L35.5 66.7L35.8 67.9L36.0 69.0L36.2 70.1L36.3 71.1L36.4 72.1L36.4 73.1L36.5 74.1L36.5 75.0L36.5 75.9L36.4 76.9L36.4 77.9L36.3 78.9L36.2 79.9L36.0 81.0L35.8 82.1L35.5 83.3L35.2 84.5L34.7 85.8L34.1 87.2L33.4 88.5L32.5 89.8L31.4 90.9L30.1 91.8L28.7 92.3L27.1 92.3L25.6 92.0L24.2 91.4L22.9 90.5L21.7 89.5L20.8 88.3L19.9 87.2L19.2 86.1L18.6 85.0L18.2 83.9L17.8 82.9L17.4 81.9L17.2 80.9L16.9 80.0L16.8 79.1L16.6 78.3L16.5 77.4L16.5 76.6L16.4 75.8Z" fill="none" class="s-ochre" stroke-width="1.1"/>
+</svg>
+<!-- /PHYS-BAN -->
+        <img src="/images/beijing-challenge/model.webp" loading="lazy" alt="由设计参数自动生成的托卡马克三维模型。">
+        <span class="lab l">物理</span><span class="lab r">工程</span>
+      </div>
+      <div class="hd"><span class="n">03</span><span class="k">专家评审</span></div>
+      <h3>智能体参与聚变堆设计</h3>
+      <p class="sl">用 AI，画出下一座“人造太阳”的蓝图</p>
+      <dl>
+        <div><dt>做什么</dt><dd>让智能体完成物理与工程联动的设计迭代，形成可供他人使用的智能设计产品。</dd></div>
+        <div><dt>怎么比</dt><dd>自由选题，专家评审。决赛现场修改设计要求，看智能体如何重新设计。</dd></div>
+        <div><dt>怎么验</dt><dd>优秀成果接入真实装置的设计任务试用。</dd></div>
+      </dl>
+      <div class="ft">面向智能体、工业软件、聚变工程团队<br><a class="more" href="#t3">详细规划 →</a></div>
+    </article>
+  </div>
+
+  <figure class="fig" style="margin-top:22px">
+    <div class="scroller">
+      <svg viewBox="0 0 880 262" role="img" aria-label="三道赛题的闭环：赛题三把装置参数交给赛题一，赛题一为赛题二提供仿真训练场，赛题二在真实装置上机验证，实验数据再回流用于校准模型和修正设计。">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-cur"/></marker></defs>
+        <rect x="40" y="36" width="200" height="84" rx="8" class="f-haze-tint s-haze" stroke-width="1.8"/>
+        <rect x="340" y="36" width="200" height="84" rx="8" class="f-sage-tint s-sage" stroke-width="1.8"/>
+        <rect x="640" y="36" width="200" height="84" rx="8" class="f-ochre-tint s-ochre" stroke-width="1.8"/>
+        <g font-size="12.5" text-anchor="middle" font-weight="600">
+          <text x="140" y="62" class="t-haze">赛题三</text><text x="440" y="62" class="t-sage">赛题一</text><text x="740" y="62" class="t-ochre">赛题二</text>
+        </g>
+        <g font-size="17" text-anchor="middle" font-weight="700" class="t-ink">
+          <text x="140" y="92">设计一座聚变堆</text><text x="440" y="92">算清一次放电</text><text x="740" y="92">接管一次放电</text>
+        </g>
+        <g class="s-cur" stroke-width="1.8">
+          <line x1="244" y1="78" x2="334" y2="78" marker-end="url(#ah)"/><line x1="544" y1="78" x2="634" y2="78" marker-end="url(#ah)"/>
+          <line x1="740" y1="124" x2="740" y2="192" marker-end="url(#ah)"/><line x1="440" y1="196" x2="440" y2="126" marker-end="url(#ah)"/><line x1="140" y1="196" x2="140" y2="126" marker-end="url(#ah)"/>
+        </g>
+        <g font-size="12.5" class="f-cur">
+          <text x="290" y="68" text-anchor="middle">装置参数</text><text x="590" y="68" text-anchor="middle">仿真训练场</text>
+          <text x="750" y="163">上机验证</text><text x="450" y="163">实验数据校准模型</text><text x="150" y="163">运行经验修正设计</text>
+        </g>
+        <rect x="40" y="198" width="800" height="46" rx="8" class="f-paper s-cur" stroke-width="1.8"/>
+        <text x="440" y="227" text-anchor="middle" font-size="15" font-weight="700" class="t-ink">真实聚变装置：上机实验，检验三道赛题的成果</text>
+      </svg>
+    </div>
+    <figcaption>三道题可以分别报名，成果可以互相接力。设计、模拟、控制首尾相接，真实装置是共同的检验场。</figcaption>
+  </figure>
+</section>
+
+<!-- 三 怎么赛 -->
+<section class="hsec" id="o-how">
+  <p class="step"><b>三</b>怎么赛</p>
+  <h2 class="claim">线上比算法，线下上真机</h2>
+  <ol class="stepper">
+    <li><b>开放报名</b>发布数据集、仿真环境和入门包，面向全球报名。</li>
+    <li><b>线上赛</b>赛题一、二在线打榜，赛题三提交提案并做中期演示。</li>
+    <li><b>复核</b>盲测、代码复现、安全审查，通过后才进入决赛。</li>
+    <li><b>真机决赛</b>在真实聚变装置上验证，现场答辩，评出名次。</li>
+    <li><b>赛后开放</b>数据集、评分脚本和榜单长期保留，持续接受提交。</li>
+  </ol>
+  <ul class="mech">
+    <li><b>评分公开</b>评分公式和权重赛前公布，赛中不调整。</li>
+    <li><b>门槛可及</b>提供术语表、教程和可运行的基线，没有聚变背景也能起步。</li>
+    <li><b>安全可控</b>AI 指令先过保护层，安全审查一票否决。</li>
+    <li><b>权属清晰</b>知识产权归参赛者所有，鼓励开源共享。</li>
+  </ul>
+</section>
+
+<!-- 四 带来什么 -->
+<section class="hsec" id="o-value">
+  <p class="step"><b>四</b>带来什么</p>
+  <h2 class="claim">聚变得到新的研发方式，人工智能得到最硬的考场</h2>
+  <div class="value3">
+    <div class="t2">
+      <h3>对聚变</h3>
+      <ul>
+        <li>虚拟实验成为日常工具，节省宝贵的实验机时。</li>
+        <li>放电运行从依赖个人经验走向自主运行。</li>
+        <li>设计迭代周期缩短，设计知识沉淀为工具。</li>
+      </ul>
+    </div>
+    <div class="t1">
+      <h3>对人工智能</h3>
+      <ul>
+        <li>一个有物理标准答案的硬基准。</li>
+        <li>一个“仿真训练、真机部署”的真实考场。</li>
+        <li>智能体从对话和写代码，走向做科研、做工程。</li>
+      </ul>
+    </div>
+    <div class="t3">
+      <h3>对产业与人才</h3>
+      <ul>
+        <li>人工智能企业获得高价值的落地场景。</li>
+        <li>聚变企业获得新算法、新工具和跨学科人才。</li>
+        <li>留下开放数据集、公开基准和长期榜单。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 五 怎么办成 -->
+<section class="hsec" id="o-plan">
+  <p class="step"><b>五</b>怎么办成</p>
+  <h2 class="claim">多方共建，各出所长</h2>
+  <div class="scroller">
+    <table class="tbl">
+      <thead><tr><th>参与方</th><th>可以提供</th><th>可以获得</th></tr></thead>
+      <tbody>
+        <tr><th>政府主管部门</th><td>统筹指导与政策支持；场地、宣传与产业对接；人才和项目的落地通道</td><td>人工智能与聚变交叉的创新生态，高水平团队和项目的集聚</td></tr>
+        <tr><th>互联网与人工智能企业</th><td>竞赛平台与算力；大模型与智能体工具；开发者社区与传播</td><td>在高价值场景中检验技术，打磨面向科研和工业用户的产品</td></tr>
+        <tr><th>聚变企业与科研机构</th><td>联合出题与专家评审；数据集与仿真环境；真实装置机时与实验支持</td><td>新算法、新工具，以及跨学科的人才与合作伙伴</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">分工为建议，供筹办各方讨论。</p>
+
+  <h3 class="sub">新奥聚变可以提供的支持</h3>
+  <div class="support">
+    <figure>
+      <img class="photo" src="/images/beijing-challenge/hall.webp" width="1500" height="844" loading="lazy" alt="玄龙-50U 球形环聚变实验装置所在的实验大厅。">
+      <figcaption>玄龙-50U 球形环聚变实验装置。2026 年 12 月，8 支参赛队伍在这里完成了 23 炮上机实验。</figcaption>
+    </figure>
+    <ul class="sup-list">
+      <li><b>真实装置与机时</b>玄龙-50U 装置的上机实验窗口，运行团队现场支持。</li>
+      <li><b>高保真仿真环境</b>已在 2026 年赛事中使用的仿真平台，供线上闭环评测。</li>
+      <li><b>数据集</b>实验放电数据和高保真模拟数据，统一格式后开放。</li>
+      <li><b>控制接入与安全保障</b>控制系统接口、硬件在环测试和上机安全规程。</li>
+      <li><b>出题与专家团队</b>物理、控制、工程和人工智能专家参与出题、评审和答疑。</li>
+      <li><b>办赛经验</b>从赛题设计、仿真评测到实机验证的完整流程和工具。</li>
+    </ul>
+  </div>
+  <p class="note">具体机时、数据范围和开放方式，在筹办阶段与各方商定。</p>
+
+  <h3 class="sub">需要共同确定</h3>
+  <ul class="todo">
+    <li>主办、指导与承办单位及署名方式</li>
+    <li>赛程时间表与奖励方案</li>
+    <li>竞赛平台与算力来源</li>
+    <li>数据集的来源与授权范围</li>
+    <li>真机验证的名额、机时与安全规程</li>
+  </ul>
+  <div class="btns"><a class="btn solid" href="#detail">进入详细规划</a></div>
+</section>
+
+</main>
+
+<!-- ============================ 详细规划 ============================ -->
+<main class="view wrap" id="detail">
+
+<header class="dhead">
+  <p class="eyebrow">详细规划 · 讨论稿 · 2026 年 12 月</p>
+  <h1>北京 AI 与聚变挑战赛详细规划</h1>
+  <p class="lead">沿首页的五步展开：为什么办，赛什么，怎么赛，带来什么，怎么办成。每道赛题按“做什么、怎么比、怎么验、要准备什么”的顺序说明。</p>
+  <div class="toc">
+    <a href="#why"><b>一</b>为什么办</a>
+    <a href="#topics"><b>二</b>赛什么</a>
+    <a href="#how"><b>三</b>怎么赛</a>
+    <a href="#value"><b>四</b>带来什么</a>
+    <a href="#plan"><b>五</b>怎么办成</a>
+  </div>
+</header>
+
+<!-- 一 为什么办 -->
+<section class="part" id="why">
+  <p class="step"><b>一</b>为什么办</p>
+  <h2 class="claim">人工智能已进入聚变研发的各个环节，覆盖全链条的赛事仍是空白</h2>
+  <div class="prose">
+    <p>聚变被称为“人造太阳”。要让它发电，需要把上亿度的等离子体长时间、稳定地约束在磁场里。这件事的每个环节都依赖大量计算和经验，也都在被人工智能改写。</p>
+    <p>2022 年，深度强化学习首次在托卡马克装置上实现了等离子体位形控制。此后，国际上陆续出现以聚变为题的人工智能公开赛事，2025、2026 年明显增多。</p>
+  </div>
+
+  <h3 class="sub">已有公开赛事：各攻一个环节</h3>
+  <div class="scroller">
+    <table class="tbl">
+      <thead><tr><th>赛事</th><th>年份</th><th>主办</th><th>任务</th><th>数据</th><th>真机环节</th></tr></thead>
+      <tbody>
+        <tr><th>多装置破裂预测挑战赛</th><td>2023</td><td>国际电信联盟、国际原子能机构等</td><td>跨装置破裂预测</td><td>真实放电数据</td><td>无</td></tr>
+        <tr><th>ConStellaration</th><td>2025 起</td><td>Proxima Fusion、Hugging Face</td><td>仿星器边界形状优化</td><td>仿真数据集</td><td>无</td></tr>
+        <tr><th>世界科学智能大赛<br>可控核聚变赛道</th><td>2026</td><td>复旦大学、上海科学智能研究院</td><td>等离子体位形控制</td><td>高保真仿真环境</td><td>前列队伍上机</td></tr>
+        <tr><th>聚变平衡挑战赛</th><td>2026</td><td>Sophelio 等，NeurIPS 竞赛</td><td>不用磁诊断重建平衡</td><td>真实放电数据</td><td>无</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">据 2023–2026 年公开资料梳理。另有一场量子电路编译竞赛含聚变子题，未列入。</p>
+
+  <h3 class="sub">三处空白，对应三道赛题</h3>
+  <ul class="gaps">
+    <li class="t1"><b>赛题一</b><span>没有赛事覆盖一次放电的全过程模拟，也没有把计算速度和可外推性计入评分。</span></li>
+    <li class="t2"><b>赛题二</b><span>没有赛事把“仿真里训练、装置上评测”作为主线，真机验证只是少数队伍的附加环节。</span></li>
+    <li class="t3"><b>赛题三</b><span>没有赛事涉及物理与工程联动的系统级设计。</span></li>
+  </ul>
+
+  <figure style="margin-top:28px">
+    <div class="scroller">
+      <div class="chain">
+        <div></div>
+        <div class="stage first">装置设计</div><div class="stage">放电模拟</div><div class="stage">状态感知</div><div class="stage last">运行控制</div>
+        <div class="rowlab">已有公开赛事<br>2023–2026</div>
+        <div class="cell"><span class="pt"><span>仿星器边界形状优化 <small>2025</small></span></span></div>
+        <div class="cell none">尚无赛事</div>
+        <div class="cell"><span class="pt"><span>多装置破裂预测 <small>2023</small></span></span><span class="pt"><span>无磁诊断平衡重建 <small>2026</small></span></span></div>
+        <div class="cell"><span class="pt"><span>等离子体位形控制 <small>2026</small></span></span></div>
+        <div class="rowlab">本次三道赛题</div>
+        <div class="band t3"><b>赛题三</b><strong>聚变堆智能设计</strong><span>物理与工程联动的系统级设计</span></div>
+        <div class="band t1"><b>赛题一</b><strong>全过程集成模拟</strong><span>整炮放电，多装置数据集</span></div>
+        <div class="band t2" style="grid-column:span 2"><b>赛题二</b><strong>放电全流程智能接管</strong><span>感知、决策、控制一体，从等离子体建立到安全熄灭</span></div>
+        <div></div>
+        <div class="final">优秀方案最终在真实聚变装置上验证</div>
+      </div>
+    </div>
+    <figcaption>已有赛事各占研发链条上的一个点，本次三道赛题各覆盖一段完整流程。</figcaption>
+  </figure>
+
+  <h3 class="sub">已经走通的一步：从仿真到真机</h3>
+  <ul class="facts">
+    <li><b>千余名选手</b><span>2026 年，世界科学智能大赛首次设立可控核聚变赛道，选手在高保真仿真环境中挑战等离子体位形控制。</span></li>
+    <li><b>8 支队伍，23 炮</b><span>2026 年 12 月，获奖队伍把仿真中训练的算法带上玄龙-50U 装置，在真实等离子体上完成控制实验。</span></li>
+    <li><b>零专业背景也能上机</b><span>一位没有聚变和 AI 专业背景的参与者，通过与智能体交互完成了上机实验。</span></li>
+  </ul>
+
+</section>
+
+<!-- 二 赛什么 -->
+<section class="part" id="topics">
+  <p class="step"><b>二</b>赛什么</p>
+  <h2 class="claim">三道赛题，对应聚变研发的三件大事</h2>
+  <div class="xsec">
+    <figure>
+    <svg id="xsec" viewBox="0 0 520 456" role="img" aria-label="托卡马克装置的截面示意：真空室内是由一层层磁面包裹的等离子体，底部有 X 点，四周是极向场线圈。">
+      <line x1="84" y1="10" x2="84" y2="436" class="s-muted" stroke-width="1" stroke-dasharray="5 5"/>
+      <text x="90" y="451" font-size="12" class="t-muted">中心轴</text>
+      <rect x="102" y="56" width="20" height="340" rx="3" class="f-line s-muted" stroke-width="1"/>
+      <rect x="128" y="30" width="264" height="392" rx="22" fill="none" class="s-cur" stroke-width="2.2"/>
+      <g class="f-card s-cur" stroke-width="1.6">
+        <rect x="160" y="8" width="16" height="16" rx="2"/><rect x="252" y="8" width="16" height="16" rx="2"/><rect x="344" y="8" width="16" height="16" rx="2"/>
+        <rect x="160" y="428" width="16" height="16" rx="2"/><rect x="252" y="428" width="16" height="16" rx="2"/><rect x="344" y="428" width="16" height="16" rx="2"/>
+        <rect x="400" y="84" width="16" height="16" rx="2"/><rect x="400" y="176" width="16" height="16" rx="2"/><rect x="400" y="268" width="16" height="16" rx="2"/><rect x="400" y="352" width="16" height="16" rx="2"/>
+      </g>
+      <g id="xsec-plasma" fill="none"></g>
+      <g class="s-cur" stroke-width="3" stroke-linecap="round"><line x1="179" y1="400" x2="200" y2="394"/><line x1="251" y1="401" x2="274" y2="396"/></g>
+      <g class="s-muted" stroke-width="1" fill="none">
+        <line x1="300" y1="200" x2="430" y2="140"/><line x1="416" y1="184" x2="432" y2="184"/><line x1="392" y1="310" x2="432" y2="310"/><line x1="168" y1="378" x2="209" y2="358"/>
+      </g>
+      <g font-size="12.5" class="f-cur">
+        <text x="434" y="144">等离子体</text><text x="436" y="188">极向场线圈</text><text x="436" y="314">真空室</text><text x="138" y="386">X 点</text>
+      </g>
+    </svg>
+    </figure>
+    <div>
+      <h3 class="sub" style="margin-top:0">三道赛题面对同一个对象</h3>
+      <ul class="gaps">
+        <li class="t1"><b>赛题一</b><span>预测它下一刻的样子：形状、电流和磁场怎样随时间演化。</span></li>
+        <li class="t2"><b>赛题二</b><span>让它按计划建立、成形、稳定运行，再平稳熄灭。</span></li>
+        <li class="t3"><b>赛题三</b><span>为它设计一座装置：磁体、真空室和各个工程系统。</span></li>
+      </ul>
+      <p class="note">图中是托卡马克装置的截面。等离子体被一层层磁面包裹，悬浮在真空室中央，四周的线圈产生磁场来约束和控制它。</p>
+    </div>
+  </div>
+  <div class="scroller">
+    <table class="tbl">
+      <thead><tr><th>赛题</th><th>做什么</th><th>怎么比</th><th>怎么验</th><th>面向的队伍</th></tr></thead>
+      <tbody>
+        <tr class="t1"><th><a href="#t1">赛题一</a></th><td>预测整炮放电的演化，又准又快</td><td>算法打榜，留出装置盲测</td><td>先算后放，用实验对答案</td><td>科学计算、AI for Science</td></tr>
+        <tr class="t2"><th><a href="#t2">赛题二</a></th><td>AI 自主完成一次完整放电</td><td>仿真打榜，安全审查，真机实验定名次</td><td>入围队伍上机实验</td><td>控制、强化学习、智能体</td></tr>
+        <tr class="t3"><th><a href="#t3">赛题三</a></th><td>智能体完成物理与工程联动的设计</td><td>专家评审，决赛现场命题</td><td>接入真实设计任务试用</td><td>智能体、工业软件、聚变工程</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 赛题一 -->
+<section class="topic t1" id="t1">
+  <header class="topic-head">
+    <div class="num">01</div>
+    <div>
+      <p class="kicker">仿真验证 · 算法打榜</p>
+      <h2>聚变放电全过程集成模拟加速</h2>
+      <p class="slogan">用 AI，让仿真跑赢等离子体</p>
+    </div>
+  </header>
+
+  <div class="two">
+    <div>
+      <h3>赛题背景</h3>
+      <div class="prose">
+        <p>一次聚变放电从等离子体建立、电流爬升、平顶运行到熄灭，短则几秒，长则上千秒。要在计算机里完整复现它，需要同时求解三组相互耦合的方程：决定等离子体形状的磁流体平衡方程（自由边界 Grad-Shafranov 方程），决定线圈和真空室感应电流的电路方程，以及决定电流和温度分布的输运方程。</p>
+        <p>现有的放电模拟程序（如 DINA、FGE 一类的自由边界平衡演化程序）可以把一次放电算准，但计算通常远慢于放电本身。</p>
+        <p>如果仿真能比真实放电更快，每一次实验都可以先在计算机里预演，控制算法可以在仿真里练习上百万次，运行中的装置也能提前预判下一刻的状态。</p>
+      </div>
+    </div>
+    <div class="task">
+      <h3><i>做什么</i>赛题任务</h3>
+      <p>利用人工智能与科学计算方法，对聚变放电全过程的集成模拟进行高精度加速。</p>
+      <dl class="io">
+        <div><dt>给定</dt><dd>装置几何结构、初始状态，以及线圈电压、加热功率等执行机构的时间指令。</dd></div>
+        <div><dt>预测</dt><dd>整炮放电的演化：磁通分布、等离子体边界与 X 点位置、等离子体电流、线圈与真空室电流，以及内感、比压、安全因子等关键参量。</dd></div>
+        <div><dt>要求</dt><dd>算得准，算得快，换一台装置、换一组参数仍然可靠。</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="stack">
+    <figure class="fig">
+      <div class="scroller"><img class="shot" style="min-width:640px" src="/images/beijing-challenge/eq.webp" loading="lazy" alt="一次放电中八个时刻的等离子体截面，从 200 毫秒到 650 毫秒，形状逐步变化。"></div>
+      <figcaption>一次放电中八个时刻的等离子体截面。橙线是等离子体边界，蓝线是装置内壁，灰线是磁面。赛题一要预测的，就是这样一串随时间变化的画面，以及背后的电流和磁场。</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <div class="scroller">
+        <svg viewBox="0 0 880 372" role="img" aria-label="精度与速度示意图：高保真模拟程序准但慢，简化模型快但适用范围窄，赛题目标区位于右上角，要求又准又快且快于实时。">
+          <defs>
+            <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-cur"/></marker>
+            <marker id="a1c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-acc"/></marker>
+          </defs>
+          <line x1="90" y1="320" x2="846" y2="320" class="s-cur" stroke-width="1.4" marker-end="url(#a1)"/>
+          <line x1="90" y1="320" x2="90" y2="34" class="s-cur" stroke-width="1.4" marker-end="url(#a1)"/>
+          <text x="468" y="356" text-anchor="middle" font-size="13" class="f-cur">计算速度</text>
+          <text x="96" y="342" font-size="12" class="t-muted">慢</text><text x="830" y="342" text-anchor="end" font-size="12" class="t-muted">快</text>
+          <text x="54" y="182" text-anchor="middle" font-size="13" class="f-cur" transform="rotate(-90 54 182)">物理精度</text>
+          <text x="78" y="312" text-anchor="end" font-size="12" class="t-muted">粗</text><text x="78" y="54" text-anchor="end" font-size="12" class="t-muted">准</text>
+          <line x1="590" y1="320" x2="590" y2="40" class="s-muted" stroke-width="1" stroke-dasharray="5 5"/>
+          <text x="582" y="306" text-anchor="end" font-size="12" class="t-muted">实时线：算得和放电一样快</text>
+          <ellipse cx="226" cy="106" rx="118" ry="42" class="f-paper s-cur" stroke-width="1.4"/>
+          <text x="226" y="101" text-anchor="middle" font-size="13.5" font-weight="600" class="t-ink">高保真集成模拟程序</text>
+          <text x="226" y="122" text-anchor="middle" font-size="12" class="t-muted">准，但远慢于实时</text>
+          <ellipse cx="716" cy="262" rx="112" ry="40" class="f-paper s-cur" stroke-width="1.4"/>
+          <text x="716" y="257" text-anchor="middle" font-size="13.5" font-weight="600" class="t-ink">经验公式与简化模型</text>
+          <text x="716" y="278" text-anchor="middle" font-size="12" class="t-muted">快，但只在局部工况可靠</text>
+          <rect x="612" y="52" width="222" height="96" rx="10" class="f-tint s-acc" stroke-width="1.8"/>
+          <text x="723" y="88" text-anchor="middle" font-size="15" font-weight="700" class="t-acc">赛题目标区</text>
+          <text x="723" y="111" text-anchor="middle" font-size="12.5" class="t-ink">又准又快，快于实时</text>
+          <text x="723" y="130" text-anchor="middle" font-size="12.5" class="t-ink">换装置、换参数仍可靠</text>
+          <line x1="348" y1="104" x2="604" y2="100" class="s-acc" stroke-width="2" marker-end="url(#a1c)"/>
+          <text x="476" y="90" text-anchor="middle" font-size="12.5" class="t-acc">用 AI 加速数值算法</text>
+          <line x1="716" y1="220" x2="720" y2="156" class="s-acc" stroke-width="2" marker-end="url(#a1c)"/>
+          <text x="732" y="194" font-size="12.5" class="t-acc">用物理约束提升代理模型</text>
+        </svg>
+      </div>
+      <figcaption>两条路线通向同一个目标区：让准的程序变快，或让快的模型变准。示意图，不代表具体数值。</figcaption>
+    </figure>
+
+    <div>
+      <h3>三级关卡，逐级加入物理</h3>
+      <ol class="ladder">
+        <li><span class="lv">关卡一</span><strong>一帧平衡</strong>自由边界 Grad-Shafranov 方程的静态求解，作为入门关。<em>目标：跨装置、跨参数范围的高精度亚毫秒级求解</em></li>
+        <li><span class="lv">关卡二</span><strong>平衡演化</strong>平衡方程与电路方程耦合，随时间推进，包含垂直不稳定性的增长过程。<em>目标：长时间滚动预测不发散</em></li>
+        <li><span class="lv">关卡三</span><strong>整炮集成</strong>加入电流扩散与输运，从电流爬升到熄灭完整模拟一次放电。<em>目标：整炮计算快于实时</em></li>
+      </ol>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>技术路线不限</h3>
+        <ul class="tags">
+          <li>用 AI 加速现有数值算法</li><li>用 AI 发现新的数值算法</li><li>代理模型</li><li>神经算子</li><li>物理信息神经网络</li><li>可微分、GPU 原生求解器</li><li>AI 与数值方法的混合方案</li>
+        </ul>
+      </div>
+      <div>
+        <h3>数据与基准</h3>
+        <ul class="list">
+          <li><b>多装置数据</b><span>覆盖多台不同构型的装置，以高保真模拟数据为主，辅以真实放电数据。</span></li>
+          <li><b>留出盲测</b><span>公开训练集、公开验证集、封存盲测集三段划分，留出一台参赛者从未见过的装置做零样本评测。</span></li>
+          <li><b>统一格式</b><span>统一坐标、单位和时间基准，配套术语表、读取脚本和可视化工具。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h3><i>怎么比</i>评价标准</h3>
+      <div class="weights" aria-hidden="true"><span style="flex:40">精度 40</span><span style="flex:25">速度 25</span><span style="flex:25">鲁棒性 25</span><span style="flex:10">10</span></div>
+      <dl class="wlist">
+        <div><dt>精度 40%</dt><dd>磁通分布、边界与 X 点位置、电流及关键参量随时间演化的误差。</dd></div>
+        <div><dt>速度 25%</dt><dd>统一计算环境下，模拟一秒放电所需的计算时间。</dd></div>
+        <div><dt>鲁棒性 25%</dt><dd>未见装置、未见参数区间、输入扰动下的表现，以及长时间预测是否发散。</dd></div>
+        <div><dt>物理一致性 10%</dt><dd>平衡方程残差、磁通与电流守恒。</dd></div>
+      </dl>
+      <p class="note">精度达到门槛后才计速度分，防止“快而不准”。权重为建议值。</p>
+    </div>
+
+    <div>
+      <h3><i>怎么验</i>装置验证</h3>
+      <p class="verify">决赛设“先算后放”环节。参赛队先提交对一次计划放电的预测，再由真实装置放电，用实验结果对答案。</p>
+    </div>
+
+    <div>
+      <h3><i>要准备什么</i>筹办清单</h3>
+      <ul class="prep">
+        <li><b>多装置数据集</b>由聚变团队计算并整理参考解，完成格式统一和授权。</li>
+        <li><b>统一评测环境</b>固定硬件规格的云端算力，用于公平地给速度评分。</li>
+        <li><b>基线与入门包</b>两到三个可运行的基线、评分脚本、术语表和可视化工具。</li>
+      </ul>
+    </div>
+
+    <div class="value">
+      <div>
+        <h4>对聚变的价值</h4>
+        <ul>
+          <li>让“虚拟实验”成为日常工具。新方案先在计算机里放电，再上装置，节省宝贵的实验机时。</li>
+          <li>为智能控制提供训练场。强化学习和模型预测控制都依赖又快又准的模拟器。</li>
+          <li>为未来装置的运行预演和实时预测打下基础。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>对人工智能的价值</h4>
+        <ul>
+          <li>一个有物理标准答案的硬基准：多方程耦合，边界随时间移动，时间尺度从毫秒跨到秒。</li>
+          <li>检验神经算子和科学基础模型的真实泛化能力，换一台装置是否仍然可靠。</li>
+          <li>沉淀开放数据集和长期榜单，成为科学智能社区的公共资产。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 赛题二 -->
+<section class="topic t2" id="t2">
+  <header class="topic-head">
+    <div class="num">02</div>
+    <div>
+      <p class="kicker">真机验证 · 实验评测</p>
+      <h2>装置放电全流程智能接管</h2>
+      <p class="slogan">用 AI，完成一次聚变放电的起飞、巡航与降落</p>
+    </div>
+  </header>
+
+  <div class="two">
+    <div>
+      <h3>赛题背景</h3>
+      <div class="prose">
+        <p>一次放电像一次航班。等离子体建立和电流爬升是起飞，平顶运行是巡航，电流下降和安全熄灭是降落。</p>
+        <p>今天，每个阶段都依靠资深实验人员预先编排波形、逐炮调试参数。已有的人工智能控制成果，大多集中在巡航阶段的位形控制。</p>
+        <p>未来的聚变电站需要长时间、高可靠、少人值守地运行。本题要求人工智能接管整个航程。</p>
+      </div>
+    </div>
+    <div class="task">
+      <h3><i>做什么</i>赛题任务</h3>
+      <p>构建人工智能控制系统，在 400–600 kA 等离子体电流水平上，自主完成一次完整放电。</p>
+      <dl class="io">
+        <div><dt>流程</dt><dd>等离子体建立后的电流爬升、位形成形、平顶稳定运行、电流下降与安全熄灭。</dd></div>
+        <div><dt>对象</dt><dd>以磁控制为主：等离子体电流、位置、形状和垂直稳定性。密度与加热的协同控制可作为扩展项。</dd></div>
+        <div><dt>要求</dt><dd>全程稳定，不超出装置安全限值，尽量减少人工干预。</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div class="pair">
+      <figure>
+        <img class="white" src="/images/beijing-challenge/device.webp" loading="lazy" alt="球形环聚变装置的剖面渲染图，右侧彩色区域表示等离子体截面。">
+        <figcaption>装置剖面示意。彩色区域是被磁场约束的等离子体截面。</figcaption>
+      </figure>
+      <figure>
+        <img class="dark" src="/images/beijing-challenge/cam.webp" loading="lazy" alt="真实聚变装置内部的照片：中心柱周围是一圈粉色的等离子体辉光。">
+        <figcaption>相机拍到的真实等离子体。赛题二要控制的，就是它的电流、位置和形状。</figcaption>
+      </figure>
+    </div>
+
+    <figure class="fig">
+      <div class="scroller">
+        <svg viewBox="0 0 880 386" role="img" aria-label="一次放电的等离子体电流波形：电流从零爬升到 400 至 600 千安的平台，平顶运行后下降到零。三条横杠标出三个难度等级各自接管的时间范围。">
+          <g class="s-muted" stroke-width="1" fill="none">
+            <path d="M110 30V24H328V30"/><path d="M332 30V24H618V30"/><path d="M622 30V24H800V30"/>
+          </g>
+          <g font-size="13" text-anchor="middle" class="t-acc" font-weight="600">
+            <text x="219" y="16">起飞</text><text x="475" y="16">巡航</text><text x="711" y="16">降落</text>
+          </g>
+          <rect x="70" y="70" width="780" height="53.3" class="f-tint"/>
+          <text x="844" y="91" text-anchor="end" font-size="12.5" class="t-acc">目标平台 400–600 kA</text>
+          <line x1="70" y1="230" x2="850" y2="230" class="s-cur" stroke-width="1.4"/>
+          <line x1="70" y1="230" x2="70" y2="44" class="s-cur" stroke-width="1.4"/>
+          <g class="s-cur" stroke-width="1.2"><line x1="65" y1="70" x2="70" y2="70"/><line x1="65" y1="123.3" x2="70" y2="123.3"/></g>
+          <g font-size="12" text-anchor="end" class="t-muted"><text x="60" y="74">600</text><text x="60" y="127.5">400</text><text x="60" y="234">0</text></g>
+          <text x="76" y="52" font-size="12" class="t-muted">等离子体电流 / kA</text>
+          <text x="850" y="248" text-anchor="end" font-size="12" class="t-muted">时间</text>
+          <g class="s-line" stroke-width="1" stroke-dasharray="4 4"><line x1="140" y1="44" x2="140" y2="230"/><line x1="330" y1="44" x2="330" y2="230"/><line x1="620" y1="44" x2="620" y2="230"/><line x1="770" y1="44" x2="770" y2="230"/></g>
+          <path d="M110 230L140 205L330 97L620 97L800 230" fill="none" class="s-acc" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
+          <g font-size="12.5" text-anchor="middle" class="f-cur">
+            <text x="118" y="248">建立</text><text x="235" y="248">电流爬升与位形成形</text><text x="475" y="248">平顶运行</text><text x="695" y="248">电流下降</text><text x="790" y="248">熄灭</text>
+          </g>
+          <g class="f-acc">
+            <rect x="330" y="264" width="290" height="8" rx="4"/><rect x="140" y="282" width="480" height="8" rx="4"/><rect x="110" y="300" width="690" height="8" rx="4"/>
+          </g>
+          <g font-size="12" class="t-acc">
+            <text x="628" y="272">一级　平顶接管</text><text x="628" y="290">二级　爬升到平顶</text><text x="808" y="308">三级</text>
+          </g>
+          <g fill="none" class="s-terra" stroke-width="1.8">
+            <ellipse cx="125" cy="352" rx="5" ry="5"/><ellipse cx="200" cy="352" rx="9" ry="12"/><ellipse cx="290" cy="352" rx="12" ry="19"/>
+            <ellipse cx="475" cy="350" rx="14" ry="23"/><path d="M475 373L466 383M475 373L485 383"/>
+            <ellipse cx="695" cy="352" rx="10" ry="15"/><ellipse cx="790" cy="352" rx="4.5" ry="4.5"/>
+          </g>
+        </svg>
+      </div>
+      <figcaption>全流程接管覆盖从等离子体建立到安全熄灭的整条波形。底部小图示意等离子体截面由小到大、成形、再收缩的变化。时间轴为示意。</figcaption>
+    </figure>
+
+    <div>
+      <h3>三级难度，逐级放权</h3>
+      <ol class="ladder">
+        <li><span class="lv">一级</span><strong>平顶接管</strong>在给定的平顶段接管电流与位形控制。<em>巡航交给 AI</em></li>
+        <li><span class="lv">二级</span><strong>爬升到平顶</strong>从电流爬升开始接管，完成位形成形并平稳进入平顶。<em>起飞和巡航交给 AI</em></li>
+        <li><span class="lv">三级</span><strong>全流程接管</strong>从等离子体建立到安全熄灭，全程不需要人工干预。<em>整个航程交给 AI</em></li>
+      </ol>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>技术路线不限</h3>
+        <ul class="list">
+          <li><b>智能体调度</b><span>由智能体按放电阶段编排和切换多个控制器，识别异常并调整策略。</span></li>
+          <li><b>强化学习</b><span>在仿真中学习控制策略，再迁移到真实装置。</span></li>
+          <li><b>模型预测控制</b><span>基于快速模型在线滚动优化。</span></li>
+          <li><b>混合方案</b><span>与传统反馈控制相结合。</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>三个阶段，从仿真到真机</h3>
+        <ul class="list">
+          <li><b>仿真打榜</b><span>在高保真仿真环境中闭环评测，随机改变初始条件和扰动。</span></li>
+          <li><b>安全审查</b><span>算法须在控制系统的实时周期内运行，通过硬件在环测试和专家安全审查。</span></li>
+          <li><b>真机验证</b><span>入围队伍在真实聚变装置上机实验，以实验结果定名次。</span></li>
+        </ul>
+        <p class="note">所有 AI 指令先经过保护层，线圈电流、电压和受力不超限；出现异常时自动切回常规控制并安全停机。</p>
+      </div>
+    </div>
+
+    <div>
+      <h3><i>怎么比</i>评价标准</h3>
+      <div class="weights" aria-hidden="true"><span style="flex:30">完成度 30</span><span style="flex:25">精度 25</span><span style="flex:20">安全 20</span><span style="flex:15">鲁棒 15</span><span style="flex:10">10</span></div>
+      <dl class="wlist">
+        <div><dt>完成度 30%</dt><dd>各阶段是否无破裂完成，平顶持续时间。</dd></div>
+        <div><dt>控制精度 25%</dt><dd>等离子体电流、位置、形状的跟踪误差。</dd></div>
+        <div><dt>安全与稳定 20%</dt><dd>有无垂直位移事件，是否守住装置限值，能否安全停机。</dd></div>
+        <div><dt>鲁棒与迁移 15%</dt><dd>扰动工况下的表现，从仿真到真机的性能保持率。</dd></div>
+        <div><dt>自主程度 10%</dt><dd>人工干预次数和参数整定工作量。</dd></div>
+      </dl>
+      <p class="note">真机阶段安全审查一票否决。权重为建议值。</p>
+    </div>
+
+    <div>
+      <h3><i>怎么验</i>装置验证</h3>
+      <p class="verify">本题以真机实验为最终评测。入围方案在真实聚变装置上完成 400–600 kA 放电实验。</p>
+    </div>
+
+    <div>
+      <h3><i>要准备什么</i>筹办清单</h3>
+      <ul class="prep">
+        <li><b>高保真仿真环境</b>容器化部署，支持在云端批量闭环评测。</li>
+        <li><b>实时与安全测试</b>硬件在环测试平台、保护逻辑和上机安全规程。</li>
+        <li><b>装置机时</b>决赛上机名额、实验排期和现场技术支持。</li>
+      </ul>
+    </div>
+
+    <div class="value">
+      <div>
+        <h4>对聚变的价值</h4>
+        <ul>
+          <li>把放电运行从依赖个人经验推向自主运行，这是聚变电站长时间可靠运行的前提。</li>
+          <li>减少逐炮调试，提高放电成功率和装置利用率。</li>
+          <li>全流程的实验数据和控制方案，可为更大规模装置的运行控制提供参考。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>对人工智能的价值</h4>
+        <ul>
+          <li>物理世界里最严苛的决策控制考场之一：毫秒级闭环，强非线性，不允许失误。</li>
+          <li>直接检验“仿真训练、真机部署”的迁移能力和安全强化学习方法。</li>
+          <li>让智能体走出对话框，调度真实的大科学装置。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 赛题三 -->
+<section class="topic t3" id="t3">
+  <header class="topic-head">
+    <div class="num">03</div>
+    <div>
+      <p class="kicker">开放命题 · 专家评审</p>
+      <h2>智能体参与聚变堆设计</h2>
+      <p class="slogan">用 AI，画出下一座“人造太阳”的蓝图</p>
+    </div>
+  </header>
+
+  <div class="two">
+    <div>
+      <h3>赛题背景</h3>
+      <div class="prose">
+        <p>设计一座聚变堆，需要等离子体物理、超导磁体、结构力学、热工、材料等十几个专业反复协调。物理上希望磁场更强、等离子体更大，工程上要面对应力、热负荷、空间和造价的限制。一轮设计迭代常常以月计。</p>
+        <p>大模型智能体已经能读文献、写代码、调用专业软件。本题邀请参赛者让智能体成为设计团队的一员。</p>
+      </div>
+    </div>
+    <div class="task">
+      <h3><i>做什么</i>赛题任务</h3>
+      <p>构建能参与聚变堆设计的智能体或多智能体系统，形成可供他人使用的智能设计产品。</p>
+      <dl class="io">
+        <div><dt>给定</dt><dd>顶层设计目标，如聚变功率、脉冲长度、尺寸与造价约束。</dd></div>
+        <div><dt>完成</dt><dd>智能体自主完成物理与工程联动的设计迭代，输出自洽的设计方案。</dd></div>
+        <div><dt>范围</dt><dd>自由选题。装置类型、燃料路线和技术路线不限，可使用开源设计工具（如 PROCESS、Bluemira、Paramak）或自研工具。</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="stack">
+    <div>
+      <h3>物理设计：算清等离子体</h3>
+      <figure class="fig">
+        <div class="scroller">
+<!-- PHYS-FIG -->
+<svg viewBox="0 0 880 322" role="img" aria-label="物理设计的三张图：左为平衡位形，嵌套的磁面围绕磁轴；中为压强和安全因子从芯部到边界的剖面；右为运行空间，设计点位于电流极限、密度极限和低密度极限围成的稳定运行区内。">
+<g font-size="13.5" font-weight="700" class="t-ink"><text x="30" y="22">① 平衡位形：什么形状</text><text x="330" y="22">② 剖面：内部怎样分布</text><text x="610" y="22">③ 运行空间：能否稳定运行</text></g>
+<line x1="44" y1="46" x2="44" y2="298" class="s-muted" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="30" y="312" font-size="12" class="t-muted">中心轴</text>
+<path d="M217.2 172.0L217.1 170.0L217.1 167.9L217.0 165.9L216.8 163.9L216.7 161.8L216.4 159.8L216.2 157.7L215.9 155.6L215.5 153.5L215.1 151.3L214.7 149.1L214.1 146.9L213.6 144.7L213.0 142.4L212.3 140.1L211.5 137.8L210.7 135.4L209.8 132.9L208.8 130.4L207.8 127.9L206.6 125.3L205.3 122.6L204.0 119.8L202.5 117.0L200.9 114.1L199.1 111.1L197.2 108.1L195.2 104.9L192.9 101.7L190.5 98.4L187.8 95.0L184.9 91.5L181.8 87.9L178.4 84.2L174.7 80.5L170.7 76.7L166.4 72.9L161.8 69.2L156.7 65.6L151.4 62.1L145.7 59.0L139.8 56.5L133.8 54.7L127.8 53.9L122.0 54.4L116.8 56.4L112.3 59.7L108.5 64.2L105.4 69.4L103.0 75.2L101.0 81.1L99.5 87.1L98.3 92.9L97.3 98.6L96.5 104.0L95.9 109.2L95.3 114.1L94.9 118.9L94.5 123.4L94.2 127.8L93.9 132.0L93.7 136.1L93.5 140.0L93.4 143.8L93.2 147.6L93.1 151.2L93.0 154.8L93.0 158.3L92.9 161.8L92.9 165.2L92.8 168.6L92.8 172.0L92.8 175.4L92.9 178.8L92.9 182.2L93.0 185.7L93.0 189.2L93.1 192.8L93.2 196.4L93.4 200.2L93.5 204.0L93.7 207.9L93.9 212.0L94.2 216.2L94.5 220.6L94.9 225.1L95.3 229.9L95.9 234.8L96.5 240.0L97.3 245.4L98.3 251.1L99.5 256.9L101.0 262.9L103.0 268.8L105.4 274.6L108.5 279.8L112.3 284.3L116.8 287.6L122.0 289.6L127.8 290.1L133.8 289.3L139.8 287.5L145.7 285.0L151.4 281.9L156.7 278.4L161.8 274.8L166.4 271.1L170.7 267.3L174.7 263.5L178.4 259.8L181.8 256.1L184.9 252.5L187.8 249.0L190.5 245.6L192.9 242.3L195.2 239.1L197.2 235.9L199.1 232.9L200.9 229.9L202.5 227.0L204.0 224.2L205.3 221.4L206.6 218.7L207.8 216.1L208.8 213.6L209.8 211.1L210.7 208.6L211.5 206.2L212.3 203.9L213.0 201.6L213.6 199.3L214.1 197.1L214.7 194.9L215.1 192.7L215.5 190.5L215.9 188.4L216.2 186.3L216.4 184.2L216.7 182.2L216.8 180.1L217.0 178.1L217.1 176.1L217.1 174.0Z" class="f-tint s-acc" stroke-width="2.4"/>
+<path d="M190.4 172.0L190.4 171.1L190.4 170.3L190.3 169.4L190.3 168.6L190.2 167.7L190.1 166.8L190.0 165.9L189.9 165.0L189.8 164.1L189.6 163.2L189.5 162.3L189.3 161.3L189.0 160.3L188.8 159.4L188.5 158.4L188.2 157.3L187.9 156.3L187.5 155.2L187.1 154.1L186.7 153.0L186.2 151.9L185.6 150.7L185.0 149.6L184.4 148.4L183.7 147.2L182.9 145.9L182.0 144.7L181.1 143.5L180.1 142.3L179.0 141.1L177.8 140.0L176.6 138.9L175.2 137.9L173.8 137.1L172.3 136.3L170.7 135.7L169.1 135.2L167.5 135.0L165.9 135.0L164.3 135.2L162.7 135.6L161.2 136.2L159.7 137.1L158.4 138.1L157.2 139.2L156.0 140.5L155.0 141.8L154.1 143.2L153.3 144.6L152.6 146.0L151.9 147.5L151.3 148.9L150.8 150.3L150.4 151.6L150.0 153.0L149.6 154.3L149.3 155.6L149.1 156.8L148.8 158.0L148.6 159.2L148.4 160.4L148.3 161.5L148.1 162.6L148.0 163.7L147.9 164.8L147.8 165.9L147.7 166.9L147.7 167.9L147.6 169.0L147.6 170.0L147.6 171.0L147.6 172.0L147.6 173.0L147.6 174.0L147.6 175.0L147.7 176.1L147.7 177.1L147.8 178.1L147.9 179.2L148.0 180.3L148.1 181.4L148.3 182.5L148.4 183.6L148.6 184.8L148.8 186.0L149.1 187.2L149.3 188.4L149.6 189.7L150.0 191.0L150.4 192.4L150.8 193.7L151.3 195.1L151.9 196.5L152.6 198.0L153.3 199.4L154.1 200.8L155.0 202.2L156.0 203.5L157.2 204.8L158.4 205.9L159.7 206.9L161.2 207.8L162.7 208.4L164.3 208.8L165.9 209.0L167.5 209.0L169.1 208.8L170.7 208.3L172.3 207.7L173.8 206.9L175.2 206.1L176.6 205.1L177.8 204.0L179.0 202.9L180.1 201.7L181.1 200.5L182.0 199.3L182.9 198.1L183.7 196.8L184.4 195.6L185.0 194.4L185.6 193.3L186.2 192.1L186.7 191.0L187.1 189.9L187.5 188.8L187.9 187.7L188.2 186.7L188.5 185.6L188.8 184.6L189.0 183.7L189.3 182.7L189.5 181.7L189.6 180.8L189.8 179.9L189.9 179.0L190.0 178.1L190.1 177.2L190.2 176.3L190.3 175.4L190.3 174.6L190.4 173.7L190.4 172.9Z" fill="none" class="s-terra" stroke-width="1.4"/>
+<path d="M197.8 172.0L197.8 170.8L197.8 169.6L197.7 168.4L197.7 167.3L197.6 166.1L197.5 164.8L197.3 163.6L197.2 162.4L197.0 161.1L196.7 159.9L196.5 158.6L196.2 157.3L195.9 156.0L195.6 154.6L195.2 153.3L194.8 151.9L194.3 150.4L193.8 149.0L193.2 147.5L192.6 146.0L191.9 144.4L191.2 142.8L190.4 141.2L189.5 139.6L188.5 137.9L187.4 136.2L186.3 134.5L185.0 132.8L183.7 131.1L182.2 129.4L180.6 127.7L178.9 126.0L177.0 124.5L175.0 123.0L172.9 121.7L170.7 120.5L168.5 119.5L166.1 118.8L163.7 118.4L161.3 118.3L158.9 118.6L156.6 119.2L154.4 120.1L152.3 121.4L150.4 122.9L148.7 124.7L147.1 126.6L145.7 128.7L144.5 130.8L143.4 133.0L142.5 135.1L141.6 137.3L140.9 139.4L140.2 141.5L139.7 143.5L139.2 145.5L138.8 147.5L138.4 149.3L138.0 151.2L137.8 153.0L137.5 154.7L137.3 156.4L137.1 158.1L136.9 159.7L136.8 161.3L136.7 162.9L136.6 164.4L136.5 166.0L136.4 167.5L136.4 169.0L136.4 170.5L136.3 172.0L136.4 173.5L136.4 175.0L136.4 176.5L136.5 178.0L136.6 179.6L136.7 181.1L136.8 182.7L136.9 184.3L137.1 185.9L137.3 187.6L137.5 189.3L137.8 191.0L138.0 192.8L138.4 194.7L138.8 196.5L139.2 198.5L139.7 200.5L140.2 202.5L140.9 204.6L141.6 206.7L142.5 208.9L143.4 211.0L144.5 213.2L145.7 215.3L147.1 217.4L148.7 219.3L150.4 221.1L152.3 222.6L154.4 223.9L156.6 224.8L158.9 225.4L161.3 225.7L163.7 225.6L166.1 225.2L168.5 224.5L170.7 223.5L172.9 222.3L175.0 221.0L177.0 219.5L178.9 218.0L180.6 216.3L182.2 214.6L183.7 212.9L185.0 211.2L186.3 209.5L187.4 207.8L188.5 206.1L189.5 204.4L190.4 202.8L191.2 201.2L191.9 199.6L192.6 198.0L193.2 196.5L193.8 195.0L194.3 193.6L194.8 192.1L195.2 190.7L195.6 189.4L195.9 188.0L196.2 186.7L196.5 185.4L196.7 184.1L197.0 182.9L197.2 181.6L197.3 180.4L197.5 179.2L197.6 177.9L197.7 176.7L197.7 175.6L197.8 174.4L197.8 173.2Z" fill="none" class="s-ochre" stroke-width="1.4"/>
+<path d="M203.3 172.0L203.3 170.6L203.3 169.2L203.2 167.7L203.1 166.3L203.0 164.9L202.8 163.4L202.7 161.9L202.5 160.5L202.2 159.0L202.0 157.4L201.7 155.9L201.3 154.3L200.9 152.8L200.5 151.2L200.1 149.5L199.5 147.8L199.0 146.1L198.4 144.4L197.7 142.6L196.9 140.8L196.1 138.9L195.2 137.0L194.2 135.1L193.2 133.1L192.0 131.1L190.8 129.1L189.4 127.0L187.9 124.9L186.3 122.8L184.5 120.6L182.6 118.5L180.6 116.4L178.3 114.3L176.0 112.3L173.4 110.5L170.7 108.8L167.9 107.2L165.0 106.0L161.9 105.1L158.8 104.5L155.8 104.4L152.7 104.8L149.8 105.6L147.1 107.0L144.5 108.7L142.2 110.8L140.2 113.2L138.3 115.8L136.7 118.6L135.3 121.4L134.1 124.3L133.1 127.1L132.1 129.9L131.4 132.6L130.7 135.3L130.1 137.9L129.6 140.4L129.1 142.8L128.7 145.2L128.4 147.5L128.1 149.8L127.8 152.0L127.6 154.1L127.4 156.2L127.2 158.3L127.1 160.3L127.0 162.3L126.9 164.3L126.8 166.2L126.8 168.2L126.8 170.1L126.7 172.0L126.8 173.9L126.8 175.8L126.8 177.8L126.9 179.7L127.0 181.7L127.1 183.7L127.2 185.7L127.4 187.8L127.6 189.9L127.8 192.0L128.1 194.2L128.4 196.5L128.7 198.8L129.1 201.2L129.6 203.6L130.1 206.1L130.7 208.7L131.4 211.4L132.1 214.1L133.1 216.9L134.1 219.7L135.3 222.6L136.7 225.4L138.3 228.2L140.2 230.8L142.2 233.2L144.5 235.3L147.1 237.0L149.8 238.4L152.7 239.2L155.8 239.6L158.8 239.5L161.9 238.9L165.0 238.0L167.9 236.8L170.7 235.2L173.4 233.5L176.0 231.7L178.3 229.7L180.6 227.6L182.6 225.5L184.5 223.4L186.3 221.2L187.9 219.1L189.4 217.0L190.8 214.9L192.0 212.9L193.2 210.9L194.2 208.9L195.2 207.0L196.1 205.1L196.9 203.2L197.7 201.4L198.4 199.6L199.0 197.9L199.5 196.2L200.1 194.5L200.5 192.8L200.9 191.2L201.3 189.7L201.7 188.1L202.0 186.6L202.2 185.0L202.5 183.5L202.7 182.1L202.8 180.6L203.0 179.1L203.1 177.7L203.2 176.3L203.3 174.8L203.3 173.4Z" fill="none" class="s-sage" stroke-width="1.4"/>
+<path d="M207.8 172.0L207.8 170.4L207.7 168.8L207.7 167.1L207.6 165.5L207.4 163.9L207.3 162.2L207.1 160.6L206.8 158.9L206.5 157.2L206.2 155.5L205.9 153.7L205.5 151.9L205.0 150.1L204.6 148.3L204.0 146.5L203.4 144.6L202.8 142.6L202.1 140.7L201.3 138.7L200.5 136.6L199.5 134.5L198.5 132.3L197.4 130.1L196.2 127.9L194.9 125.6L193.5 123.2L191.9 120.9L190.2 118.4L188.4 115.9L186.4 113.4L184.3 110.9L182.0 108.4L179.5 105.9L176.7 103.4L173.8 101.0L170.7 98.8L167.5 96.7L164.0 94.8L160.4 93.3L156.7 92.2L152.9 91.5L149.2 91.4L145.5 92.0L142.1 93.2L138.9 95.0L136.0 97.4L133.4 100.2L131.1 103.3L129.1 106.7L127.4 110.1L126.0 113.7L124.7 117.2L123.7 120.6L122.8 124.0L122.0 127.3L121.3 130.5L120.8 133.6L120.3 136.6L119.8 139.6L119.4 142.4L119.1 145.1L118.8 147.8L118.6 150.4L118.4 152.9L118.2 155.4L118.1 157.9L118.0 160.3L117.9 162.7L117.8 165.0L117.8 167.4L117.7 169.7L117.7 172.0L117.7 174.3L117.8 176.6L117.8 179.0L117.9 181.3L118.0 183.7L118.1 186.1L118.2 188.6L118.4 191.1L118.6 193.6L118.8 196.2L119.1 198.9L119.4 201.6L119.8 204.4L120.3 207.4L120.8 210.4L121.3 213.5L122.0 216.7L122.8 220.0L123.7 223.4L124.7 226.8L126.0 230.3L127.4 233.9L129.1 237.3L131.1 240.7L133.4 243.8L136.0 246.6L138.9 249.0L142.1 250.8L145.5 252.0L149.2 252.6L152.9 252.5L156.7 251.8L160.4 250.7L164.0 249.2L167.5 247.3L170.7 245.2L173.8 243.0L176.7 240.6L179.5 238.1L182.0 235.6L184.3 233.1L186.4 230.6L188.4 228.1L190.2 225.6L191.9 223.1L193.5 220.8L194.9 218.4L196.2 216.1L197.4 213.9L198.5 211.7L199.5 209.5L200.5 207.4L201.3 205.3L202.1 203.3L202.8 201.4L203.4 199.4L204.0 197.5L204.6 195.7L205.0 193.9L205.5 192.1L205.9 190.3L206.2 188.5L206.5 186.8L206.8 185.1L207.1 183.4L207.3 181.8L207.4 180.1L207.6 178.5L207.7 176.9L207.7 175.2L207.8 173.6Z" fill="none" class="s-sage" stroke-width="1.4"/>
+<path d="M211.7 172.0L211.6 170.2L211.6 168.4L211.5 166.6L211.4 164.8L211.2 163.0L211.0 161.2L210.8 159.4L210.5 157.5L210.2 155.6L209.9 153.7L209.5 151.8L209.1 149.9L208.6 147.9L208.0 145.9L207.4 143.9L206.8 141.8L206.1 139.6L205.3 137.5L204.4 135.3L203.5 133.0L202.5 130.7L201.3 128.3L200.1 125.9L198.8 123.4L197.4 120.9L195.8 118.3L194.1 115.6L192.3 112.9L190.3 110.1L188.1 107.3L185.7 104.4L183.2 101.5L180.4 98.5L177.4 95.6L174.2 92.7L170.7 89.9L167.0 87.2L163.1 84.7L159.0 82.4L154.6 80.6L150.2 79.2L145.7 78.5L141.3 78.5L137.0 79.3L133.1 81.0L129.5 83.5L126.3 86.6L123.5 90.2L121.2 94.2L119.2 98.4L117.6 102.7L116.2 106.9L115.0 111.1L114.0 115.2L113.2 119.2L112.4 123.1L111.8 126.8L111.3 130.4L110.9 133.9L110.5 137.2L110.2 140.5L109.9 143.6L109.6 146.7L109.4 149.7L109.3 152.6L109.1 155.5L109.0 158.3L108.9 161.1L108.8 163.8L108.8 166.6L108.8 169.3L108.8 172.0L108.8 174.7L108.8 177.4L108.8 180.2L108.9 182.9L109.0 185.7L109.1 188.5L109.3 191.4L109.4 194.3L109.6 197.3L109.9 200.4L110.2 203.5L110.5 206.8L110.9 210.1L111.3 213.6L111.8 217.2L112.4 220.9L113.2 224.8L114.0 228.8L115.0 232.9L116.2 237.1L117.6 241.3L119.2 245.6L121.2 249.8L123.5 253.8L126.3 257.4L129.5 260.5L133.1 263.0L137.0 264.7L141.3 265.5L145.7 265.5L150.2 264.8L154.6 263.4L159.0 261.6L163.1 259.3L167.0 256.8L170.7 254.1L174.2 251.3L177.4 248.4L180.4 245.5L183.2 242.5L185.7 239.6L188.1 236.7L190.3 233.9L192.3 231.1L194.1 228.4L195.8 225.7L197.4 223.1L198.8 220.6L200.1 218.1L201.3 215.7L202.5 213.3L203.5 211.0L204.4 208.7L205.3 206.5L206.1 204.4L206.8 202.2L207.4 200.1L208.0 198.1L208.6 196.1L209.1 194.1L209.5 192.2L209.9 190.3L210.2 188.4L210.5 186.5L210.8 184.6L211.0 182.8L211.2 181.0L211.4 179.2L211.5 177.4L211.6 175.6L211.6 173.8Z" fill="none" class="s-acc" stroke-width="1.4"/>
+<path d="M215.1 172.0L215.1 170.1L215.0 168.1L214.9 166.2L214.8 164.2L214.6 162.3L214.4 160.3L214.1 158.3L213.8 156.3L213.5 154.3L213.1 152.2L212.7 150.2L212.2 148.1L211.7 145.9L211.1 143.8L210.4 141.5L209.7 139.3L208.9 137.0L208.1 134.7L207.2 132.3L206.1 129.8L205.0 127.3L203.8 124.8L202.5 122.1L201.1 119.4L199.5 116.7L197.9 113.8L196.0 110.9L194.1 107.9L191.9 104.9L189.6 101.8L187.0 98.5L184.3 95.3L181.3 91.9L178.0 88.6L174.5 85.2L170.7 81.8L166.7 78.4L162.3 75.2L157.6 72.2L152.7 69.4L147.5 67.1L142.2 65.4L136.9 64.6L131.7 64.6L126.8 65.8L122.3 68.2L118.4 71.5L115.1 75.6L112.4 80.4L110.1 85.4L108.2 90.5L106.7 95.7L105.5 100.8L104.5 105.7L103.6 110.5L102.9 115.1L102.3 119.5L101.8 123.7L101.4 127.8L101.1 131.8L100.7 135.6L100.5 139.2L100.3 142.8L100.1 146.3L99.9 149.7L99.8 153.0L99.7 156.2L99.6 159.5L99.5 162.6L99.5 165.8L99.5 168.9L99.5 172.0L99.5 175.1L99.5 178.2L99.5 181.4L99.6 184.5L99.7 187.8L99.8 191.0L99.9 194.3L100.1 197.7L100.3 201.2L100.5 204.8L100.7 208.4L101.1 212.2L101.4 216.2L101.8 220.3L102.3 224.5L102.9 228.9L103.6 233.5L104.5 238.3L105.5 243.2L106.7 248.3L108.2 253.5L110.1 258.6L112.4 263.6L115.1 268.4L118.4 272.5L122.3 275.8L126.8 278.2L131.7 279.4L136.9 279.4L142.2 278.6L147.5 276.9L152.7 274.6L157.6 271.8L162.3 268.8L166.7 265.6L170.7 262.2L174.5 258.8L178.0 255.4L181.3 252.1L184.3 248.7L187.0 245.5L189.6 242.2L191.9 239.1L194.1 236.1L196.0 233.1L197.9 230.2L199.5 227.3L201.1 224.6L202.5 221.9L203.8 219.2L205.0 216.7L206.1 214.2L207.2 211.7L208.1 209.3L208.9 207.0L209.7 204.7L210.4 202.5L211.1 200.2L211.7 198.1L212.2 195.9L212.7 193.8L213.1 191.8L213.5 189.7L213.8 187.7L214.1 185.7L214.4 183.7L214.6 181.7L214.8 179.8L214.9 177.8L215.0 175.9L215.1 173.9Z" fill="none" class="s-acc" stroke-width="1.4"/>
+<path d="M165.7 172.0h10M170.7 167.0v10" class="s-cur" stroke-width="1.6"/>
+<g class="s-muted" stroke-width="1"><line x1="178.7" y1="172.0" x2="232" y2="172.0"/>
+<line x1="217.1" y1="194.1" x2="232" y2="92"/></g>
+<g font-size="12.5" class="f-cur"><text x="236" y="176.0">磁轴</text><text x="236" y="96">最外磁面</text></g>
+<g class="s-cur" stroke-width="1.3" fill="none"><path d="M352 66V266H540V66"/></g>
+<g font-size="11.5" class="t-muted">
+<text x="346" y="270.0" text-anchor="end">0</text>
+<text x="352.0" y="282" text-anchor="middle">0</text>
+<text x="346" y="170.0" text-anchor="end">0.5</text>
+<text x="446.0" y="282" text-anchor="middle">0.5</text>
+<text x="346" y="70.0" text-anchor="end">1</text>
+<text x="540.0" y="282" text-anchor="middle">1</text>
+<text x="546" y="270.0">0</text>
+<text x="546" y="230.0">1</text>
+<text x="546" y="190.0">2</text>
+<text x="546" y="150.0">3</text>
+<text x="546" y="110.0">4</text>
+<text x="546" y="70.0">5</text>
+</g>
+<text x="446" y="302" text-anchor="middle" font-size="12" class="f-cur">归一化半径（0 为芯部，1 为边界）</text>
+<path d="M352.0 66.0L355.8 66.1L359.5 66.3L363.3 66.7L367.0 67.3L370.8 68.0L374.6 68.9L378.3 69.9L382.1 71.1L385.8 72.5L389.6 74.0L393.4 75.7L397.1 77.5L400.9 79.5L404.6 81.7L408.4 84.0L412.2 86.5L415.9 89.1L419.7 91.9L423.4 94.9L427.2 98.0L431.0 101.3L434.7 104.7L438.5 108.3L442.2 112.1L446.0 116.0L449.8 120.1L453.5 124.3L457.3 128.7L461.0 133.3L464.8 138.0L468.6 142.9L472.3 147.9L476.1 153.1L479.8 158.5L483.6 164.0L487.4 169.7L491.1 175.5L494.9 181.5L498.6 187.7L502.4 194.0L506.2 200.5L509.9 207.1L513.7 213.9L517.4 220.9L521.2 228.0L525.0 235.3L528.7 242.7L532.5 250.3L536.2 258.1L540.0 266.0" fill="none" class="s-acc" stroke-width="2.6"/>
+<path d="M352.0 222.0L363.3 221.9L367.7 221.8L372.1 221.6L376.5 221.4L381.0 221.2L385.4 220.9L389.8 220.6L394.2 220.3L398.6 219.9L403.0 219.4L407.5 218.9L411.9 218.3L416.3 217.7L420.7 217.0L425.1 216.3L429.6 215.5L434.0 214.6L438.4 213.6L442.8 212.5L447.2 211.4L451.6 210.1L456.1 208.7L460.5 207.1L464.9 205.4L469.3 203.5L473.7 201.4L478.1 199.1L482.6 196.6L487.0 193.7L491.4 190.4L495.8 186.8L500.2 182.6L504.7 177.8L509.1 172.3L513.5 165.8L517.9 158.2L522.3 149.0L526.7 137.7L531.2 123.6L535.6 105.5L540.0 81.4" fill="none" class="s-ochre" stroke-width="2.6"/>
+<g font-size="12.5" font-weight="600"><text x="362" y="58" class="t-acc">压强（左轴，芯部为 1）</text>
+<text x="364" y="244.0" class="t-ochre">安全因子 q（右轴）</text></g>
+<path d="M644 66V266H852" class="s-cur" stroke-width="1.3" fill="none"/>
+<path d="M658.1 252.8L677.3 99.3L822.9 99.3Z" class="f-tint s-acc" stroke-width="2.2" stroke-linejoin="round"/>
+<line x1="822.9" y1="99.3" x2="852.0" y2="99.3" class="s-muted" stroke-width="1" stroke-dasharray="4 4"/>
+<g font-size="11.5" class="t-muted">
+<text x="638" y="103.3" text-anchor="end">q=2</text>
+<line x1="640" y1="99.3" x2="644" y2="99.3" class="s-cur" stroke-width="1.2"/>
+<text x="638" y="158.9" text-anchor="end">q=3</text>
+<line x1="640" y1="154.9" x2="644" y2="154.9" class="s-cur" stroke-width="1.2"/>
+<text x="638" y="203.3" text-anchor="end">q=5</text>
+<line x1="640" y1="199.3" x2="644" y2="199.3" class="s-cur" stroke-width="1.2"/>
+</g>
+<g font-size="12" class="f-cur"><text x="614" y="46">等离子体电流（与 1/q 成正比）</text><text x="852" y="284" text-anchor="end">密度</text></g>
+<g font-size="12.5" font-weight="600" class="t-acc">
+<text x="852" y="92.3" text-anchor="end">电流极限</text>
+<text x="752.6" y="192.0" text-anchor="middle" transform="rotate(-43.0 752.6 192.0)">密度极限</text>
+<text x="648" y="302">低密度极限</text>
+</g>
+<line x1="660.6" y1="232.7" x2="666" y2="290" class="s-acc" stroke-width="1"/>
+<text x="733.4" y="126.7" text-anchor="middle" font-size="12.5" class="t-ink">稳定运行区</text>
+<circle cx="727.2" cy="166.0" r="5.5" class="f-acc"/><circle cx="727.2" cy="166.0" r="9.5" fill="none" class="s-acc" stroke-width="1.2"/>
+<text x="713.2" y="170.0" text-anchor="end" font-size="12.5" font-weight="600" class="t-ink">设计点</text>
+</svg>
+<!-- /PHYS-FIG -->
+        </div>
+        <figcaption>物理设计要回答三个问题。等离子体是什么形状：图 ① 是求解平衡方程得到的一组磁面。内部怎样分布：图 ② 是这个平衡的压强和安全因子剖面。能否稳定运行：图 ③ 中，设计点必须落在几条极限围成的稳定运行区内。图 ①② 由解析平衡解计算得到，图 ③ 为示意。</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="scroller"><img class="shot" style="min-width:640px" src="/images/beijing-challenge/multiscale.webp" loading="lazy" alt="聚变物理的多个尺度：粒子回旋、湍流、磁流体、边界与偏滤器、中子学与材料，时间尺度从十亿分之一秒到年。"></div>
+        <figcaption>物理设计还要跨越多个尺度。从左到右依次是粒子回旋、湍流、磁流体平衡、边界与偏滤器、中子学与材料，时间从十亿分之一秒一直到以年计。</figcaption>
+      </figure>
+    </div>
+
+    <div>
+      <h3>工程设计：把装置造出来</h3>
+    <div class="pair">
+      <figure>
+        <img class="dark" src="/images/beijing-challenge/model.webp" loading="lazy" alt="由设计参数自动生成的托卡马克三维模型，包含真空室、线圈和支撑结构。">
+        <figcaption>由设计参数自动生成的三维模型，取自开源工具 Paramak 的示例。</figcaption>
+      </figure>
+      <figure>
+        <img class="white" src="/images/beijing-challenge/loadchain.webp" loading="lazy" alt="工程校核的链条：物理工况、载荷、工程模型、证据转换、决策与裕度。">
+        <figcaption>工程校核的链条。物理工况给出载荷，工程模型算出应力和温度，再对照裕度做判断。</figcaption>
+      </figure>
+    </div>
+    </div>
+
+    <div>
+      <h3>物理与工程联动：智能体把它们串成一轮迭代</h3>
+      <figure class="fig narrow">
+        <img class="shot" src="/images/beijing-challenge/coupling.webp" loading="lazy" alt="各专业模型之间的耦合矩阵：平衡与控制、输运、湍流、加热、磁流体、边界、壁与杂质、中子学、材料、热流体、结构、整厂，颜色表示耦合强弱。">
+        <figcaption>各专业模型之间的耦合关系。深色是同一物理域，青色是需要反复迭代的强反馈，浅色是单向传递的载荷或边界条件。从平衡、输运到结构、整厂，牵一发而动全身。</figcaption>
+      </figure>
+    <figure class="fig">
+      <div class="scroller">
+        <svg viewBox="0 0 880 300" role="img" aria-label="智能体参与设计的流程：设计目标经过物理设计、工程设计、综合校核得到设计方案；校核不通过时自动返回物理设计重新迭代。设计智能体调用并监督每一个环节。">
+          <defs>
+            <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-cur"/></marker>
+            <marker id="a3c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-acc"/></marker>
+          </defs>
+          <rect x="40" y="20" width="800" height="50" rx="8" class="f-tint s-acc" stroke-width="1.6"/>
+          <text x="62" y="50" font-size="15" font-weight="700" class="t-acc">设计智能体</text>
+          <text x="818" y="50" text-anchor="end" font-size="12.5" class="t-ink">理解需求　调用计算程序与 CAD　检索文献与规范　记录每一步依据</text>
+          <g class="s-acc" stroke-width="1.4" stroke-dasharray="4 4">
+            <line x1="110" y1="72" x2="110" y2="124" marker-end="url(#a3c)"/><line x1="275" y1="72" x2="275" y2="124" marker-end="url(#a3c)"/><line x1="440" y1="72" x2="440" y2="124" marker-end="url(#a3c)"/><line x1="605" y1="72" x2="605" y2="124" marker-end="url(#a3c)"/><line x1="770" y1="72" x2="770" y2="124" marker-end="url(#a3c)"/>
+          </g>
+          <text x="118" y="103" font-size="12" class="t-acc">调用与监督</text>
+          <g class="f-paper s-cur" stroke-width="1.4">
+            <rect x="40" y="128" width="140" height="72" rx="6"/><rect x="205" y="128" width="140" height="72" rx="6"/><rect x="370" y="128" width="140" height="72" rx="6"/><rect x="535" y="128" width="140" height="72" rx="6"/><rect x="700" y="128" width="140" height="72" rx="6"/>
+          </g>
+          <g font-size="14.5" font-weight="700" text-anchor="middle" class="t-ink">
+            <text x="110" y="158">设计目标</text><text x="275" y="158">物理设计</text><text x="440" y="158">工程设计</text><text x="605" y="158">综合校核</text><text x="770" y="158">设计方案</text>
+          </g>
+          <g font-size="12" text-anchor="middle" class="t-muted">
+            <text x="110" y="181">功率、脉冲、造价</text><text x="275" y="181">约束、稳定、电流驱动</text><text x="440" y="181">磁体、结构、热负荷</text><text x="605" y="181">约束是否全部满足</text><text x="770" y="181">参数、报告、三维模型</text>
+          </g>
+          <g class="s-cur" stroke-width="1.6">
+            <line x1="182" y1="164" x2="201" y2="164" marker-end="url(#a3)"/><line x1="347" y1="164" x2="366" y2="164" marker-end="url(#a3)"/><line x1="512" y1="164" x2="531" y2="164" marker-end="url(#a3)"/><line x1="677" y1="164" x2="696" y2="164" marker-end="url(#a3)"/>
+          </g>
+          <path d="M605 202V246H275V206" fill="none" class="s-acc" stroke-width="2" marker-end="url(#a3c)"/>
+          <text x="440" y="270" text-anchor="middle" font-size="12.5" class="t-acc">约束不满足时，自动调整参数，再算一轮</text>
+        </svg>
+      </div>
+      <figcaption>智能体不替代某一个设计环节，它负责把各环节串起来，让一轮迭代自动跑完，并留下可追溯的依据。</figcaption>
+    </figure>
+    </div>
+
+    <div class="two">
+      <div>
+        <h3>可选方向，自选其一或组合</h3>
+        <ul class="list">
+          <li><b>总体参数</b><span>从设计目标出发，搜索满足物理与工程约束的装置主参数，给出多目标权衡的方案集。</span></li>
+          <li><b>物理工程联动</b><span>打通平衡计算、线圈设计、受力与结构校核、热负荷评估等环节，一处修改，全链更新。</span></li>
+          <li><b>参数化建模</b><span>由设计参数自动生成可交互的三维模型，支持部件拆解、剖面观察和功能标注。</span></li>
+          <li><b>设计知识助手</b><span>检索文献、规范与历史设计，追溯每个设计决定的依据，辅助设计评审。</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>提交与评审</h3>
+        <ul class="list">
+          <li><b>提交物</b><span>可运行的智能体或软件产品；一份由智能体完成的设计方案和全过程记录；技术说明、AI 使用说明与参考资料来源。</span></li>
+          <li><b>评审流程</b><span>提案初评、中期演示、决赛答辩三轮。</span></li>
+          <li><b>现场命题</b><span>决赛时评审专家当场修改一项设计要求，观察智能体如何重新设计。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <h3><i>怎么比</i>评审维度</h3>
+      <div class="weights" aria-hidden="true"><span style="flex:25">物理 25</span><span style="flex:20">工程 20</span><span style="flex:25">智能 25</span><span style="flex:20">产品 20</span><span style="flex:10">10</span></div>
+      <dl class="wlist">
+        <div><dt>物理自洽 25%</dt><dd>设计点是否满足等离子体物理的各项限制，前后是否自洽。</dd></div>
+        <div><dt>工程可行 20%</dt><dd>磁体、结构、热负荷等工程约束的满足情况。</dd></div>
+        <div><dt>智能与创新 25%</dt><dd>智能体的自主程度、工具调用能力和方法创新。</dd></div>
+        <div><dt>产品完成度 20%</dt><dd>是否可运行、可交互，他人能否直接上手使用。</dd></div>
+        <div><dt>可复核性 10%</dt><dd>第三方用相同模型重算，结果是否一致。</dd></div>
+      </dl>
+      <p class="note">权重为建议值，由专家委员会最终确定。</p>
+    </div>
+
+    <div>
+      <h3><i>怎么验</i>装置验证</h3>
+      <p class="verify">优秀成果可接入真实聚变装置的设计任务试用，由工程团队的实际使用来检验。</p>
+    </div>
+
+    <div>
+      <h3><i>要准备什么</i>筹办清单</h3>
+      <ul class="prep">
+        <li><b>专家委员会</b>物理、工程、人工智能三方面的专家，负责评审和现场命题。</li>
+        <li><b>工具与算力</b>大模型调用额度、设计计算工具链和运行环境。</li>
+        <li><b>选题指南</b>公开的设计目标、参考设计和决赛命题库。</li>
+      </ul>
+    </div>
+
+    <div class="value">
+      <div>
+        <h4>对聚变的价值</h4>
+        <ul>
+          <li>压缩设计迭代周期，让设计团队在同样的时间里探索更大的方案空间。</li>
+          <li>把分散在各个专业、各位专家头脑里的设计知识，沉淀为可复用的工具。</li>
+          <li>形成可以直接使用的智能设计产品，服务聚变堆的工程设计。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>对人工智能的价值</h4>
+        <ul>
+          <li>检验智能体能否胜任真实的复杂工程：长链条推理、调用专业软件、多智能体协作。</li>
+          <li>每个结论都能用物理和工程计算复核，是评测智能体可靠性的理想场景。</li>
+          <li>探索“AI 工程师”的产品形态，经验可以迁移到航空、能源装备等复杂系统的设计。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 三题联动 -->
+<section class="part" id="loop">
+  <h3 class="sub" style="margin-top:0">三道题连成一个闭环</h3>
+  <div class="prose">
+    <p>三道赛题可以分别报名，成果可以互相接力。赛题三设计出的装置，交给赛题一的模拟器做虚拟放电。赛题一的快速模拟器，是赛题二控制算法的训练场。赛题二在真实装置上取得的实验数据，又回头校准模型、修正设计。</p>
+  </div>
+  <figure class="fig">
+    <div class="scroller">
+      <svg viewBox="0 0 880 262" role="img" aria-label="三道赛题的闭环：赛题三把装置参数交给赛题一，赛题一为赛题二提供仿真训练场，赛题二在真实装置上机验证，实验数据再回流用于校准模型和修正设计。">
+        <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-cur"/></marker></defs>
+        <rect x="40" y="36" width="200" height="84" rx="8" class="f-haze-tint s-haze" stroke-width="1.8"/>
+        <rect x="340" y="36" width="200" height="84" rx="8" class="f-sage-tint s-sage" stroke-width="1.8"/>
+        <rect x="640" y="36" width="200" height="84" rx="8" class="f-ochre-tint s-ochre" stroke-width="1.8"/>
+        <g font-size="12.5" text-anchor="middle" font-weight="600">
+          <text x="140" y="62" class="t-haze">赛题三</text><text x="440" y="62" class="t-sage">赛题一</text><text x="740" y="62" class="t-ochre">赛题二</text>
+        </g>
+        <g font-size="17" text-anchor="middle" font-weight="700" class="t-ink">
+          <text x="140" y="92">设计一座聚变堆</text><text x="440" y="92">算清一次放电</text><text x="740" y="92">接管一次放电</text>
+        </g>
+        <g class="s-cur" stroke-width="1.8">
+          <line x1="244" y1="78" x2="334" y2="78" marker-end="url(#a4)"/><line x1="544" y1="78" x2="634" y2="78" marker-end="url(#a4)"/>
+          <line x1="740" y1="124" x2="740" y2="192" marker-end="url(#a4)"/><line x1="440" y1="196" x2="440" y2="126" marker-end="url(#a4)"/><line x1="140" y1="196" x2="140" y2="126" marker-end="url(#a4)"/>
+        </g>
+        <g font-size="12.5" class="f-cur">
+          <text x="290" y="68" text-anchor="middle">装置参数</text><text x="590" y="68" text-anchor="middle">仿真训练场</text>
+          <text x="750" y="163">上机验证</text><text x="450" y="163">实验数据校准模型</text><text x="150" y="163">运行经验修正设计</text>
+        </g>
+        <rect x="40" y="198" width="800" height="46" rx="8" class="f-paper s-cur" stroke-width="1.8"/>
+        <text x="440" y="227" text-anchor="middle" font-size="15" font-weight="700" class="t-ink">真实聚变装置：上机实验，检验三道赛题的成果</text>
+      </svg>
+    </div>
+    <figcaption>设计、模拟、控制首尾相接，真实装置是共同的检验场。</figcaption>
+  </figure>
+</section>
+
+<!-- 三 怎么赛 -->
+<section class="part" id="how">
+  <p class="step"><b>三</b>怎么赛</p>
+  <h2 class="claim">线上比算法，线下上真机</h2>
+
+  <h3 class="sub" style="margin-top:0">五个阶段，三道题各做什么</h3>
+  <div class="scroller">
+    <table class="tbl">
+      <thead><tr><th>阶段</th><th class="t1">赛题一</th><th class="t2">赛题二</th><th class="t3">赛题三</th></tr></thead>
+      <tbody>
+        <tr><th>1　开放报名</th><td>发布多装置数据集、基线和评分脚本</td><td>发布仿真环境和控制接口</td><td>发布设计目标和选题指南</td></tr>
+        <tr><th>2　线上赛</th><td>在线打榜，公开验证集实时排名</td><td>仿真闭环打榜</td><td>提交提案，中期演示</td></tr>
+        <tr><th>3　复核</th><td>留出装置盲测，代码复现</td><td>硬件在环测试，安全审查</td><td>第三方重算设计结果</td></tr>
+        <tr><th>4　真机决赛</th><td>先算后放，现场答辩</td><td>上机实验，现场答辩</td><td>现场命题，现场答辩</td></tr>
+        <tr><th>5　赛后开放</th><td>数据集与榜单长期开放</td><td>实验结果与方案总结发布</td><td>产品试用与转化对接</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">办赛机制</h3>
+  <ul class="rules">
+    <li><b>评分公开</b><span>评分公式和权重赛前公布，赛中不调整。</span></li>
+    <li><b>盲测复核</b><span>决赛使用封存数据或留出装置，限制提交次数；前列队伍提交代码与报告，复现通过后发榜。</span></li>
+    <li><b>降低门槛</b><span>提供术语表、入门教程、可直接运行的基线和容器镜像，让没有聚变背景的团队也能起步。</span></li>
+    <li><b>安全可控</b><span>真机实验前通过硬件在环测试和专家安全审查，AI 指令全程受保护层约束。</span></li>
+    <li><b>多元激励</b><span>真实装置上机机会、赛事总结论文共同署名、榜单长期展示，与奖金并重。</span></li>
+    <li><b>联合出题</b><span>与国内外专家联合出题，面向全球开放报名。</span></li>
+  </ul>
+
+  <h3 class="sub">成果公开与知识产权</h3>
+  <p class="note" style="margin:0 0 12px">以下条款适用于全部三道赛题。</p>
+  <ol class="clauses">
+    <li>参赛成果的知识产权归参赛者或相关合法权利人所有，不因参赛或获奖而发生转移。</li>
+    <li>参赛者应确保参赛成果合法，不侵犯第三方知识产权，并注明所用开源代码、模型、数据及其他第三方资源的来源。</li>
+    <li>获奖团队须按赛题要求提交完整的技术说明和复现材料，接受组委会审核。</li>
+    <li>获奖团队应授权主办方在约定范围内，非独占、无偿地将获奖成果用于赛事宣传、成果展示及科普推广，并保留原作者署名。</li>
+    <li>鼓励参赛团队公开源代码、模型及技术成果，促进聚变领域的技术交流与共享。</li>
+    <li>涉及专利申请、商业秘密及未公开科研成果的，可申请延期或部分公开。涉及商业开发及成果转化的，由相关各方另行协商。</li>
+  </ol>
+</section>
+
+<!-- 四 带来什么 -->
+<section class="part" id="value">
+  <p class="step"><b>四</b>带来什么</p>
+  <h2 class="claim">聚变得到新的研发方式，人工智能得到最硬的考场</h2>
+  <div class="scroller">
+    <table class="tbl">
+      <thead><tr><th>赛题</th><th>对聚变</th><th>对人工智能</th></tr></thead>
+      <tbody>
+        <tr class="t1"><th>赛题一</th><td>虚拟实验成为日常工具，为智能控制和运行预演提供又快又准的模拟器</td><td>有物理标准答案的硬基准，检验神经算子和科学基础模型的泛化能力</td></tr>
+        <tr class="t2"><th>赛题二</th><td>放电运行从依赖个人经验走向自主运行，提高放电成功率和装置利用率</td><td>“仿真训练、真机部署”的真实考场，检验安全强化学习和智能体调度</td></tr>
+        <tr class="t3"><th>赛题三</th><td>设计迭代周期缩短，设计知识沉淀为可复用的智能设计产品</td><td>检验智能体能否胜任长链条、多工具、可复核的真实工程</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">对产业与人才</h3>
+  <div class="value3">
+    <div class="t1">
+      <h3>人工智能企业</h3>
+      <ul>
+        <li>在高价值、高难度的场景里检验大模型、智能体和算力平台。</li>
+        <li>沉淀面向科研与工业用户的产品经验。</li>
+      </ul>
+    </div>
+    <div class="t2">
+      <h3>聚变企业与科研机构</h3>
+      <ul>
+        <li>获得新算法、新工具，缩短从方案到实验的周期。</li>
+        <li>结识跨学科的人才与合作伙伴。</li>
+      </ul>
+    </div>
+    <div class="t3">
+      <h3>区域创新生态</h3>
+      <ul>
+        <li>把人工智能人才引进聚变现场，集聚高水平团队和项目。</li>
+        <li>留下开放数据集、公开基准和长期榜单，供后来者继续使用。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 五 怎么办成 -->
+<section class="part" id="plan">
+  <p class="step"><b>五</b>怎么办成</p>
+  <h2 class="claim">多方共建，各出所长，分步推进</h2>
+
+  <h3 class="sub" style="margin-top:0">各方分工</h3>
+  <div class="scroller">
+    <table class="tbl">
+      <thead><tr><th>参与方</th><th>可以提供</th><th>可以获得</th></tr></thead>
+      <tbody>
+        <tr><th>政府主管部门</th><td><ul><li>统筹指导与政策支持</li><li>场地、宣传与产业对接</li><li>人才和项目的落地通道</li></ul></td><td>人工智能与聚变交叉的创新生态，高水平团队和项目的集聚</td></tr>
+        <tr><th>互联网与人工智能企业</th><td><ul><li>竞赛平台与统一评测算力</li><li>大模型与智能体工具、调用额度</li><li>开发者社区与传播</li></ul></td><td>在高价值场景中检验技术，打磨面向科研和工业用户的产品</td></tr>
+        <tr><th>聚变企业与科研机构</th><td><ul><li>联合出题与专家评审</li><li>数据集、仿真环境与基线</li><li>真实装置机时与实验支持</li></ul></td><td>新算法、新工具，以及跨学科的人才与合作伙伴</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">分工为建议，供筹办各方讨论。</p>
+
+  <h3 class="sub">新奥聚变可以提供的支持</h3>
+  <div class="prose">
+    <p>新奥聚变在 2026 年世界科学智能大赛可控核聚变赛道中联合出题，并完成了从仿真打榜到实机验证的全过程。下列支持已有基础，可以直接用于本次挑战赛。</p>
+  </div>
+  <ul class="facts four">
+    <li><b>700+ 次</b><span>强化学习控制器在玄龙-50U 上的应用次数</span></li>
+    <li><b>≤ 2 cm</b><span>位形控制误差</span></li>
+    <li><b>&lt; 10 kA</b><span>电流控制误差</span></li>
+    <li><b>400–600 kA</b><span>已覆盖的电流平台</span></li>
+  </ul>
+  <p class="note" style="margin-bottom:22px">数据为玄龙-50U 团队报告结果，详见 <a href="https://fusiondigital.club/control/exl50u">fusiondigital.club</a>。</p>
+  <div class="pair wide">
+    <figure>
+      <img src="/images/beijing-challenge/hall.webp" loading="lazy" alt="玄龙-50U 球形环聚变实验装置所在的实验大厅。">
+      <figcaption>玄龙-50U 球形环聚变实验装置，可作为三道赛题的真机验证平台。</figcaption>
+    </figure>
+    <figure>
+      <img src="/images/beijing-challenge/digital.webp" loading="lazy" alt="FusionDigital 数字孪生平台的示意图：装置数据进入数字孪生，智能体分析后经安全校验再回到装置。">
+      <figcaption>FusionDigital 数字孪生平台示意。装置数据、仿真模型和智能体在同一个环境里协同，指令经安全校验后才回到装置。</figcaption>
+    </figure>
+  </div>
+  <div class="scroller" style="margin-top:22px">
+    <table class="tbl">
+      <thead><tr><th>支持</th><th>内容</th><th>用在哪里</th></tr></thead>
+      <tbody>
+        <tr><th>真实装置与机时</th><td>玄龙-50U 球形环装置的上机实验窗口，运行团队现场支持。</td><td>赛题二真机决赛；赛题一“先算后放”</td></tr>
+        <tr><th>高保真仿真环境</th><td>已在 2026 年赛事中使用的装置仿真平台，容器化后供线上闭环评测。</td><td>赛题二仿真打榜；赛题一参考解</td></tr>
+        <tr><th>数据集</th><td>实验放电数据和高保真模拟数据，按统一格式整理后开放。</td><td>赛题一训练与盲测</td></tr>
+        <tr><th>控制接入与安全保障</th><td>控制系统接口、硬件在环测试平台、保护逻辑和上机安全规程。</td><td>赛题二安全审查与上机</td></tr>
+        <tr><th>设计任务与工具</th><td>来自真实装置设计流程的典型任务、参考设计和校核工具。</td><td>赛题三选题与成果试用</td></tr>
+        <tr><th>出题与专家团队</th><td>物理、控制、工程和人工智能方向的专家，参与出题、基线开发、评审和答疑。</td><td>三道赛题</td></tr>
+        <tr><th>办赛经验</th><td>从赛题设计、仿真评测到实机验证的完整流程、评测工具和培训材料。</td><td>三道赛题</td></tr>
+        <tr><th>交流与人才</th><td>研发中心参观、技术研讨，以及实习与合作机会。</td><td>全体参赛队伍</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">具体机时、数据范围和开放方式，在筹办阶段与各方商定。</p>
+
+  <h3 class="sub">筹备节奏</h3>
+  <ol class="stepper six">
+    <li><b>筹备</b>确定组织架构、赛题细则和评分规则；准备数据集、仿真环境和基线。</li>
+    <li><b>发布</b>开放报名，发布入门包和公开数据。</li>
+    <li><b>线上赛</b>在线打榜，提案评审与中期演示。</li>
+    <li><b>复核</b>盲测、代码复现、硬件在环测试和安全审查。</li>
+    <li><b>决赛</b>真机验证、现场答辩、颁奖。</li>
+    <li><b>赛后</b>榜单长期开放，成果总结，转化对接。</li>
+  </ol>
+  <p class="note">各阶段的时间待筹办各方商定。</p>
+
+  <h3 class="sub">风险与对策</h3>
+  <div class="scroller">
+    <table class="tbl">
+      <thead><tr><th>风险</th><th>对策</th></tr></thead>
+      <tbody>
+        <tr><th>数据授权与发布边界不清</th><td>赛前与数据提供方约定授权、署名和发布范围。</td></tr>
+        <tr><th>只拟合仿真器，脱离真实物理</th><td>赛题一设真实放电对照，赛题二以真机实验定名次。</td></tr>
+        <tr><th>真机实验的安全</th><td>保护层、硬件在环测试和专家安全审查，一票否决。</td></tr>
+        <tr><th>评分规则赛中变动引发质疑</th><td>评分公式和权重赛前公布，评分脚本版本冻结。</td></tr>
+        <tr><th>参赛时间耗在数据清洗上</th><td>提供统一格式的数据集、读取脚本和可运行的基线。</td></tr>
+        <tr><th>刷榜与多账号</th><td>限制提交次数，前列队伍代码复核；激励不只靠奖金。</td></tr>
+        <tr><th>只办一届，成果无法延续</th><td>数据集、评分脚本和榜单赛后长期开放，按版本更新。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub">需要共同确定</h3>
+  <ul class="todo">
+    <li>主办、指导与承办单位及署名方式</li>
+    <li>赛程时间表与奖励方案</li>
+    <li>竞赛平台与算力来源</li>
+    <li>数据集的来源与授权范围</li>
+    <li>真机验证的名额、机时与安全规程</li>
+    <li>各赛题评分权重的最终数值</li>
+  </ul>
+  <div class="btns"><a class="btn" href="#home">返回首页</a></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">本稿为整体规划讨论稿。评分权重、赛程安排、各方分工和数据范围均为建议，以组委会正式发布为准。技术支持：<a href="https://fusiondigital.club/">FusionDigital</a>，新奥聚变人工智能团队。</div>
+</footer>
+
+<script>
+/* 视图切换：地址里的 #名称 落在哪个视图，就显示哪个视图 */
+(function(){
+  var root=document.documentElement;
+  function route(){
+    var h=decodeURIComponent(location.hash.slice(1)), el=h?document.getElementById(h):null;
+    var view=el?el.closest('.view'):null, name=view?view.id:'home';
+    root.setAttribute('data-view',name);
+    document.querySelectorAll('.seg a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+name) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    if(el&&el!==view) el.scrollIntoView(); else window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  route();
+})();
+
+/* 首屏截面图：按参数方程生成嵌套磁面，最外层在底部收成 X 点 */
+(function(){
+  var g=document.getElementById('xsec-plasma'); if(!g) return;
+  var NS='http://www.w3.org/2000/svg', R0=252, Z0=206, a=92, k=1.62, d=0.42;
+  function surf(rho){
+    var sh=14*(1-rho*rho), Rb=R0+sh+rho*a*Math.cos(Math.PI/2+d*rho), n=140, p='';
+    for(var i=0;i<=n;i++){
+      var th=i/n*2*Math.PI, s=Math.sin(th);
+      var R=R0+sh+rho*a*Math.cos(th+d*rho*s), Z=Z0+k*rho*a*s;
+      if(s>0) R=Rb+(R-Rb)*Math.sqrt(1-Math.pow(rho,8)*Math.pow(s,4));
+      p+=(i?'L':'M')+R.toFixed(1)+' '+Z.toFixed(1);
+    }
+    return p+'Z';
+  }
+  function add(dd,cls,w,fill){
+    var e=document.createElementNS(NS,'path');
+    e.setAttribute('d',dd); e.setAttribute('class',cls); e.setAttribute('stroke-width',w);
+    if(fill) e.setAttribute('fill-opacity','0.55');
+    g.appendChild(e);
+  }
+  add(surf(1),'f-haze-tint s-haze',2.4,true);
+  [[0.82,'s-sage'],[0.66,'s-sage'],[0.5,'s-ochre'],[0.34,'s-ochre'],[0.18,'s-terra']].forEach(function(r){ add(surf(r[0]),r[1],1.5); });
+  var Rx=R0+a*Math.cos(Math.PI/2+d), Zx=Z0+k*a;
+  add('M'+Rx.toFixed(1)+' '+Zx+'L190 396M'+Rx.toFixed(1)+' '+Zx+'L262 398','s-haze',2.4);
+  var c=document.createElementNS(NS,'circle');
+  c.setAttribute('cx',Rx.toFixed(1)); c.setAttribute('cy',Zx); c.setAttribute('r',3.6); c.setAttribute('class','f-haze');
+  g.appendChild(c);
+})();
+</script>
+</body>
+</html>
