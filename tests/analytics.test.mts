@@ -388,7 +388,10 @@ test("D1 reports distinguish DAU, rolling WAU, current-month MAU, and selected-w
       occurredAt: "2020-01-01T00:00:00.000Z",
       occurredDate: "2020-01-01",
     });
-    await insertAnalyticsEvents([old]);
+    // Retention follows the injected clock, so these fixed 2026 fixtures do not
+    // expire as the wall clock moves on.
+    const reportNow = new Date("2026-08-28T10:00:00.000Z");
+    await insertAnalyticsEvents([old], reportNow);
     assert.equal(Number(database.prepare("SELECT count(*) AS count FROM analytics_events").get()?.count), 0);
 
     const events: StoredAnalyticsEvent[] = [
@@ -415,8 +418,8 @@ test("D1 reports distinguish DAU, rolling WAU, current-month MAU, and selected-w
         occurredAt: "2026-06-15T02:00:00.000Z", occurredDate: "2026-06-15",
       }),
     ];
-    assert.equal(await insertAnalyticsEvents(events), 7);
-    await insertAnalyticsEvents([events[0]]);
+    assert.equal(await insertAnalyticsEvents(events, reportNow), 7);
+    await insertAnalyticsEvents([events[0]], reportNow);
     assert.equal(localStore.insertBatch([old, ...events]), 8);
 
     const report30 = await getAnalyticsReport(30, new Date("2026-08-28T10:00:00.000Z"));
@@ -471,7 +474,7 @@ test("rolling WAU crosses a month boundary while MAU remains in the current cale
       page("cross-month-2", "stable-visitor", "september-session", "2026-09-01T02:00:00.000Z", "2026-09-01"),
       page("cross-month-3", "stable-visitor", "september-session", "2026-09-02T02:00:00.000Z", "2026-09-02"),
       page("cross-month-4", "august-only", "august-only-session", "2026-08-29T02:00:00.000Z", "2026-08-29"),
-    ]);
+    ], new Date("2026-09-02T10:00:00.000Z"));
 
     const report = await getAnalyticsReport(7, new Date("2026-09-02T10:00:00.000Z"));
     assert.equal(report.startDate, "2026-08-27");

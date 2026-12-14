@@ -21,7 +21,10 @@ const RAW_RETENTION_DAYS = 120;
 const MAX_RECENT_SESSIONS = 40;
 const MAX_JOURNEY_STEPS = 16;
 
-export async function insertAnalyticsEvents(events: readonly StoredAnalyticsEvent[]): Promise<number> {
+export async function insertAnalyticsEvents(
+  events: readonly StoredAnalyticsEvent[],
+  now = new Date(),
+): Promise<number> {
   if (events.length === 0) return 0;
   if (events.length > 250) throw new TypeError("An analytics batch may contain at most 250 events");
 
@@ -49,21 +52,25 @@ export async function insertAnalyticsEvents(events: readonly StoredAnalyticsEven
     await d1.batch(statements);
   }
 
-  await deleteExpiredAnalyticsEvents();
+  await deleteExpiredAnalyticsEvents(now);
   return events.length;
 }
 
-export async function deleteExpiredAnalyticsEvents(): Promise<void> {
+// Retention is evaluated against the caller's clock, as in the Hong Kong local
+// store (deploy/aliyun-hk/analytics-store.mjs), so a report for a given instant
+// never depends on when it happens to be computed.
+export async function deleteExpiredAnalyticsEvents(now = new Date()): Promise<void> {
+  const cutoff = new Date(now.getTime() - RAW_RETENTION_DAYS * 86_400_000).toISOString();
   await getD1().prepare(
-    "DELETE FROM analytics_events WHERE occurred_at < strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?)",
-  ).bind(`-${RAW_RETENTION_DAYS} days`).run();
+    "DELETE FROM analytics_events WHERE occurred_at < ?",
+  ).bind(cutoff).run();
 }
 
 export async function getAnalyticsReport(
   days: AnalyticsReportDays,
   now = new Date(),
 ): Promise<AnalyticsReport> {
-  await deleteExpiredAnalyticsEvents();
+  await deleteExpiredAnalyticsEvents(now);
   const { startDate, endDate, dates } = analyticsDateWindow(days, now);
   const monthStart = `${endDate.slice(0, 7)}-01`;
   const weekStart = analyticsDateWindow(7, now).startDate;
