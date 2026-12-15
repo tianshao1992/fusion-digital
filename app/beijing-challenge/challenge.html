@@ -394,7 +394,7 @@ svg text{font-family:var(--text)}
   <h2 class="claim">人工智能已进入聚变研发的各个环节，覆盖全链条的赛事仍是空白</h2>
   <ul class="points">
     <li><b>时机</b>2022 年，深度强化学习首次在托卡马克上控制等离子体位形。2025、2026 年，聚变赛题连续两年出现在 NeurIPS，国内科学智能旗舰赛事也首次设立聚变赛道。</li>
-    <li><b>空白</b>已有公开赛事各攻一个环节。一次放电的全过程模拟、全流程控制，以及物理与工程联动的系统级设计，还没有赛事覆盖。</li>
+    <li><b>空白</b>已有公开赛事各攻一个环节。放电过程模拟的加速、全流程控制，以及物理与工程联动的系统级设计，还没有赛事覆盖。</li>
     <li><b>基础</b>2026 年世界科学智能大赛可控核聚变赛道有 1148 支队伍报名，其中 8 支队伍在真实装置上完成了 23 炮控制实验。从仿真到真机的路已经走通。</li>
   </ul>
   <figure>
@@ -409,7 +409,7 @@ svg text{font-family:var(--text)}
         <div class="cell"><span class="pt"><span>等离子体位形控制 <small>2026</small></span></span></div>
         <div class="rowlab">本次三道赛题</div>
         <div class="band t3"><b>赛题三</b><strong>聚变堆智能设计</strong><span>物理与工程联动的系统级设计</span></div>
-        <div class="band t1"><b>赛题一</b><strong>全过程集成模拟</strong><span>整炮放电，多装置数据集</span></div>
+        <div class="band t1"><b>赛题一</b><strong>放电过程模拟</strong><span>从平衡到整炮，模拟层级可选</span></div>
         <div class="band t2" style="grid-column:span 2"><b>赛题二</b><strong>放电全流程智能接管</strong><span>感知、决策、控制一体，从等离子体建立到安全熄灭</span></div>
         <div></div>
         <div class="final">优秀方案最终在真实聚变装置上验证</div>
@@ -427,10 +427,10 @@ svg text{font-family:var(--text)}
     <article class="tcard t1">
       <img class="ban contain" src="/images/beijing-challenge/eq.webp" loading="lazy" alt="一次放电中八个时刻的等离子体截面，形状随时间变化。">
       <div class="hd"><span class="n">01</span><span class="k">算法打榜</span></div>
-      <h3>聚变放电全过程集成模拟加速</h3>
+      <h3>聚变放电模拟加速</h3>
       <p class="sl">用 AI，让仿真跑赢等离子体</p>
       <dl>
-        <div><dt>做什么</dt><dd>给定装置和控制指令，预测整炮放电的演化。要和现有模拟程序一样准，而且快得多。</dd></div>
+        <div><dt>做什么</dt><dd>给定装置和控制指令，预测平衡位形和放电演化。要和现有模拟程序一样准，而且快得多。模拟到什么程度，与专家共同确定。</dd></div>
         <div><dt>怎么比</dt><dd>比精度、速度、鲁棒性，留出一台没见过的装置做盲测。</dd></div>
         <div><dt>怎么验</dt><dd>先提交预测，再由真实装置放电，用实验对答案。</dd></div>
       </dl>
@@ -839,7 +839,7 @@ svg text{font-family:var(--text)}
 
   <h3 class="sub">三处空白，对应三道赛题</h3>
   <ul class="gaps">
-    <li class="t1"><b>赛题一</b><span>没有赛事覆盖一次放电的全过程模拟，也没有把计算速度和可外推性计入评分。</span></li>
+    <li class="t1"><b>赛题一</b><span>没有赛事以放电过程模拟的加速为题，也没有把计算速度和可外推性计入评分。</span></li>
     <li class="t2"><b>赛题二</b><span>没有赛事把“仿真里训练、装置上评测”作为主线，真机验证只是少数队伍的附加环节。</span></li>
     <li class="t3"><b>赛题三</b><span>没有赛事涉及物理与工程联动的系统级设计。</span></li>
   </ul>
@@ -856,7 +856,7 @@ svg text{font-family:var(--text)}
         <div class="cell"><span class="pt"><span>等离子体位形控制 <small>2026</small></span></span></div>
         <div class="rowlab">本次三道赛题</div>
         <div class="band t3"><b>赛题三</b><strong>聚变堆智能设计</strong><span>物理与工程联动的系统级设计</span></div>
-        <div class="band t1"><b>赛题一</b><strong>全过程集成模拟</strong><span>整炮放电，多装置数据集</span></div>
+        <div class="band t1"><b>赛题一</b><strong>放电过程模拟</strong><span>从平衡到整炮，模拟层级可选</span></div>
         <div class="band t2" style="grid-column:span 2"><b>赛题二</b><strong>放电全流程智能接管</strong><span>感知、决策、控制一体，从等离子体建立到安全熄灭</span></div>
         <div></div>
         <div class="final">优秀方案最终在真实聚变装置上验证</div>
@@ -914,7 +914,7 @@ svg text{font-family:var(--text)}
     <table class="tbl">
       <thead><tr><th>赛题</th><th>做什么</th><th>怎么比</th><th>怎么验</th><th>面向的队伍</th></tr></thead>
       <tbody>
-        <tr class="t1"><th><a href="#t1">赛题一</a></th><td>预测整炮放电的演化，又准又快</td><td>算法打榜，留出装置盲测</td><td>先算后放，用实验对答案</td><td>科学计算、AI for Science</td></tr>
+        <tr class="t1"><th><a href="#t1">赛题一</a></th><td>预测平衡与放电演化，又准又快；模拟层级可选</td><td>算法打榜，留出装置盲测</td><td>先算后放，用实验对答案</td><td>科学计算、AI for Science</td></tr>
         <tr class="t2"><th><a href="#t2">赛题二</a></th><td>AI 自主完成一次完整放电</td><td>仿真打榜，安全审查，真机实验定名次</td><td>入围队伍上机实验</td><td>控制、强化学习、智能体</td></tr>
         <tr class="t3"><th><a href="#t3">赛题三</a></th><td>智能体完成物理与工程联动的设计</td><td>开放评审，决赛现场命题</td><td>接入真实设计任务试用</td><td>智能体、工业软件、聚变工程</td></tr>
       </tbody>
@@ -928,7 +928,7 @@ svg text{font-family:var(--text)}
     <div class="num">01</div>
     <div>
       <p class="kicker">比赛形式 · 算法打榜</p>
-      <h2>聚变放电全过程集成模拟加速</h2>
+      <h2>聚变放电模拟加速</h2>
       <p class="slogan">用 AI，让仿真跑赢等离子体</p>
     </div>
   </header>
@@ -938,16 +938,16 @@ svg text{font-family:var(--text)}
       <h3>赛题背景</h3>
       <div class="prose">
         <p>一次聚变放电从等离子体建立、电流爬升、平顶运行到熄灭，短则几秒，长则上千秒。要在计算机里完整复现它，需要同时求解三组相互耦合的方程：决定等离子体形状的磁流体平衡方程（自由边界 Grad-Shafranov 方程），决定线圈和真空室感应电流的电路方程，以及决定电流和温度分布的输运方程。</p>
-        <p>现有的放电模拟程序（如 DINA、FGE 一类的自由边界平衡演化程序）可以把一次放电算准，但计算通常远慢于放电本身。</p>
+        <p>现有的放电模拟程序（如 DINA、FGE 一类的自由边界平衡演化程序）可以把一次放电算准，但计算通常远慢于放电本身。模拟越完整，物理模型越复杂，可靠的参考解也越难大量制备。</p>
         <p>如果仿真能比真实放电更快，每一次实验都可以先在计算机里预演，控制算法可以在仿真里练习上百万次，运行中的装置也能提前预判下一刻的状态。</p>
       </div>
     </div>
     <div class="task">
       <h3><i>做什么</i>赛题任务</h3>
-      <p>利用人工智能与科学计算方法，对聚变放电全过程的集成模拟进行高精度加速。</p>
+      <p>利用人工智能与科学计算方法，对聚变放电模拟进行高精度加速。模拟层级从单个平衡到整炮放电，不限于集成模拟，具体程度与专家共同确定。</p>
       <dl class="io">
         <div><dt>给定</dt><dd>装置几何结构、初始状态，以及线圈电压、加热功率等执行机构的时间指令。</dd></div>
-        <div><dt>预测</dt><dd>整炮放电的演化：磁通分布、等离子体边界与 X 点位置、等离子体电流、线圈与真空室电流，以及内感、比压、安全因子等关键参量。</dd></div>
+        <div><dt>预测</dt><dd>按选定的模拟层级，预测平衡及其随时间的演化：磁通分布、等离子体边界与 X 点位置、等离子体电流、线圈与真空室电流，以及内感、比压、安全因子等关键参量。</dd></div>
         <div><dt>要求</dt><dd>算得准，算得快，换一台装置、换一组参数仍然可靠。</dd></div>
       </dl>
     </div>
@@ -994,12 +994,13 @@ svg text{font-family:var(--text)}
     </figure>
 
     <div>
-      <h3>三级关卡，逐级加入物理</h3>
+      <h3>三个模拟层级，逐级加入物理</h3>
       <ol class="ladder">
-        <li><span class="lv">关卡一</span><strong>一帧平衡</strong>自由边界 Grad-Shafranov 方程的静态求解，作为入门关。<em>目标：跨装置、跨参数范围的高精度亚毫秒级求解</em></li>
-        <li><span class="lv">关卡二</span><strong>平衡演化</strong>平衡方程与电路方程耦合，随时间推进，包含垂直不稳定性的增长过程。<em>目标：长时间滚动预测不发散</em></li>
-        <li><span class="lv">关卡三</span><strong>整炮集成</strong>加入电流扩散与输运，从电流爬升到熄灭完整模拟一次放电。<em>目标：整炮计算快于实时</em></li>
+        <li><span class="lv">层级一</span><strong>一帧平衡</strong>自由边界 Grad-Shafranov 方程的静态求解。参考解成熟，可大量制备。<em>目标：跨装置、跨参数范围的高精度亚毫秒级求解</em></li>
+        <li><span class="lv">层级二</span><strong>平衡演化</strong>平衡方程与电路方程耦合，随时间推进，包含垂直不稳定性的增长过程。参考解可由自由边界演化程序给出。<em>目标：长时间滚动预测不发散</em></li>
+        <li><span class="lv">层级三</span><strong>整炮集成</strong>加入电流扩散与输运，从电流爬升到熄灭完整模拟一次放电。模型复杂，参考解难以大量制备。<em>目标：整炮计算快于实时</em></li>
       </ol>
+      <p class="verify" style="margin-top:14px"><b style="color:var(--acc-ink);margin-right:8px">模拟程度待讨论</b>整炮集成模拟的物理模型复杂，可靠的参考解也难以大量制备。建议首届以层级一、二为主赛道，层级三作为进阶挑战或开放题；各层级用哪些物理模型、参考解由谁计算、精度到什么程度，与专家和筹办各方共同确定。</p>
     </div>
 
     <div class="two">
@@ -1050,7 +1051,7 @@ svg text{font-family:var(--text)}
       <ul class="enn">
         <li><b>和龙-2（EHL-2）设计模拟对比</b>提供 EHL-2 设计阶段的放电方案和模拟结果作参照，把参赛算法的预测与之对比，检验对尚未建成装置的外推能力。</li>
         <li><b>玄龙-50U（EXL-50U）实验数据与“先算后放”</b>提供实验放电数据做盲测；决赛安排计划放电，用实验结果对答案。</li>
-        <li><b>参考解与数据集</b>用自有的放电模拟程序计算参考解，整理成统一格式的数据集和基线。</li>
+        <li><b>参考解与数据集</b>按选定的模拟层级，用自有的放电模拟程序计算参考解，整理成统一格式的数据集和基线。</li>
         <li><b>专家出题与评审</b>物理和模拟方向的专家参与出题、确定评分指标并答疑。</li>
       </ul>
     </div>
