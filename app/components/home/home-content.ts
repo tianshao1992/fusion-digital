@@ -25,6 +25,7 @@ export const capabilities = [
   { id: '04', href: '/search', title: ['证据检索', 'Evidence search'], short: ['论文、代码与原始依据', 'Papers, code & original sources'] },
   { id: '05', href: '/knowledge-graph', title: ['知识图谱', 'Knowledge graph'], short: ['连接跨领域研究', 'Connected research'] },
   { id: '06', href: '/facilities', title: ['装置观测台', 'Fusion facilities'], short: ['全球装置与工程进展', 'Devices & engineering progress'] },
+  { id: '07', href: '/beijing-challenge', title: ['AI 与聚变挑战赛', 'AI × Fusion Challenge'], short: ['三道赛题与办赛规划', 'Three problems & competition plan'] },
 ] as const;
 
 export const layers = [

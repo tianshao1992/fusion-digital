@@ -443,7 +443,7 @@ test('scroll-story homepage presents six ordered themes and preserves functional
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
   assert.equal((html.match(/id="capabilities"/g) ?? []).length, 1);
   assert.deepEqual([...html.matchAll(/data-story="(\d)"/g)].map(m => m[1]), ['0', '1', '2', '3', '4', '5']);
-  for (const href of ['/digital-prototype', '/fusion-data', '/simulations', '/search', '/knowledge-graph', '/facilities', '/vision', '/explore', '/control/exl50u', '/ai']) {
+  for (const href of ['/digital-prototype', '/fusion-data', '/simulations', '/search', '/knowledge-graph', '/facilities', '/beijing-challenge', '/vision', '/explore', '/control/exl50u', '/ai']) {
     assert.ok(html.includes(`href="${href}"`), `homepage must expose ${href} without client interaction`);
   }
   for (const value of ['700+', '≤ 2 cm', '&lt; 10 kA', '400–600 kA', '678', '786', 'FusionEvolve', 'FusionControl', '氢硼', '不代表 EXL-50U 已实现燃烧等离子体或发电']) {

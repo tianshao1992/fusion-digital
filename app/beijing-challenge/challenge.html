@@ -15,7 +15,7 @@
   --sage:#6E8F76;  --sage-ink:#4A6B53;  --sage-tint:#E3ECE5;
   --ochre:#A8874A; --ochre-ink:#7C632E; --ochre-tint:#F1EADB;
   --haze:#557891;  --haze-ink:#3F617A;  --haze-tint:#E0E9EF;
-  --terra:#A9756A; --on-acc:#FFFFFF;
+  --terra:#A9756A; --mist:#B5C6D2; --on-acc:#FFFFFF;
   --display:Georgia,"Source Han Serif SC","Noto Serif SC","Songti SC","STZhongsong","SimSun",serif;
   --text:"PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",sans-serif;
   --acc:var(--haze); --acc-ink:var(--haze-ink); --acc-tint:var(--haze-tint);
@@ -27,7 +27,7 @@
     --sage:#7FA088;  --sage-ink:#A9C2AF;  --sage-tint:#27382F;
     --ochre:#B89A60; --ochre-ink:#D2BE95; --ochre-tint:#393427;
     --haze:#6C8FA8;  --haze-ink:#A3BACA;  --haze-tint:#263848;
-    --terra:#BD8C82; --on-acc:#14202A;
+    --terra:#BD8C82; --mist:#51697B; --on-acc:#14202A;
   }
 }
 :root[data-theme="dark"]{
@@ -36,7 +36,7 @@
   --sage:#7FA088;  --sage-ink:#A9C2AF;  --sage-tint:#27382F;
   --ochre:#B89A60; --ochre-ink:#D2BE95; --ochre-tint:#393427;
   --haze:#6C8FA8;  --haze-ink:#A3BACA;  --haze-tint:#263848;
-  --terra:#BD8C82; --on-acc:#14202A;
+  --terra:#BD8C82; --mist:#51697B; --on-acc:#14202A;
 }
 .t1{--acc:var(--sage);  --acc-ink:var(--sage-ink);  --acc-tint:var(--sage-tint)}
 .t2{--acc:var(--ochre); --acc-ink:var(--ochre-ink); --acc-tint:var(--ochre-tint)}
@@ -267,6 +267,29 @@ img{max-width:100%}
 .fig + .fig{margin-top:16px}
 .facts.four{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px}
 
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.forms li{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:0 0 8px 8px;padding:14px 18px 16px;font-size:15px;line-height:1.75}
+.forms .lv{font-size:13px;letter-spacing:.1em;color:var(--acc-ink)}
+.forms strong{display:block;font-family:var(--display);font-size:21px;color:var(--ink);margin:2px 0 6px}
+.stepper.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.enn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.enn li{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:12px 16px;font-size:14.5px;line-height:1.7}
+.enn b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:30px}
+.gallery figure{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px}
+.gallery figcaption{margin-top:8px}
+.gallery .big{grid-column:span 3}
+.gallery .small{grid-column:span 2}
+.gallery img{display:block;width:100%;border-radius:6px;object-fit:cover}
+.gallery .big img{aspect-ratio:4/3}
+.gallery .small img{aspect-ratio:7/5}
+.gallery .hl{grid-column:span 2;background:var(--tint);border-radius:10px;padding:16px 18px;font-size:14.5px;line-height:1.75}
+.gallery .hl b{display:block;font-family:var(--display);font-size:18px;color:var(--ink);margin-bottom:8px}
+.gallery .hl ul{display:grid;gap:8px}
+.gallery .hl li{padding-left:16px;position:relative}
+.gallery .hl li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:2px;background:var(--ink)}
+.f-mist{fill:var(--mist)}.f-ochre{fill:var(--ochre)}.f-terra{fill:var(--terra)}.t-on{fill:var(--on-acc)}
+
 /* SVG 着色 */
 .s-cur{stroke:currentColor}.f-cur{fill:currentColor}
 .s-acc{stroke:var(--acc)}.f-acc{fill:var(--acc)}.f-tint{fill:var(--acc-tint)}.t-acc{fill:var(--acc-ink)}
@@ -282,13 +305,14 @@ svg text{font-family:var(--text)}
   .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:34px 0 30px}
   .hero figure{max-width:400px}
   .two,.value,.wlist,.rules{grid-template-columns:minmax(0,1fr)}
-  .points,.tcards,.ladder,.facts,.facts.four,.value3,.prep,.trio-stat,.pair,.support,.sup-list,.xsec{grid-template-columns:minmax(0,1fr)}
+  .points,.tcards,.ladder,.facts,.facts.four,.value3,.prep,.trio-stat,.pair,.support,.sup-list,.xsec,.forms,.enn,.gallery{grid-template-columns:minmax(0,1fr)}
+  .gallery .big,.gallery .small,.gallery .hl{grid-column:auto}
   .xsec figure{max-width:320px}
   .points li + li,.facts li + li,.trio-stat li + li{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .trio-stat li{padding:12px 0}
   .value > div + div,.value3 > div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .mech{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stepper,.stepper.six{grid-template-columns:minmax(0,1fr);gap:22px}
+  .stepper,.stepper.six,.stepper.three{grid-template-columns:minmax(0,1fr);gap:22px}
   .topic-head{grid-template-columns:minmax(0,1fr);gap:10px}
   .num{font-size:56px}
   .nav > .wrap > b{display:none}
@@ -321,6 +345,7 @@ svg text{font-family:var(--text)}
       <li><a href="#o-how">怎么赛</a></li>
       <li><a href="#o-value">带来什么</a></li>
       <li><a href="#o-plan">怎么办成</a></li>
+      <li><a href="#o-record">已办赛事</a></li>
     </ul>
     <ul class="nav-detail">
       <li><a href="#why">为什么办</a></li>
@@ -344,7 +369,7 @@ svg text{font-family:var(--text)}
     <p class="lead">面向全球人工智能与科学计算人才，用三道赛题贯穿聚变研发的模拟、运行、设计三个环节。线上比算法，优秀方案在真实聚变装置上验证。</p>
     <ul class="trio-stat">
       <li><b>三道赛题</b>算清一次放电，接管一次放电，设计一座聚变堆</li>
-      <li><b>三种赛制</b>算法打榜，实验评测，专家评审</li>
+      <li><b>三种形式</b>算法打榜，真机实验，开放评审</li>
       <li><b>一个检验场</b>真实聚变装置</li>
     </ul>
     <div class="btns">
@@ -365,7 +390,7 @@ svg text{font-family:var(--text)}
   <ul class="points">
     <li><b>时机</b>2022 年，深度强化学习首次在托卡马克上控制等离子体位形。2025、2026 年，聚变赛题连续两年出现在 NeurIPS，国内科学智能旗舰赛事也首次设立聚变赛道。</li>
     <li><b>空白</b>已有公开赛事各攻一个环节。一次放电的全过程模拟、全流程控制，以及物理与工程联动的系统级设计，还没有赛事覆盖。</li>
-    <li><b>基础</b>2026 年世界科学智能大赛可控核聚变赛道吸引千余名选手，8 支队伍在真实装置上完成 23 炮控制实验。从仿真到真机的路已经走通。</li>
+    <li><b>基础</b>2026 年世界科学智能大赛可控核聚变赛道有 1148 支队伍报名，其中 8 支队伍在真实装置上完成了 23 炮控制实验。从仿真到真机的路已经走通。</li>
   </ul>
   <figure>
     <div class="scroller">
@@ -408,7 +433,7 @@ svg text{font-family:var(--text)}
     </article>
     <article class="tcard t2">
       <img class="ban" style="object-position:50% 42%" src="/images/beijing-challenge/device.webp" loading="lazy" alt="聚变装置的剖面渲染图，中间彩色区域是等离子体截面。">
-      <div class="hd"><span class="n">02</span><span class="k">实验评测</span></div>
+      <div class="hd"><span class="n">02</span><span class="k">真机实验</span></div>
       <h3>装置放电全流程智能接管</h3>
       <p class="sl">用 AI，完成一次聚变放电的起飞、巡航与降落</p>
       <dl>
@@ -436,7 +461,7 @@ svg text{font-family:var(--text)}
         <img src="/images/beijing-challenge/model.webp" loading="lazy" alt="由设计参数自动生成的托卡马克三维模型。">
         <span class="lab l">物理</span><span class="lab r">工程</span>
       </div>
-      <div class="hd"><span class="n">03</span><span class="k">专家评审</span></div>
+      <div class="hd"><span class="n">03</span><span class="k">开放评审</span></div>
       <h3>智能体参与聚变堆设计</h3>
       <p class="sl">用 AI，画出下一座“人造太阳”的蓝图</p>
       <dl>
@@ -481,6 +506,12 @@ svg text{font-family:var(--text)}
 <section class="hsec" id="o-how">
   <p class="step"><b>三</b>怎么赛</p>
   <h2 class="claim">线上比算法，线下上真机</h2>
+  <ul class="forms">
+    <li class="t1"><span class="lv">赛题一</span><strong>算法打榜</strong>线上提交，在统一环境里自动评分，榜单实时更新。决赛用一台没见过的装置盲测，定出名次。</li>
+    <li class="t2"><span class="lv">赛题二</span><strong>真机实验</strong>先在仿真环境里闭环打榜，通过安全审查后登上真实装置，以实验结果定名次。</li>
+    <li class="t3"><span class="lv">赛题三</span><strong>开放评审</strong>自由选题，提交作品和全过程记录。由专家评审，决赛现场修改设计要求。</li>
+  </ul>
+  <h3 class="sub">赛程</h3>
   <ol class="stepper">
     <li><b>开放报名</b>发布数据集、仿真环境和入门包，面向全球报名。</li>
     <li><b>线上赛</b>赛题一、二在线打榜，赛题三提交提案并做中期演示。</li>
@@ -551,11 +582,11 @@ svg text{font-family:var(--text)}
       <figcaption>玄龙-50U 球形环聚变实验装置。2026 年 12 月，8 支参赛队伍在这里完成了 23 炮上机实验。</figcaption>
     </figure>
     <ul class="sup-list">
-      <li><b>真实装置与机时</b>玄龙-50U 装置的上机实验窗口，运行团队现场支持。</li>
-      <li><b>高保真仿真环境</b>已在 2026 年赛事中使用的仿真平台，供线上闭环评测。</li>
-      <li><b>数据集</b>实验放电数据和高保真模拟数据，统一格式后开放。</li>
-      <li><b>控制接入与安全保障</b>控制系统接口、硬件在环测试和上机安全规程。</li>
-      <li><b>出题与专家团队</b>物理、控制、工程和人工智能专家参与出题、评审和答疑。</li>
+      <li><b>玄龙-50U 上机实验</b>提供 EXL-50U 的上机机时和运行团队支持，入围方案在真实装置上验证。</li>
+      <li><b>高保真仿真环境与数据</b>已在 2026 年赛事中使用的仿真平台，以及实验放电和模拟数据。</li>
+      <li><b>和龙-2 设计模拟对比</b>以 EHL-2 的设计模拟结果作参照，检验参赛算法对新装置的预测。</li>
+      <li><b>和龙-3 设计规划</b>提供 EHL-3 相关的设计目标和约束，作为开放评审的选题来源。</li>
+      <li><b>专家出题与评审</b>物理、控制、工程和人工智能专家参与出题、评审和答疑。</li>
       <li><b>办赛经验</b>从赛题设计、仿真评测到实机验证的完整流程和工具。</li>
     </ul>
   </div>
@@ -570,6 +601,97 @@ svg text{font-family:var(--text)}
     <li>真机验证的名额、机时与安全规程</li>
   </ul>
   <div class="btns"><a class="btn solid" href="#detail">进入详细规划</a></div>
+</section>
+
+<!-- 附 已办赛事回顾 -->
+<section class="hsec" id="o-record">
+  <p class="step"><b>附</b>已办赛事回顾</p>
+  <h2 class="claim">2026 年可控核聚变赛道：从线上打榜走到真机验证</h2>
+  <div class="prose">
+    <p>第四届世界科学智能大赛由上海科学智能研究院、复旦大学主办，首次设立可控核聚变赛道，新奥聚变联合出题。这届赛事的历程和实机验证结果，是本次挑战赛的起点。</p>
+  </div>
+  <ol class="stepper three">
+    <li><b>2026 年 4 月　线上开赛</b>赛题是等离子体位形控制。选手训练 AI 控制器，以 1 kHz 的频率输出 12 路极向场线圈电压指令，在玄龙-50U 高保真仿真环境里完成虚拟实验。共 1148 支队伍报名。</li>
+    <li><b>2026 年 7 月　决赛与颁奖</b>在世界人工智能大会的科学智能开放论坛上颁奖，6 支队伍获奖。</li>
+    <li><b>2026 年 12 月　真机验证</b>12 月 11 日至 13 日，8 支队伍来到新奥聚变研发中心，把仿真中训练的算法部署到玄龙-50U 装置，完成 23 炮控制实验。</li>
+  </ol>
+
+  <div class="gallery">
+    <figure class="big">
+      <img src="/images/beijing-challenge/award.webp" loading="lazy" alt="第四届世界科学智能大赛颁奖典礼，可控核聚变赛道的获奖队伍在台上领奖。">
+      <figcaption>2026 年 7 月，第四届世界科学智能大赛颁奖典礼，可控核聚变赛道的获奖队伍上台领奖。</figcaption>
+    </figure>
+    <figure class="big">
+      <img src="/images/beijing-challenge/wall.webp" loading="lazy" alt="参赛队伍和新奥聚变团队在控制大厅的大屏前合影。">
+      <figcaption>2026 年 12 月 12 日，参赛队伍与新奥聚变团队在控制大厅合影，身后的大屏上是当天的放电实验。</figcaption>
+    </figure>
+    <figure class="small">
+      <img src="/images/beijing-challenge/team.webp" loading="lazy" alt="三位参赛选手站在控制大厅的大屏前。">
+      <figcaption>参赛队伍在控制大厅完成上机实验。</figcaption>
+    </figure>
+    <figure class="small">
+      <img src="/images/beijing-challenge/talk.webp" style="object-position:0 50%" loading="lazy" alt="会议室里的技术研讨。">
+      <figcaption>12 月 13 日的技术研讨。</figcaption>
+    </figure>
+    <div class="hl">
+      <b>两个现场故事</b>
+      <ul>
+        <li>一位没有聚变和 AI 专业背景的参与者，通过与智能体交互，完成了 XPT 位形控制的上机实验。</li>
+        <li>一支本科生团队在导师指导下，把等离子体外边界位置的控制精度做到了 2 厘米。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub">实机验证结果：23 炮，16 炮达到控制目标</h3>
+  <figure class="fig">
+    <div class="scroller">
+<svg viewBox="0 0 880 300" role="img" aria-label="实机验证 23 炮的结果统计：偏滤器位形控制 11 炮中 8 炮成功、2 炮未稳定住等离子体电流、1 炮破裂；XPT 位形控制 12 炮中 8 炮成功、2 炮未形成 XPT 位形、2 炮破裂；合计 16 炮成功。">
+<rect x="222" y="14" width="13" height="13" rx="2" class="f-haze"/><text x="241" y="25.5" font-size="13" class="f-cur">成功</text>
+<rect x="294" y="14" width="13" height="13" rx="2" class="f-mist"/><text x="313" y="25.5" font-size="13" class="f-cur">未形成 XPT 位形</text>
+<rect x="475" y="14" width="13" height="13" rx="2" class="f-ochre"/><text x="494" y="25.5" font-size="13" class="f-cur">未稳定住等离子体电流</text>
+<rect x="656" y="14" width="13" height="13" rx="2" class="f-terra"/><text x="675" y="25.5" font-size="13" class="f-cur">破裂</text>
+<line x1="168" y1="46" x2="168" y2="286" class="s-line" stroke-width="1.2"/>
+<text x="154" y="78" text-anchor="end" font-size="13.5" font-weight="600" class="t-ink">偏滤器位形控制</text>
+<text x="154" y="96" text-anchor="end" font-size="12.5" class="t-muted">11 炮</text>
+<rect x="168.0" y="58" width="233.2" height="46" class="f-haze"/>
+<text x="284.6" y="87" text-anchor="middle" font-size="16" font-weight="700" class="t-on">8</text>
+<rect x="403.2" y="58" width="56.8" height="46" class="f-ochre"/>
+<text x="431.6" y="87" text-anchor="middle" font-size="16" font-weight="700" class="t-on">2</text>
+<rect x="462.0" y="58" width="27.4" height="46" class="f-terra"/>
+<text x="475.7" y="87" text-anchor="middle" font-size="16" font-weight="700" class="t-on">1</text>
+<text x="154" y="156" text-anchor="end" font-size="13.5" font-weight="600" class="t-ink">XPT 位形控制</text>
+<text x="154" y="174" text-anchor="end" font-size="12.5" class="t-muted">12 炮</text>
+<rect x="168.0" y="136" width="233.2" height="46" class="f-haze"/>
+<text x="284.6" y="165" text-anchor="middle" font-size="16" font-weight="700" class="t-on">8</text>
+<rect x="403.2" y="136" width="56.8" height="46" class="f-mist"/>
+<text x="431.6" y="165" text-anchor="middle" font-size="16" font-weight="700" class="t-ink">2</text>
+<rect x="462.0" y="136" width="56.8" height="46" class="f-terra"/>
+<text x="490.4" y="165" text-anchor="middle" font-size="16" font-weight="700" class="t-on">2</text>
+<text x="154" y="234" text-anchor="end" font-size="13.5" font-weight="600" class="t-ink">合计</text>
+<text x="154" y="252" text-anchor="end" font-size="12.5" class="t-muted">23 炮</text>
+<rect x="168.0" y="214" width="468.4" height="46" class="f-haze"/>
+<text x="402.2" y="243" text-anchor="middle" font-size="16" font-weight="700" class="t-on">16</text>
+<rect x="638.4" y="214" width="56.8" height="46" class="f-mist"/>
+<text x="666.8" y="243" text-anchor="middle" font-size="16" font-weight="700" class="t-ink">2</text>
+<rect x="697.2" y="214" width="56.8" height="46" class="f-ochre"/>
+<text x="725.6" y="243" text-anchor="middle" font-size="16" font-weight="700" class="t-on">2</text>
+<rect x="756.0" y="214" width="86.2" height="46" class="f-terra"/>
+<text x="799.1" y="243" text-anchor="middle" font-size="16" font-weight="700" class="t-on">3</text>
+</svg>
+    </div>
+    <figcaption>成功的口径：偏滤器位形实验以控制住等离子体电流为准，XPT 位形实验以形成 XPT 位形为准。控制算法接管的时段是平顶段 300–600 毫秒。</figcaption>
+  </figure>
+  <div class="scroller" style="margin-top:18px">
+    <table class="tbl">
+      <thead><tr><th>实验类型</th><th>炮数</th><th>成功</th><th>未形成 XPT 位形</th><th>未稳定住等离子体电流</th><th>破裂</th><th>成功率</th></tr></thead>
+      <tbody>
+        <tr><th>偏滤器位形控制</th><td>11</td><td>8</td><td>—</td><td>2</td><td>1</td><td>73%</td></tr>
+        <tr><th>XPT 位形控制</th><td>12</td><td>8</td><td>2</td><td>—</td><td>2</td><td>67%</td></tr>
+        <tr><th>合计</th><td>23</td><td>16</td><td>2</td><td>2</td><td>3</td><td>70%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="btns"><a class="btn" href="#home">回到页首</a><a class="btn solid" href="#detail">进入详细规划</a></div>
 </section>
 
 </main>
@@ -643,7 +765,7 @@ svg text{font-family:var(--text)}
 
   <h3 class="sub">已经走通的一步：从仿真到真机</h3>
   <ul class="facts">
-    <li><b>千余名选手</b><span>2026 年，世界科学智能大赛首次设立可控核聚变赛道，选手在高保真仿真环境中挑战等离子体位形控制。</span></li>
+    <li><b>1148 支队伍</b><span>2026 年，世界科学智能大赛首次设立可控核聚变赛道，选手在高保真仿真环境中挑战等离子体位形控制。</span></li>
     <li><b>8 支队伍，23 炮</b><span>2026 年 12 月，获奖队伍把仿真中训练的算法带上玄龙-50U 装置，在真实等离子体上完成控制实验。</span></li>
     <li><b>零专业背景也能上机</b><span>一位没有聚变和 AI 专业背景的参与者，通过与智能体交互完成了上机实验。</span></li>
   </ul>
@@ -692,7 +814,7 @@ svg text{font-family:var(--text)}
       <tbody>
         <tr class="t1"><th><a href="#t1">赛题一</a></th><td>预测整炮放电的演化，又准又快</td><td>算法打榜，留出装置盲测</td><td>先算后放，用实验对答案</td><td>科学计算、AI for Science</td></tr>
         <tr class="t2"><th><a href="#t2">赛题二</a></th><td>AI 自主完成一次完整放电</td><td>仿真打榜，安全审查，真机实验定名次</td><td>入围队伍上机实验</td><td>控制、强化学习、智能体</td></tr>
-        <tr class="t3"><th><a href="#t3">赛题三</a></th><td>智能体完成物理与工程联动的设计</td><td>专家评审，决赛现场命题</td><td>接入真实设计任务试用</td><td>智能体、工业软件、聚变工程</td></tr>
+        <tr class="t3"><th><a href="#t3">赛题三</a></th><td>智能体完成物理与工程联动的设计</td><td>开放评审，决赛现场命题</td><td>接入真实设计任务试用</td><td>智能体、工业软件、聚变工程</td></tr>
       </tbody>
     </table>
   </div>
@@ -703,7 +825,7 @@ svg text{font-family:var(--text)}
   <header class="topic-head">
     <div class="num">01</div>
     <div>
-      <p class="kicker">仿真验证 · 算法打榜</p>
+      <p class="kicker">比赛形式 · 算法打榜</p>
       <h2>聚变放电全过程集成模拟加速</h2>
       <p class="slogan">用 AI，让仿真跑赢等离子体</p>
     </div>
@@ -821,6 +943,16 @@ svg text{font-family:var(--text)}
       </ul>
     </div>
 
+    <div>
+      <h3><i>新奥支持</i>新奥聚变可以提供</h3>
+      <ul class="enn">
+        <li><b>和龙-2（EHL-2）设计模拟对比</b>提供 EHL-2 设计阶段的放电方案和模拟结果作参照，把参赛算法的预测与之对比，检验对尚未建成装置的外推能力。</li>
+        <li><b>玄龙-50U（EXL-50U）实验数据与“先算后放”</b>提供实验放电数据做盲测；决赛安排计划放电，用实验结果对答案。</li>
+        <li><b>参考解与数据集</b>用自有的放电模拟程序计算参考解，整理成统一格式的数据集和基线。</li>
+        <li><b>专家出题与评审</b>物理和模拟方向的专家参与出题、确定评分指标并答疑。</li>
+      </ul>
+    </div>
+
     <div class="value">
       <div>
         <h4>对聚变的价值</h4>
@@ -847,7 +979,7 @@ svg text{font-family:var(--text)}
   <header class="topic-head">
     <div class="num">02</div>
     <div>
-      <p class="kicker">真机验证 · 实验评测</p>
+      <p class="kicker">比赛形式 · 真机实验</p>
       <h2>装置放电全流程智能接管</h2>
       <p class="slogan">用 AI，完成一次聚变放电的起飞、巡航与降落</p>
     </div>
@@ -980,6 +1112,16 @@ svg text{font-family:var(--text)}
       </ul>
     </div>
 
+    <div>
+      <h3><i>新奥支持</i>新奥聚变可以提供</h3>
+      <ul class="enn">
+        <li><b>玄龙-50U（EXL-50U）上机实验</b>提供上机机时和运行团队现场支持，入围队伍在真实装置上完成 400–600 kA 放电实验。</li>
+        <li><b>高保真仿真环境</b>已在 2026 年赛事中使用的装置仿真平台，供线上闭环打榜。</li>
+        <li><b>控制接入与安全保障</b>控制系统接口、硬件在环测试平台、保护逻辑和上机安全规程。</li>
+        <li><b>专家评审</b>控制与运行方向的专家负责安全审查，并评定实验结果。</li>
+      </ul>
+    </div>
+
     <div class="value">
       <div>
         <h4>对聚变的价值</h4>
@@ -1006,7 +1148,7 @@ svg text{font-family:var(--text)}
   <header class="topic-head">
     <div class="num">03</div>
     <div>
-      <p class="kicker">开放命题 · 专家评审</p>
+      <p class="kicker">比赛形式 · 开放评审</p>
       <h2>智能体参与聚变堆设计</h2>
       <p class="slogan">用 AI，画出下一座“人造太阳”的蓝图</p>
     </div>
@@ -1205,6 +1347,16 @@ svg text{font-family:var(--text)}
       </ul>
     </div>
 
+    <div>
+      <h3><i>新奥支持</i>新奥聚变可以提供</h3>
+      <ul class="enn">
+        <li><b>和龙-3（EHL-3）设计规划</b>提供 EHL-3 相关的设计目标、约束和规划，作为选题参考和决赛现场命题的来源。</li>
+        <li><b>和龙-2（EHL-2）设计对比</b>以 EHL-2 的物理与工程设计作对照，检验智能体给出的方案是否自洽、可行。</li>
+        <li><b>专家评审</b>物理、工程和人工智能三方面的专家组成评审委员会。</li>
+        <li><b>成果试用</b>优秀的智能设计产品接入真实装置的设计任务，由工程团队试用。</li>
+      </ul>
+    </div>
+
     <div class="value">
       <div>
         <h4>对聚变的价值</h4>
@@ -1265,8 +1417,13 @@ svg text{font-family:var(--text)}
 <section class="part" id="how">
   <p class="step"><b>三</b>怎么赛</p>
   <h2 class="claim">线上比算法，线下上真机</h2>
+  <ul class="forms">
+    <li class="t1"><span class="lv">赛题一</span><strong>算法打榜</strong>线上提交，在统一环境里自动评分，榜单实时更新。决赛用一台没见过的装置盲测，定出名次。</li>
+    <li class="t2"><span class="lv">赛题二</span><strong>真机实验</strong>先在仿真环境里闭环打榜，通过安全审查后登上真实装置，以实验结果定名次。</li>
+    <li class="t3"><span class="lv">赛题三</span><strong>开放评审</strong>自由选题，提交作品和全过程记录。由专家评审，决赛现场修改设计要求。</li>
+  </ul>
 
-  <h3 class="sub" style="margin-top:0">五个阶段，三道题各做什么</h3>
+  <h3 class="sub">五个阶段，三道题各做什么</h3>
   <div class="scroller">
     <table class="tbl">
       <thead><tr><th>阶段</th><th class="t1">赛题一</th><th class="t2">赛题二</th><th class="t3">赛题三</th></tr></thead>
@@ -1386,12 +1543,13 @@ svg text{font-family:var(--text)}
     <table class="tbl">
       <thead><tr><th>支持</th><th>内容</th><th>用在哪里</th></tr></thead>
       <tbody>
-        <tr><th>真实装置与机时</th><td>玄龙-50U 球形环装置的上机实验窗口，运行团队现场支持。</td><td>赛题二真机决赛；赛题一“先算后放”</td></tr>
+        <tr><th>玄龙-50U 上机实验</th><td>EXL-50U 球形环装置的上机机时，运行团队现场支持。</td><td>赛题二真机实验；赛题一“先算后放”</td></tr>
         <tr><th>高保真仿真环境</th><td>已在 2026 年赛事中使用的装置仿真平台，容器化后供线上闭环评测。</td><td>赛题二仿真打榜；赛题一参考解</td></tr>
         <tr><th>数据集</th><td>实验放电数据和高保真模拟数据，按统一格式整理后开放。</td><td>赛题一训练与盲测</td></tr>
         <tr><th>控制接入与安全保障</th><td>控制系统接口、硬件在环测试平台、保护逻辑和上机安全规程。</td><td>赛题二安全审查与上机</td></tr>
-        <tr><th>设计任务与工具</th><td>来自真实装置设计流程的典型任务、参考设计和校核工具。</td><td>赛题三选题与成果试用</td></tr>
-        <tr><th>出题与专家团队</th><td>物理、控制、工程和人工智能方向的专家，参与出题、基线开发、评审和答疑。</td><td>三道赛题</td></tr>
+        <tr><th>和龙-2 设计模拟对比</th><td>EHL-2 设计阶段的放电方案、模拟结果和物理工程设计，作为对照。</td><td>赛题一外推检验；赛题三方案对比</td></tr>
+        <tr><th>和龙-3 设计规划</th><td>EHL-3 相关的设计目标、约束和规划。</td><td>赛题三选题与现场命题</td></tr>
+        <tr><th>专家出题与评审</th><td>物理、控制、工程和人工智能方向的专家，参与出题、基线开发、评审和答疑。</td><td>三道赛题</td></tr>
         <tr><th>办赛经验</th><td>从赛题设计、仿真评测到实机验证的完整流程、评测工具和培训材料。</td><td>三道赛题</td></tr>
         <tr><th>交流与人才</th><td>研发中心参观、技术研讨，以及实习与合作机会。</td><td>全体参赛队伍</td></tr>
       </tbody>
