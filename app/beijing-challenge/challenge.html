@@ -283,7 +283,11 @@ img{max-width:100%}
 .gallery img{display:block;width:100%;border-radius:6px;object-fit:cover}
 .gallery .big img{aspect-ratio:4/3}
 .gallery .small img{aspect-ratio:7/5}
-.gallery .hl{grid-column:span 2;background:var(--tint);border-radius:10px;padding:16px 18px;font-size:14.5px;line-height:1.75}
+.gallery .vid{grid-column:span 4}
+.gallery video{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#000}
+.gallery .side{grid-column:span 2;display:grid;gap:14px;align-content:start}
+.gallery .side img{aspect-ratio:7/5}
+.gallery .hl{background:var(--tint);border-radius:10px;padding:16px 18px;font-size:14.5px;line-height:1.75}
 .gallery .hl b{display:block;font-family:var(--display);font-size:18px;color:var(--ink);margin-bottom:8px}
 .gallery .hl ul{display:grid;gap:8px}
 .gallery .hl li{padding-left:16px;position:relative}
@@ -306,7 +310,7 @@ svg text{font-family:var(--text)}
   .hero figure{max-width:400px}
   .two,.value,.wlist,.rules{grid-template-columns:minmax(0,1fr)}
   .points,.tcards,.ladder,.facts,.facts.four,.value3,.prep,.trio-stat,.pair,.support,.sup-list,.xsec,.forms,.enn,.gallery{grid-template-columns:minmax(0,1fr)}
-  .gallery .big,.gallery .small,.gallery .hl{grid-column:auto}
+  .gallery .big,.gallery .small,.gallery .vid,.gallery .side{grid-column:auto}
   .xsec figure{max-width:320px}
   .points li + li,.facts li + li,.trio-stat li + li{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .trio-stat li{padding:12px 0}
@@ -346,6 +350,7 @@ svg text{font-family:var(--text)}
       <li><a href="#o-value">带来什么</a></li>
       <li><a href="#o-plan">怎么办成</a></li>
       <li><a href="#o-record">已办赛事</a></li>
+      <li><a href="#o-control">智能控制</a></li>
     </ul>
     <ul class="nav-detail">
       <li><a href="#why">为什么办</a></li>
@@ -625,20 +630,22 @@ svg text{font-family:var(--text)}
       <img src="/images/beijing-challenge/wall.webp" loading="lazy" alt="参赛队伍和新奥聚变团队在控制大厅的大屏前合影。">
       <figcaption>2026 年 12 月 12 日，参赛队伍与新奥聚变团队在控制大厅合影，身后的大屏上是当天的放电实验。</figcaption>
     </figure>
-    <figure class="small">
-      <img src="/images/beijing-challenge/team.webp" loading="lazy" alt="三位参赛选手站在控制大厅的大屏前。">
-      <figcaption>参赛队伍在控制大厅完成上机实验。</figcaption>
+    <figure class="vid">
+      <video src="/media/beijing-challenge/lawyer.mp4" poster="/images/beijing-challenge/lawyer-poster.webp" controls playsinline preload="metadata" aria-label="视频：一位没有聚变和 AI 专业背景的参与者通过与智能体交互完成 XPT 位形控制的上机实验。"></video>
+      <figcaption>视频（1 分 49 秒）：12 月 13 日现场。一位没有聚变和 AI 专业背景的参与者，通过与智能体交互完成了 XPT 位形控制的上机实验。</figcaption>
     </figure>
-    <figure class="small">
-      <img src="/images/beijing-challenge/talk.webp" style="object-position:0 50%" loading="lazy" alt="会议室里的技术研讨。">
-      <figcaption>12 月 13 日的技术研讨。</figcaption>
-    </figure>
-    <div class="hl">
-      <b>两个现场故事</b>
-      <ul>
-        <li>一位没有聚变和 AI 专业背景的参与者，通过与智能体交互，完成了 XPT 位形控制的上机实验。</li>
-        <li>一支本科生团队在导师指导下，把等离子体外边界位置的控制精度做到了 2 厘米。</li>
-      </ul>
+    <div class="side">
+      <figure>
+        <img src="/images/beijing-challenge/team.webp" loading="lazy" alt="三位参赛选手站在控制大厅的大屏前。">
+        <figcaption>参赛队伍在控制大厅完成上机实验。</figcaption>
+      </figure>
+      <div class="hl">
+        <b>两个现场故事</b>
+        <ul>
+          <li>一位没有聚变和 AI 专业背景的参与者，通过与智能体交互，完成了 XPT 位形控制的上机实验（见左侧视频）。</li>
+          <li>一支本科生团队在导师指导下，把等离子体外边界位置的控制精度做到了 2 厘米。</li>
+        </ul>
+      </div>
     </div>
   </div>
 
@@ -691,6 +698,101 @@ svg text{font-family:var(--text)}
       </tbody>
     </table>
   </div>
+</section>
+
+<!-- 附 玄龙-50U 智能控制进展 -->
+<section class="hsec" id="o-control">
+  <p class="step"><b>附</b>玄龙-50U 智能控制进展</p>
+  <h2 class="claim">智能控制已是玄龙-50U 的日常运行方式，智能体开始全程接管放电</h2>
+  <div class="prose">
+    <p>从 2025 年二季度第一次在装置上验证强化学习控制，到 2026 年三季度成为常态化控制方式，四个阶段累计 786 次应用，接管成功率从 53% 提升到 94%。截至 2026 年 11 月底，智能控制累计完成 1000 余炮成功放电。</p>
+    <p>智能体也已走上装置：由智能体独立设计的放电方案，在限制器、上单零、下单零和双零偏滤器四种位形上全程接管了 10 余炮。这些能力是挑战赛真机实验的底座。</p>
+  </div>
+  <ul class="facts four">
+    <li><b>1000+ 炮</b><span>截至 2026 年 11 月底，智能控制累计成功放电</span></li>
+    <li><b>700+ 次</b><span>截至 2026 年 9 月 26 日，强化学习控制器应用次数</span></li>
+    <li><b>94%</b><span>2026 年三季度的接管成功率</span></li>
+    <li><b>10+ 炮</b><span>智能体独立设计放电并全程接管</span></li>
+  </ul>
+
+  <h3 class="sub">强化学习控制：从第一次验证到常态化运行</h3>
+  <figure class="fig">
+    <div class="scroller">
+<svg viewBox="0 0 880 330" role="img" aria-label="玄龙-50U 强化学习控制的分阶段统计。左图为各阶段控制器应用次数：2025 年二季度 15 次，四季度 70 次，2026 年一季度 95 次，三季度 606 次。右图为接管成功率：53%、70%、73%、94%。">
+<g font-size="13.5" font-weight="700" class="t-ink"><text x="40" y="24">各阶段控制器应用次数</text><text x="482" y="24">接管成功率</text></g>
+<line x1="48" y1="270" x2="412" y2="270" class="s-cur" stroke-width="1.3"/>
+<rect x="70.0" y="265.0" width="56" height="5.0" rx="2" class="f-haze"/>
+<text x="98.0" y="257.0" text-anchor="middle" font-size="15" font-weight="700" class="t-ink">15</text>
+<text x="98.0" y="290" text-anchor="middle" font-size="12.5" class="t-muted">2025 Q2</text>
+<rect x="158.0" y="246.9" width="56" height="23.1" rx="2" class="f-haze"/>
+<text x="186.0" y="238.9" text-anchor="middle" font-size="15" font-weight="700" class="t-ink">70</text>
+<text x="186.0" y="290" text-anchor="middle" font-size="12.5" class="t-muted">2025 Q4</text>
+<rect x="246.0" y="238.6" width="56" height="31.4" rx="2" class="f-haze"/>
+<text x="274.0" y="230.6" text-anchor="middle" font-size="15" font-weight="700" class="t-ink">95</text>
+<text x="274.0" y="290" text-anchor="middle" font-size="12.5" class="t-muted">2026 Q1</text>
+<rect x="334.0" y="70.0" width="56" height="200.0" rx="2" class="f-haze"/>
+<text x="362.0" y="62.0" text-anchor="middle" font-size="15" font-weight="700" class="t-ink">606</text>
+<text x="362.0" y="290" text-anchor="middle" font-size="12.5" class="t-muted">2026 Q3</text>
+<text x="412" y="314" text-anchor="end" font-size="12" class="t-muted">四阶段合计 786 次</text>
+<g class="s-line" stroke-width="1">
+<line x1="520" y1="236.7" x2="836" y2="236.7" stroke-dasharray="4 4"/>
+<line x1="520" y1="153.3" x2="836" y2="153.3" stroke-dasharray="4 4"/>
+<line x1="520" y1="70.0" x2="836" y2="70.0" stroke-dasharray="4 4"/>
+</g><g font-size="11.5" text-anchor="end" class="t-muted">
+<text x="512" y="240.7">50%</text>
+<text x="512" y="157.3">75%</text>
+<text x="512" y="74.0">100%</text>
+</g>
+<line x1="520" y1="270" x2="836" y2="270" class="s-cur" stroke-width="1.3"/>
+<polyline points="550.0,226.7 635.3,170.0 720.7,160.0 806.0,90.0" fill="none" class="s-ochre" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="550.0" cy="226.7" r="5.5" class="f-ochre"/>
+<text x="550.0" y="213.7" text-anchor="middle" font-size="15" font-weight="700" class="t-ochre">53%</text>
+<text x="550.0" y="290" text-anchor="middle" font-size="12.5" class="t-muted">2025 Q2</text>
+<circle cx="635.3" cy="170.0" r="5.5" class="f-ochre"/>
+<text x="635.3" y="157.0" text-anchor="middle" font-size="15" font-weight="700" class="t-ochre">70%</text>
+<text x="635.3" y="290" text-anchor="middle" font-size="12.5" class="t-muted">2025 Q4</text>
+<circle cx="720.7" cy="160.0" r="5.5" class="f-ochre"/>
+<text x="720.7" y="147.0" text-anchor="middle" font-size="15" font-weight="700" class="t-ochre">73%</text>
+<text x="720.7" y="290" text-anchor="middle" font-size="12.5" class="t-muted">2026 Q1</text>
+<circle cx="806.0" cy="90.0" r="5.5" class="f-ochre"/>
+<text x="806.0" y="77.0" text-anchor="middle" font-size="15" font-weight="700" class="t-ochre">94%</text>
+<text x="806.0" y="290" text-anchor="middle" font-size="12.5" class="t-muted">2026 Q3</text>
+</svg>
+    </div>
+    <figcaption>数据为玄龙-50U 团队报告结果，统计至 2026 年 9 月 26 日；成功率为各阶段的报告值。控制器在放电中经 10 毫秒软切换接管，位形控制误差不超过 2 厘米，电流控制误差小于 10 千安。</figcaption>
+  </figure>
+
+  <h3 class="sub">智能体接管：从设计放电到全程控制</h3>
+  <ol class="stepper">
+    <li><b>智能体提方案</b>设计位形、线圈波形和整炮放电过程。</li>
+    <li><b>模拟器筛选</b>在自由边界模拟中校验，淘汰不可行的方案。</li>
+    <li><b>科学家审批</b>确认物理目标和运行边界。</li>
+    <li><b>工程师校核</b>检查线圈、电源和保护限值。</li>
+    <li><b>上机执行</b>放电全程由智能体设计的方案控制。</li>
+  </ol>
+  <figure class="fig" style="margin-top:22px">
+    <div class="scroller">
+<svg viewBox="0 0 880 200" role="img" aria-label="智能体已全程接管的四种位形：限制器位形、下单零、上单零和双零偏滤器位形。">
+<rect x="50" y="20" width="120" height="150" rx="16" fill="none" class="s-line" stroke-width="1.4"/>
+<path d="M134.0 92.0L133.9 94.5L133.6 97.1L133.1 99.6L132.4 102.1L131.5 104.5L130.4 106.9L129.2 109.2L127.8 111.4L126.3 113.6L124.7 115.7L123.0 117.6L121.3 119.5L119.4 121.2L117.6 122.8L115.7 124.3L113.8 125.7L112.0 126.9L110.1 127.9L108.3 128.8L106.6 129.6L104.9 130.1L103.2 130.5L101.7 130.8L100.2 130.9L98.8 130.8L97.5 130.5L96.3 130.1L95.1 129.6L94.1 128.8L93.1 127.9L92.2 126.9L91.4 125.7L90.6 124.3L90.0 122.8L89.4 121.2L88.8 119.5L88.3 117.6L87.9 115.7L87.5 113.6L87.2 111.4L86.9 109.2L86.6 106.9L86.4 104.5L86.3 102.1L86.2 99.6L86.1 97.1L86.0 94.5L86.0 92.0L86.0 89.5L86.1 86.9L86.2 84.4L86.3 81.9L86.4 79.5L86.6 77.1L86.9 74.8L87.2 72.6L87.5 70.4L87.9 68.3L88.3 66.4L88.8 64.5L89.4 62.8L90.0 61.2L90.6 59.7L91.4 58.3L92.2 57.1L93.1 56.1L94.1 55.2L95.1 54.4L96.3 53.9L97.5 53.5L98.8 53.2L100.2 53.1L101.7 53.2L103.2 53.5L104.9 53.9L106.6 54.4L108.3 55.2L110.1 56.1L112.0 57.1L113.8 58.3L115.7 59.7L117.6 61.2L119.4 62.8L121.3 64.5L123.0 66.4L124.7 68.3L126.3 70.4L127.8 72.6L129.2 74.8L130.4 77.1L131.5 79.5L132.4 81.9L133.1 84.4L133.6 86.9L133.9 89.5L134.0 92.0Z" class="f-tint s-acc" stroke-width="2.2"/>
+<line x1="82.0" y1="76" x2="82.0" y2="108" class="s-cur" stroke-width="4" stroke-linecap="round"/>
+<text x="110" y="192" text-anchor="middle" font-size="14" font-weight="700" class="t-ink">限制器位形</text>
+<rect x="270" y="20" width="120" height="150" rx="16" fill="none" class="s-line" stroke-width="1.4"/>
+<path d="M354.0 92.0L353.9 94.5L353.6 97.1L353.1 99.6L352.3 102.1L351.3 104.5L350.1 106.9L348.6 109.2L346.9 111.4L345.1 113.6L343.0 115.7L340.8 117.6L338.4 119.5L336.1 121.2L333.7 122.8L331.4 124.3L329.2 125.7L327.2 126.9L325.4 127.9L323.8 128.8L322.5 129.6L321.5 130.1L320.8 130.5L320.3 130.8L320.2 130.9L320.1 130.8L319.7 130.5L319.1 130.1L318.4 129.6L317.5 128.8L316.5 127.9L315.5 126.9L314.4 125.7L313.3 124.3L312.3 122.8L311.3 121.2L310.3 119.5L309.5 117.6L308.8 115.7L308.1 113.6L307.6 111.4L307.1 109.2L306.8 106.9L306.5 104.5L306.3 102.1L306.2 99.6L306.1 97.1L306.0 94.5L306.0 92.0L306.0 89.5L306.1 86.9L306.2 84.4L306.3 81.9L306.4 79.5L306.6 77.1L306.9 74.8L307.2 72.6L307.5 70.4L307.9 68.3L308.3 66.4L308.8 64.5L309.4 62.8L310.0 61.2L310.6 59.7L311.4 58.3L312.2 57.1L313.1 56.1L314.1 55.2L315.1 54.4L316.3 53.9L317.5 53.5L318.8 53.2L320.2 53.1L321.7 53.2L323.2 53.5L324.9 53.9L326.6 54.4L328.3 55.2L330.1 56.1L332.0 57.1L333.8 58.3L335.7 59.7L337.6 61.2L339.4 62.8L341.3 64.5L343.0 66.4L344.7 68.3L346.3 70.4L347.8 72.6L349.2 74.8L350.4 77.1L351.5 79.5L352.4 81.9L353.1 84.4L353.6 86.9L353.9 89.5L354.0 92.0Z" class="f-tint s-acc" stroke-width="2.2"/>
+<path d="M320.2 130.9L307.2 150.9M320.2 130.9L335.2 150.9" fill="none" class="s-acc" stroke-width="1.8"/>
+<text x="330" y="192" text-anchor="middle" font-size="14" font-weight="700" class="t-ink">下单零</text>
+<rect x="490" y="20" width="120" height="150" rx="16" fill="none" class="s-line" stroke-width="1.4"/>
+<path d="M574.0 92.0L573.9 94.5L573.6 97.1L573.1 99.6L572.4 102.1L571.5 104.5L570.4 106.9L569.2 109.2L567.8 111.4L566.3 113.6L564.7 115.7L563.0 117.6L561.3 119.5L559.4 121.2L557.6 122.8L555.7 124.3L553.8 125.7L552.0 126.9L550.1 127.9L548.3 128.8L546.6 129.6L544.9 130.1L543.2 130.5L541.7 130.8L540.2 130.9L538.8 130.8L537.5 130.5L536.3 130.1L535.1 129.6L534.1 128.8L533.1 127.9L532.2 126.9L531.4 125.7L530.6 124.3L530.0 122.8L529.4 121.2L528.8 119.5L528.3 117.6L527.9 115.7L527.5 113.6L527.2 111.4L526.9 109.2L526.6 106.9L526.4 104.5L526.3 102.1L526.2 99.6L526.1 97.1L526.0 94.5L526.0 92.0L526.0 89.5L526.1 86.9L526.2 84.4L526.3 81.9L526.5 79.5L526.8 77.1L527.1 74.8L527.6 72.6L528.1 70.4L528.8 68.3L529.5 66.4L530.3 64.5L531.3 62.8L532.3 61.2L533.3 59.7L534.4 58.3L535.5 57.1L536.5 56.1L537.5 55.2L538.4 54.4L539.1 53.9L539.7 53.5L540.1 53.2L540.2 53.1L540.3 53.2L540.8 53.5L541.5 53.9L542.5 54.4L543.8 55.2L545.4 56.1L547.2 57.1L549.2 58.3L551.4 59.7L553.7 61.2L556.1 62.8L558.4 64.5L560.8 66.4L563.0 68.3L565.1 70.4L566.9 72.6L568.6 74.8L570.1 77.1L571.3 79.5L572.3 81.9L573.1 84.4L573.6 86.9L573.9 89.5L574.0 92.0Z" class="f-tint s-acc" stroke-width="2.2"/>
+<path d="M540.2 53.1L527.2 33.1M540.2 53.1L555.2 33.1" fill="none" class="s-acc" stroke-width="1.8"/>
+<text x="550" y="192" text-anchor="middle" font-size="14" font-weight="700" class="t-ink">上单零</text>
+<rect x="710" y="20" width="120" height="150" rx="16" fill="none" class="s-line" stroke-width="1.4"/>
+<path d="M794.0 92.0L793.9 94.5L793.6 97.1L793.1 99.6L792.3 102.1L791.3 104.5L790.1 106.9L788.6 109.2L786.9 111.4L785.1 113.6L783.0 115.7L780.8 117.6L778.4 119.5L776.1 121.2L773.7 122.8L771.4 124.3L769.2 125.7L767.2 126.9L765.4 127.9L763.8 128.8L762.5 129.6L761.5 130.1L760.8 130.5L760.3 130.8L760.2 130.9L760.1 130.8L759.7 130.5L759.1 130.1L758.4 129.6L757.5 128.8L756.5 127.9L755.5 126.9L754.4 125.7L753.3 124.3L752.3 122.8L751.3 121.2L750.3 119.5L749.5 117.6L748.8 115.7L748.1 113.6L747.6 111.4L747.1 109.2L746.8 106.9L746.5 104.5L746.3 102.1L746.2 99.6L746.1 97.1L746.0 94.5L746.0 92.0L746.0 89.5L746.1 86.9L746.2 84.4L746.3 81.9L746.5 79.5L746.8 77.1L747.1 74.8L747.6 72.6L748.1 70.4L748.8 68.3L749.5 66.4L750.3 64.5L751.3 62.8L752.3 61.2L753.3 59.7L754.4 58.3L755.5 57.1L756.5 56.1L757.5 55.2L758.4 54.4L759.1 53.9L759.7 53.5L760.1 53.2L760.2 53.1L760.3 53.2L760.8 53.5L761.5 53.9L762.5 54.4L763.8 55.2L765.4 56.1L767.2 57.1L769.2 58.3L771.4 59.7L773.7 61.2L776.1 62.8L778.4 64.5L780.8 66.4L783.0 68.3L785.1 70.4L786.9 72.6L788.6 74.8L790.1 77.1L791.3 79.5L792.3 81.9L793.1 84.4L793.6 86.9L793.9 89.5L794.0 92.0Z" class="f-tint s-acc" stroke-width="2.2"/>
+<path d="M760.2 130.9L747.2 150.9M760.2 130.9L775.2 150.9M760.2 53.1L747.2 33.1M760.2 53.1L775.2 33.1" fill="none" class="s-acc" stroke-width="1.8"/>
+<text x="770" y="192" text-anchor="middle" font-size="14" font-weight="700" class="t-ink">双零偏滤器</text>
+</svg>
+    </div>
+    <figcaption>智能体已全程接管的四种位形，合计 10 余炮。以第 21691 炮为例，智能体独立设计整炮放电，装置上的电流精度达到 10 千安、位置精度达到 2 厘米。</figcaption>
+  </figure>
   <div class="btns"><a class="btn" href="#home">回到页首</a><a class="btn solid" href="#detail">进入详细规划</a></div>
 </section>
 
