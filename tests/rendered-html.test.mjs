@@ -336,9 +336,9 @@ test('server-renders the FusionDigital community portal', async () => {
   assert.doesNotMatch(html, /class="siteKnowledgeRoadmap/, 'Knowledge menus must not duplicate the promoted program roadmap');
   const primaryNavigation = [...html.matchAll(/data-primary-nav="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(primaryNavigation, [
-    'home', 'facilities', 'prototype', 'simulations', 'fusionData', 'roadmap', 'knowledge',
-    'home', 'facilities', 'prototype', 'simulations', 'fusionData', 'roadmap', 'knowledge',
-  ], 'desktop and mobile navigation must expose the same seven destinations with Home first and Knowledge last');
+    'home', 'facilities', 'prototype', 'simulations', 'fusionData', 'roadmap', 'challenge', 'knowledge',
+    'home', 'facilities', 'prototype', 'simulations', 'fusionData', 'roadmap', 'challenge', 'knowledge',
+  ], 'desktop and mobile navigation must expose the same eight destinations with Home first and Knowledge last');
   assert.doesNotMatch(html, /知识智能/);
   assert.match(html, /fusiondigital-mark\.png/);
   assert.match(html, /class="brandWordmark"/);
