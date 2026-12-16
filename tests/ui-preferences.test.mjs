@@ -53,6 +53,7 @@ test('root shell and navigation wire preferences with a direct prototype destina
   assert.match(nav, /t\('theme\.light'\)/);
   assert.match(nav, /key: 'prototype', href: '\/digital-prototype', label: 'nav\.prototype'/);
   assert.doesNotMatch(nav, /key: 'prototype', href: '\/#prototype-workspace'/);
+  assert.match(nav, /key: 'challenge', href: '\/beijing-challenge', label: 'nav\.challenge'/);
   assert.match(nav, /selectVisibleNavigationKeys/);
   assert.match(nav, /new ResizeObserver\(update\)/);
   assert.match(nav, /window\.addEventListener\('resize', update\)/);

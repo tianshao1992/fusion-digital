@@ -21,6 +21,7 @@ const links = [
   { key: 'simulations', href: '/simulations', label: 'nav.simulations', priority: 1 },
   { key: 'fusionData', href: '/fusion-data', label: 'nav.fusionData', priority: 1 },
   { key: 'roadmap', href: '/roadmap', label: 'nav.roadmap', priority: 1 },
+  { key: 'challenge', href: '/beijing-challenge', label: 'nav.challenge', priority: 2 },
 ] as const;
 
 type NavigationLink = (typeof links)[number];
