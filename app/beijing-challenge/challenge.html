@@ -292,6 +292,14 @@ img{max-width:100%}
 .gallery .hl ul{display:grid;gap:8px}
 .gallery .hl li{padding-left:16px;position:relative}
 .gallery .hl li::before{content:"";position:absolute;left:0;top:.8em;width:8px;height:2px;background:var(--ink)}
+.gallery .wide{grid-column:span 6}
+.gallery .wide img{aspect-ratio:auto}
+.gallery .hl p{margin:0}
+.gallery + .sub{margin-top:44px}
+.story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.story figure{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 12px}
+.story img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.story figcaption{margin-top:8px}
 .f-mist{fill:var(--mist)}.f-ochre{fill:var(--ochre)}.f-terra{fill:var(--terra)}.t-on{fill:var(--on-acc)}
 
 /* SVG 着色 */
@@ -309,8 +317,8 @@ svg text{font-family:var(--text)}
   .hero{grid-template-columns:minmax(0,1fr);gap:28px;padding:34px 0 30px}
   .hero figure{max-width:400px}
   .two,.value,.wlist,.rules{grid-template-columns:minmax(0,1fr)}
-  .points,.tcards,.ladder,.facts,.facts.four,.value3,.prep,.trio-stat,.pair,.support,.sup-list,.xsec,.forms,.enn,.gallery{grid-template-columns:minmax(0,1fr)}
-  .gallery .big,.gallery .small,.gallery .vid,.gallery .side{grid-column:auto}
+  .points,.tcards,.ladder,.facts,.facts.four,.value3,.prep,.trio-stat,.pair,.support,.sup-list,.xsec,.forms,.enn,.gallery,.story{grid-template-columns:minmax(0,1fr)}
+  .gallery .big,.gallery .small,.gallery .vid,.gallery .side,.gallery .wide{grid-column:auto}
   .xsec figure{max-width:320px}
   .points li + li,.facts li + li,.trio-stat li + li{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .trio-stat li{padding:12px 0}
@@ -395,7 +403,7 @@ svg text{font-family:var(--text)}
   <ul class="points">
     <li><b>时机</b>2022 年，深度强化学习首次在托卡马克上控制等离子体位形。2025、2026 年，聚变赛题连续两年出现在 NeurIPS，国内科学智能旗舰赛事也首次设立聚变赛道。</li>
     <li><b>空白</b>已有公开赛事各攻一个环节。放电过程模拟的加速、全流程控制，以及物理与工程联动的系统级设计，还没有赛事覆盖。</li>
-    <li><b>基础</b>2026 年世界科学智能大赛可控核聚变赛道有 1148 支队伍报名，其中 8 支队伍在真实装置上完成了 23 炮控制实验。从仿真到真机的路已经走通。</li>
+    <li><b>基础</b>2026 年世界科学智能大赛可控核聚变赛道有 1148 支队伍报名，其中 8 支队伍在真实装置上完成了 23 炮控制实验，18 炮实现稳定控制。从仿真到真机的路已经走通。</li>
   </ul>
   <figure>
     <div class="scroller">
@@ -611,92 +619,121 @@ svg text{font-family:var(--text)}
 <!-- 附 已办赛事回顾 -->
 <section class="hsec" id="o-record">
   <p class="step"><b>附</b>已办赛事回顾</p>
-  <h2 class="claim">2026 年可控核聚变赛道：从线上打榜走到真机验证</h2>
+  <h2 class="claim">从仿真到真机：2026 年可控核聚变赛道在玄龙-50U 完成实机验证</h2>
   <div class="prose">
-    <p>第四届世界科学智能大赛由上海科学智能研究院、复旦大学主办，首次设立可控核聚变赛道，新奥聚变联合出题。这届赛事的历程和实机验证结果，是本次挑战赛的起点。</p>
+    <p>12 月 11 日至 13 日，第四届世界科学智能大赛可控核聚变赛道的实机验证在新奥聚变研发中心举行。8 支参赛队伍把在仿真环境中训练的 AI 控制算法带上球形环聚变实验装置玄龙-50U，在真实等离子体上完成 23 炮控制实验，18 炮实现稳定控制，成功率 78%。“AI + 聚变”由此从仿真训练走到了真实装置，这也是本次挑战赛的起点。</p>
+  </div>
+  <div class="gallery">
+    <figure class="wide">
+      <img src="/images/beijing-challenge/group.webp" loading="lazy" alt="参赛团队与新奥聚变团队在玄龙-50U 控制大厅的大屏前合影，手持世界科学智能大赛、上海科学智能研究院和新奥聚变研发中心的标牌。">
+      <figcaption>12 月 12 日，参赛团队与新奥聚变团队在玄龙-50U 控制大厅合影。</figcaption>
+    </figure>
+  </div>
+
+  <h3 class="sub">一道来自聚变一线的考题</h3>
+  <div class="prose">
+    <p>大赛由上海科学智能研究院、复旦大学主办，本届首次设立可控核聚变赛道，由新奥聚变联合出题。赛题瞄准聚变研究的核心难题之一：等离子体位形控制，即在极高温、强非线性、多物理耦合的条件下，让等离子体稳定保持预定的形状和位置。选手在玄龙-50U 高保真仿真平台上训练 AI 控制器，以每秒 1000 次的频率输出 12 路极向场线圈电压指令，实时调控等离子体电流、位置和形状等数十项指标，从基础位形一路挑战到先进偏滤器位形。</p>
   </div>
   <ol class="stepper three">
-    <li><b>2026 年 4 月　线上开赛</b>赛题是等离子体位形控制。选手训练 AI 控制器，以 1 kHz 的频率输出 12 路极向场线圈电压指令，在玄龙-50U 高保真仿真环境里完成虚拟实验。共 1148 支队伍报名。</li>
-    <li><b>2026 年 7 月　决赛与颁奖</b>在世界人工智能大会的科学智能开放论坛上颁奖，6 支队伍获奖。</li>
-    <li><b>2026 年 12 月　真机验证</b>12 月 11 日至 13 日，8 支队伍来到新奥聚变研发中心，把仿真中训练的算法部署到玄龙-50U 装置，完成 23 炮控制实验。</li>
+    <li><b>3 月至 7 月　线上赛</b>全球 1148 支队伍报名，选手来自高校、科研院所和企业。</li>
+    <li><b>7 月 18 日　颁奖</b>在 2026 世界人工智能大会科学智能开放论坛上，6 支优胜队伍获得表彰。</li>
+    <li><b>12 月 11 日至 13 日　实机验证</b>赛道优秀队伍受邀走进新奥聚变研发中心，在真实装置上检验自己的算法。</li>
   </ol>
-
   <div class="gallery">
     <figure class="big">
-      <img src="/images/beijing-challenge/award.webp" loading="lazy" alt="第四届世界科学智能大赛颁奖典礼，可控核聚变赛道的获奖队伍在台上领奖。">
-      <figcaption>2026 年 7 月，第四届世界科学智能大赛颁奖典礼，可控核聚变赛道的获奖队伍上台领奖。</figcaption>
+      <img src="/images/beijing-challenge/award.webp" loading="lazy" alt="第四届世界科学智能大赛颁奖典礼，可控核聚变赛道的优胜队伍在台上领奖。">
+      <figcaption>7 月 18 日，第四届世界科学智能大赛颁奖典礼，可控核聚变赛道的优胜队伍上台领奖。</figcaption>
     </figure>
     <figure class="big">
-      <img src="/images/beijing-challenge/wall.webp" loading="lazy" alt="参赛队伍和新奥聚变团队在控制大厅的大屏前合影。">
-      <figcaption>2026 年 12 月 12 日，参赛队伍与新奥聚变团队在控制大厅合影，身后的大屏上是当天的放电实验。</figcaption>
+      <img src="/images/beijing-challenge/team-hall.webp" loading="lazy" alt="三位参赛选手站在控制大厅的大屏前，大屏上是当天的放电波形。">
+      <figcaption>12 月 12 日，参赛团队在控制大厅合影，身后的大屏上是当天的放电波形。</figcaption>
     </figure>
-    <figure class="vid">
-      <video src="/media/beijing-challenge/lawyer.mp4" poster="/images/beijing-challenge/lawyer-poster.webp" controls playsinline preload="metadata" aria-label="视频：一位没有聚变和 AI 专业背景的参与者通过与智能体交互完成 XPT 位形控制的上机实验。"></video>
-      <figcaption>视频（1 分 49 秒）：12 月 13 日现场。一位没有聚变和 AI 专业背景的参与者，通过与智能体交互完成了 XPT 位形控制的上机实验。</figcaption>
-    </figure>
-    <div class="side">
-      <figure>
-        <img src="/images/beijing-challenge/team.webp" loading="lazy" alt="三位参赛选手站在控制大厅的大屏前。">
-        <figcaption>参赛队伍在控制大厅完成上机实验。</figcaption>
-      </figure>
-      <div class="hl">
-        <b>两个现场故事</b>
-        <ul>
-          <li>一位没有聚变和 AI 专业背景的参与者，通过与智能体交互，完成了 XPT 位形控制的上机实验（见左侧视频）。</li>
-          <li>一支本科生团队在导师指导下，把等离子体外边界位置的控制精度做到了 2 厘米。</li>
-        </ul>
-      </div>
-    </div>
   </div>
 
-  <h3 class="sub">实机验证结果：23 炮，16 炮达到控制目标</h3>
-  <figure class="fig">
+  <h3 class="sub">23 炮实验：检验仿真与真机的距离</h3>
+  <div class="story">
+    <div class="prose">
+      <p>12 月 12 日，8 支队伍依次上机。每炮放电的平顶段（300–600 毫秒）由选手的 AI 算法接管控制。偏滤器位形控制 11 炮，8 炮实现稳定控制；X 点靶（XPT）先进偏滤器位形控制 12 炮，10 炮实现稳定控制，其中 8 炮形成了 XPT 位形。华中科技大学、定海智物等队伍把 XPT 位形稳定维持了 100 毫秒。</p>
+      <p>在仿真中设计和训练的算法，能在真实装置上控制等离子体。这印证了玄龙-50U 高保真仿真环境的可靠性，也打通了从仿真算法到装置实验的闭环。</p>
+    </div>
+    <figure>
+      <img src="/images/beijing-challenge/shot-23959.webp" loading="lazy" alt="一位参赛选手站在控制大厅大屏前，指向 #23959 炮的放电波形：等离子体电流在平顶段紧跟设定值。">
+      <figcaption>参赛选手与 #23959 炮的放电波形合影：平顶段的等离子体电流（青色）紧跟设定值（红色）。</figcaption>
+    </figure>
+  </div>
+  <figure class="fig" style="margin-top:28px">
     <div class="scroller">
-<svg viewBox="0 0 880 300" role="img" aria-label="实机验证 23 炮的结果统计：偏滤器位形控制 11 炮中 8 炮成功、2 炮未稳定住等离子体电流、1 炮破裂；XPT 位形控制 12 炮中 8 炮成功、2 炮未形成 XPT 位形、2 炮破裂；合计 16 炮成功。">
-<rect x="222" y="14" width="13" height="13" rx="2" class="f-haze"/><text x="241" y="25.5" font-size="13" class="f-cur">成功</text>
-<rect x="294" y="14" width="13" height="13" rx="2" class="f-mist"/><text x="313" y="25.5" font-size="13" class="f-cur">未形成 XPT 位形</text>
-<rect x="475" y="14" width="13" height="13" rx="2" class="f-ochre"/><text x="494" y="25.5" font-size="13" class="f-cur">未稳定住等离子体电流</text>
-<rect x="656" y="14" width="13" height="13" rx="2" class="f-terra"/><text x="675" y="25.5" font-size="13" class="f-cur">破裂</text>
-<line x1="168" y1="46" x2="168" y2="286" class="s-line" stroke-width="1.2"/>
-<text x="154" y="78" text-anchor="end" font-size="13.5" font-weight="600" class="t-ink">偏滤器位形控制</text>
-<text x="154" y="96" text-anchor="end" font-size="12.5" class="t-muted">11 炮</text>
-<rect x="168.0" y="58" width="233.2" height="46" class="f-haze"/>
-<text x="284.6" y="87" text-anchor="middle" font-size="16" font-weight="700" class="t-on">8</text>
-<rect x="403.2" y="58" width="56.8" height="46" class="f-ochre"/>
-<text x="431.6" y="87" text-anchor="middle" font-size="16" font-weight="700" class="t-on">2</text>
-<rect x="462.0" y="58" width="27.4" height="46" class="f-terra"/>
-<text x="475.7" y="87" text-anchor="middle" font-size="16" font-weight="700" class="t-on">1</text>
-<text x="154" y="156" text-anchor="end" font-size="13.5" font-weight="600" class="t-ink">XPT 位形控制</text>
-<text x="154" y="174" text-anchor="end" font-size="12.5" class="t-muted">12 炮</text>
-<rect x="168.0" y="136" width="233.2" height="46" class="f-haze"/>
-<text x="284.6" y="165" text-anchor="middle" font-size="16" font-weight="700" class="t-on">8</text>
-<rect x="403.2" y="136" width="56.8" height="46" class="f-mist"/>
-<text x="431.6" y="165" text-anchor="middle" font-size="16" font-weight="700" class="t-ink">2</text>
-<rect x="462.0" y="136" width="56.8" height="46" class="f-terra"/>
-<text x="490.4" y="165" text-anchor="middle" font-size="16" font-weight="700" class="t-on">2</text>
-<text x="154" y="234" text-anchor="end" font-size="13.5" font-weight="600" class="t-ink">合计</text>
-<text x="154" y="252" text-anchor="end" font-size="12.5" class="t-muted">23 炮</text>
-<rect x="168.0" y="214" width="468.4" height="46" class="f-haze"/>
-<text x="402.2" y="243" text-anchor="middle" font-size="16" font-weight="700" class="t-on">16</text>
-<rect x="638.4" y="214" width="56.8" height="46" class="f-mist"/>
-<text x="666.8" y="243" text-anchor="middle" font-size="16" font-weight="700" class="t-ink">2</text>
-<rect x="697.2" y="214" width="56.8" height="46" class="f-ochre"/>
-<text x="725.6" y="243" text-anchor="middle" font-size="16" font-weight="700" class="t-on">2</text>
-<rect x="756.0" y="214" width="86.2" height="46" class="f-terra"/>
-<text x="799.1" y="243" text-anchor="middle" font-size="16" font-weight="700" class="t-on">3</text>
+<svg viewBox="0 0 880 322" role="img" aria-label="实机验证 23 炮的结果统计：偏滤器位形控制 11 炮中 8 炮稳定控制、2 炮未稳定住等离子体电流、1 炮破裂；XPT 位形控制 12 炮中 10 炮稳定控制（其中 8 炮形成 XPT 位形）、2 炮破裂；合计 18 炮稳定控制，成功率 78%。">
+<rect x="168" y="14" width="13" height="13" rx="2" class="f-haze"/><text x="187" y="25.5" font-size="13" class="f-cur">稳定控制</text>
+<rect x="263" y="14" width="13" height="13" rx="2" class="f-mist"/><text x="282" y="25.5" font-size="13" class="f-cur">稳定控制，但未形成 XPT 位形</text>
+<rect x="482" y="14" width="13" height="13" rx="2" class="f-ochre"/><text x="501" y="25.5" font-size="13" class="f-cur">未稳定住等离子体电流</text>
+<rect x="655" y="14" width="13" height="13" rx="2" class="f-terra"/><text x="674" y="25.5" font-size="13" class="f-cur">破裂</text>
+<line x1="168" y1="44" x2="168" y2="312" class="s-line" stroke-width="1.2"/>
+<text x="154" y="100" text-anchor="end" font-size="13.5" font-weight="600" class="t-ink">偏滤器位形控制</text>
+<text x="154" y="118" text-anchor="end" font-size="12.5" class="t-muted">11 炮</text>
+<path d="M168.0 76 V70 H401.2 V76" fill="none" class="s-muted" stroke-width="1.2"/>
+<text x="168.0" y="63" font-size="13" class="t-ink">稳定控制 8 炮（73%）</text>
+<rect x="168.0" y="80" width="233.2" height="44" class="f-haze"/>
+<text x="284.6" y="108" text-anchor="middle" font-size="16" font-weight="700" class="t-on">8</text>
+<rect x="403.2" y="80" width="56.8" height="44" class="f-ochre"/>
+<text x="431.6" y="108" text-anchor="middle" font-size="16" font-weight="700" class="t-on">2</text>
+<rect x="462.0" y="80" width="27.4" height="44" class="f-terra"/>
+<text x="475.7" y="108" text-anchor="middle" font-size="16" font-weight="700" class="t-on">1</text>
+<text x="154" y="192" text-anchor="end" font-size="13.5" font-weight="600" class="t-ink">XPT 位形控制</text>
+<text x="154" y="210" text-anchor="end" font-size="12.5" class="t-muted">12 炮</text>
+<path d="M168.0 168 V162 H460.0 V168" fill="none" class="s-muted" stroke-width="1.2"/>
+<text x="168.0" y="155" font-size="13" class="t-ink">稳定控制 10 炮（83%），其中 8 炮形成 XPT 位形</text>
+<rect x="168.0" y="172" width="233.2" height="44" class="f-haze"/>
+<text x="284.6" y="200" text-anchor="middle" font-size="16" font-weight="700" class="t-on">8</text>
+<rect x="403.2" y="172" width="56.8" height="44" class="f-mist"/>
+<text x="431.6" y="200" text-anchor="middle" font-size="16" font-weight="700" class="t-ink">2</text>
+<rect x="462.0" y="172" width="56.8" height="44" class="f-terra"/>
+<text x="490.4" y="200" text-anchor="middle" font-size="16" font-weight="700" class="t-on">2</text>
+<text x="154" y="284" text-anchor="end" font-size="13.5" font-weight="600" class="t-ink">合计</text>
+<text x="154" y="302" text-anchor="end" font-size="12.5" class="t-muted">23 炮</text>
+<path d="M168.0 260 V254 H695.2 V260" fill="none" class="s-muted" stroke-width="1.2"/>
+<text x="168.0" y="247" font-size="13" font-weight="700" class="t-ink">稳定控制 18 炮，成功率 78%</text>
+<rect x="168.0" y="264" width="468.4" height="44" class="f-haze"/>
+<text x="402.2" y="292" text-anchor="middle" font-size="16" font-weight="700" class="t-on">16</text>
+<rect x="638.4" y="264" width="56.8" height="44" class="f-mist"/>
+<text x="666.8" y="292" text-anchor="middle" font-size="16" font-weight="700" class="t-ink">2</text>
+<rect x="697.2" y="264" width="56.8" height="44" class="f-ochre"/>
+<text x="725.6" y="292" text-anchor="middle" font-size="16" font-weight="700" class="t-on">2</text>
+<rect x="756.0" y="264" width="86.2" height="44" class="f-terra"/>
+<text x="799.1" y="292" text-anchor="middle" font-size="16" font-weight="700" class="t-on">3</text>
 </svg>
     </div>
-    <figcaption>成功的口径：偏滤器位形实验以控制住等离子体电流为准，XPT 位形实验以形成 XPT 位形为准。控制算法接管的时段是平顶段 300–600 毫秒。</figcaption>
+    <figcaption>“稳定控制”指在 AI 算法接管的平顶段内，等离子体电流没有失控，也没有发生破裂。XPT 位形实验的 10 炮稳定控制中，有 8 炮形成了 XPT 位形。</figcaption>
   </figure>
   <div class="scroller" style="margin-top:18px">
     <table class="tbl">
-      <thead><tr><th>实验类型</th><th>炮数</th><th>成功</th><th>未形成 XPT 位形</th><th>未稳定住等离子体电流</th><th>破裂</th><th>成功率</th></tr></thead>
+      <thead><tr><th>实验类型</th><th>炮数</th><th>稳定控制</th><th>其中形成 XPT 位形</th><th>未稳定住等离子体电流</th><th>破裂</th><th>稳定控制率</th></tr></thead>
       <tbody>
         <tr><th>偏滤器位形控制</th><td>11</td><td>8</td><td>—</td><td>2</td><td>1</td><td>73%</td></tr>
-        <tr><th>XPT 位形控制</th><td>12</td><td>8</td><td>2</td><td>—</td><td>2</td><td>67%</td></tr>
-        <tr><th>合计</th><td>23</td><td>16</td><td>2</td><td>2</td><td>3</td><td>70%</td></tr>
+        <tr><th>XPT 位形控制</th><td>12</td><td>10</td><td>8</td><td>—</td><td>2</td><td>83%</td></tr>
+        <tr><th>合计</th><td>23</td><td>18</td><td>8</td><td>2</td><td>3</td><td>78%</td></tr>
       </tbody>
     </table>
+  </div>
+
+  <h3 class="sub">聚变控制的门槛正在降低</h3>
+  <div class="prose">
+    <p>标准化的仿真环境和控制流程，让 AI 人才可以直接上手聚变控制研究。一位没有聚变和 AI 专业背景的律师，仅通过与智能体交互，就上机实现了 XPT 位形控制，虽然精度还有提升空间；华中科技大学的本科生团队在导师指导下，把等离子体外边界位置（Rmax）的控制精度做到了 2 厘米。</p>
+  </div>
+  <div class="gallery">
+    <figure class="vid">
+      <video src="/media/beijing-challenge/lawyer.mp4" poster="/images/beijing-challenge/lawyer-poster.webp" controls playsinline preload="metadata" aria-label="视频：一位没有聚变和 AI 专业背景的律师通过与智能体交互完成 XPT 位形控制的上机实验。"></video>
+      <figcaption>视频（1 分 49 秒）：12 月 13 日现场。一位没有聚变和 AI 专业背景的律师，通过与智能体交互完成了 XPT 位形控制的上机实验。</figcaption>
+    </figure>
+    <div class="side">
+      <div class="hl">
+        <b>敞开大门</b>
+        <p>实验结束后，新奥聚变梁云峰院长来到现场与参赛团队交流。他表示，人工智能为聚变控制开辟了新的范式，玄龙-50U 已实现 1000 余次可靠稳定的智能控制。聚变研发不能只依靠聚变领域的科研人员，需要敞开大门，吸纳 AI 和跨学科的青年人才共同参与，让更多不同背景的创新者走进聚变现场。</p>
+      </div>
+    </div>
+  </div>
+  <div class="prose" style="margin-top:28px">
+    <p>三天里，交流贯穿始终：11 日，参赛团队参观新奥研究院，晚上在控制大厅与科研骨干一起打磨实验方案；13 日的技术研讨会上，双方共同复盘实机数据，探讨 AI 等离子体控制的新方向。</p>
   </div>
 </section>
 
@@ -868,8 +905,8 @@ svg text{font-family:var(--text)}
   <h3 class="sub">已经走通的一步：从仿真到真机</h3>
   <ul class="facts">
     <li><b>1148 支队伍</b><span>2026 年，世界科学智能大赛首次设立可控核聚变赛道，选手在高保真仿真环境中挑战等离子体位形控制。</span></li>
-    <li><b>8 支队伍，23 炮</b><span>2026 年 12 月，获奖队伍把仿真中训练的算法带上玄龙-50U 装置，在真实等离子体上完成控制实验。</span></li>
-    <li><b>零专业背景也能上机</b><span>一位没有聚变和 AI 专业背景的参与者，通过与智能体交互完成了上机实验。</span></li>
+    <li><b>8 支队伍，23 炮</b><span>2026 年 12 月，受邀队伍把仿真中训练的算法带上玄龙-50U 装置，在真实等离子体上完成控制实验，18 炮实现稳定控制，成功率 78%。</span></li>
+    <li><b>零专业背景也能上机</b><span>一位没有聚变和 AI 专业背景的律师，通过与智能体交互完成了 XPT 位形控制的上机实验。</span></li>
   </ul>
 
 </section>

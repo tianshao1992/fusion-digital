@@ -8,9 +8,9 @@
       "public/models/iter-high-detail-v1/",
       "public/models/exl50u-general-assembly-v1/*.glb"
     ],
-    "fileCount": 917,
-    "totalBytes": 412538075,
-    "treeSha256": "1993dd25ae507860905af4be254d77e9bdeeea49e8213d4b98bbfd823f0c77ff",
+    "fileCount": 918,
+    "totalBytes": 412820813,
+    "treeSha256": "7210b16c54d40a9809003f0ba8545a7994412f0308130677397b3849da51f2fa",
     "files": [
       {
         "path": "public/FusionDigital-technical-roadmap-2026-08-15.docx",
@@ -3848,6 +3848,11 @@
         "sha256": "fca6a7e4ab05bc19c7c074248fb497f623edd0436f224c8e4b49bf3dd115743a"
       },
       {
+        "path": "public/images/beijing-challenge/group.webp",
+        "bytes": 245542,
+        "sha256": "81fa56248167e8d8f93261431255a3dbcab23c4bf361ca6c8871452064e7af11"
+      },
+      {
         "path": "public/images/beijing-challenge/hall.webp",
         "bytes": 252456,
         "sha256": "23b58aeea91bf909408cc42300a3f328e8347a2b1420215f766f5f60caf5bb6d"
@@ -3873,14 +3878,14 @@
         "sha256": "dbefc43d50c1a6559036edadd1f9f52e0f142892ea4b3d04290053cd427fa485"
       },
       {
-        "path": "public/images/beijing-challenge/team.webp",
-        "bytes": 24794,
-        "sha256": "1dff5875e89d69db589aca46a77b9701a37a93ad568b5e6a7034929c9dcb9b20"
+        "path": "public/images/beijing-challenge/shot-23959.webp",
+        "bytes": 82358,
+        "sha256": "ab380f24bcc3804728a8efe47b15e20df3f51e442ef971598e8279d621fb141b"
       },
       {
-        "path": "public/images/beijing-challenge/wall.webp",
-        "bytes": 94350,
-        "sha256": "0ce1785728757eba6b78810fc2cb79e18accca992a7e979f9de140dc1dfddea6"
+        "path": "public/images/beijing-challenge/team-hall.webp",
+        "bytes": 73982,
+        "sha256": "e2a8e13a341e1ad4896436bef35263789a5ab36a1907f1c0f8d004eaf215027e"
       },
       {
         "path": "public/images/exl50u-control-20261001.png",
