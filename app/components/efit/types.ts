@@ -248,6 +248,12 @@ export type EfitFrameSummary = {
   rAxisM: number;
   zAxisM: number;
   bcentrT: number;
+  kappa?: number;
+  /** Candidate stationary points on the reconstruction grid, not verified strike points. */
+  saddles?: readonly {
+    rM: number; zM: number; psiN: number;
+    region: 'lower-core' | 'upper-core' | 'lower-target' | 'upper-target';
+  }[];
   psiAxisWbPerRad: number;
   psiBoundaryWbPerRad: number;
   q95?: number;
@@ -270,6 +276,8 @@ export type EfitFrame = EfitFrameSummary & {
   /** Same hash-verified source frame; never a nearest-shot/time overlay. */
   fieldlineFrame?: import('./fieldlines').FieldlineFrame;
   contours: readonly EfitContour[];
+  /** Unfilled psiN=1 traces, separate from the axis-enclosing closed surfaces. */
+  boundaryBranches?: readonly EfitRzPolyline[];
   /** Optional reviewed divertor-topology derivative; absent in the v1 contour package. */
   topology?: EfitTopology;
   /** Exact reviewed v2 graph payload used by variable-topology 2D/3D renderers. */

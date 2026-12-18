@@ -145,6 +145,7 @@ export type EfitRenderableFrame = {
   surfaces?: readonly (EfitRzCurve | ArrayLike<number>)[];
   lcfs?: EfitRzCurve | ArrayLike<number> | null;
   contours?: readonly EfitRzCurve[];
+  boundaryBranches?: readonly EfitRzCurve[];
   topology?: EfitRenderableTopology;
   topologyGraphPayload?: { topologyGraph: EfitRenderableTopologyGraph };
   /** Render-only context copied from the published manifest; never inferred. */
@@ -916,7 +917,8 @@ export function createEfitThreeOverlay(
     hideTopology();
     const topology = frame.topology;
     const topologyGraph = frame.topologyGraphPayload?.topologyGraph;
-    if ((!topology && !topologyGraph) || topology?.kind === 'limited' || !options.showDivertorTopology) return;
+    if ((!topology && !topologyGraph && !frame.boundaryBranches?.length)
+      || topology?.kind === 'limited' || !options.showDivertorTopology) return;
 
     const separatrixLegs: readonly EfitRenderableSeparatrixLeg[] = topologyGraph
       ? topologyGraph.edges.map((edge) => ({ pointsRzM: edge.pointsRzM, closed: false }))
@@ -956,6 +958,16 @@ export function createEfitThreeOverlay(
 
     const sectionPhis = [phi, phi + Math.PI] as const;
     const separatrixPositions: number[] = [];
+    // Raw psiN=1 traces are section segments only. Keep adjacent samples of
+    // each branch separate; never close the ends, make a surface or revolve.
+    frame.boundaryBranches?.forEach((branch) => {
+      const points = curvePoints(branch);
+      for (let i = 1; i < points.length; i += 1) {
+        for (const angle of sectionPhis) {
+          appendRzSegment(separatrixPositions, points[i - 1][0], points[i - 1][1], points[i][0], points[i][1], angle);
+        }
+      }
+    });
     separatrixLegs.forEach((leg) => {
       const sampled = sampleCurve(curvePoints(leg), MathUtils.clamp(Math.round(options.maxPoloidalPoints), 24, 384));
       if (sampled.length < 2) return;

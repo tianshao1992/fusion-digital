@@ -74,6 +74,16 @@ export default function EfitPanel({
   }
 
   const frame = snapshot.currentFrame;
+  const isSaddleShot = snapshot.activeShot === 24149;
+  const equilibriumTitle = isSaddleShot
+    ? (locale === 'en' ? 'R–Z flux & saddle candidates' : 'R–Z 磁通与候选鞍点')
+    : t('efit.equilibriumCard');
+  const equilibriumCopy = isSaddleShot
+    ? (locale === 'en' ? 'Reference wall, not measured for this shot. XPT is unconfirmed.' : '参考壁面非本炮测量，尚未确认 XPT。')
+    : t('efit.equilibriumCardCopy');
+  const timelineCopy = isSaddleShot
+    ? (locale === 'en' ? 'Axis, closed LCFS bounds, q95, κ and target saddle candidate ψN.' : '磁轴、闭合 LCFS 半径、q95、拉长比 κ 与靶区候选鞍点 ψN。')
+    : t('efit.timelineCardCopy');
   const quality = frame?.quality;
   const topology = frame?.topology;
   const topologyGraph = frame?.topologyGraphPayload?.topologyGraph;
@@ -196,16 +206,34 @@ export default function EfitPanel({
         <div><span>Ip</span><strong>{finiteText(frame?.currentA !== undefined ? frame.currentA / 1000 : undefined, 1, 'kA')}</strong></div>
         <div><span>Raxis</span><strong>{finiteText(frame?.rAxisM, 3, 'm')}</strong></div>
         <div><span>Zaxis</span><strong>{finiteText(frame?.zAxisM, 3, 'm')}</strong></div>
-        <div><span>B₀</span><strong>{finiteText(frame?.bcentrT, 3, 'T')}</strong></div>
+        {isSaddleShot
+          ? <div><span className="efitKappa">{locale === 'en' ? 'Elongation κ' : '拉长比 κ'}</span><strong>{finiteText(frame?.kappa, 3, '')}</strong></div>
+          : <div><span>B₀</span><strong>{finiteText(frame?.bcentrT, 3, 'T')}</strong></div>}
         <div><span>q95</span><strong>{finiteText(frame?.q95, 2, '')}</strong></div>
       </div>
 
+      {isSaddleShot && (
+        <div className="efitSaddleRail">
+          <span>{locale === 'en' ? 'Inspect frame' : '截面定位'}</span>
+          {[223, 500].map((ms) => (
+            <button key={ms} type="button" aria-pressed={frame?.timeMs === ms}
+              disabled={!frame || !snapshot.timeline.some((item) => item.timeMs === ms)}
+              onClick={() => {
+                store.actions.pause();
+                void store.actions.seekTimeMs(ms);
+              }}
+            >{ms} ms</button>
+          ))}
+          <span>{equilibriumCopy}</span>
+        </div>
+      )}
+
       <div className="efitChartGrid">
-        <article className="efitChartCard efitEquilibriumCard" title={t('efit.equilibriumCardCopy')} aria-label={`${t('efit.equilibriumCard')}. ${t('efit.equilibriumCardCopy')}`}>
-          <div className="efitCardHeading"><span>01</span><div><h3>{t('efit.equilibriumCard')}</h3></div></div>
+        <article className="efitChartCard efitEquilibriumCard" title={equilibriumCopy} aria-label={`${equilibriumTitle}. ${equilibriumCopy}`}>
+          <div className="efitCardHeading"><span>01</span><div><h3>{equilibriumTitle}</h3></div></div>
           <EfitEquilibriumChart frame={frame} geometry={activeGeometry} />
         </article>
-        <article className="efitChartCard efitSignalsCard" aria-label={`${t('efit.timelineCard')}. ${t('efit.timelineCardCopy')}`}>
+        <article className="efitChartCard efitSignalsCard" aria-label={`${t('efit.timelineCard')}. ${timelineCopy}`}>
           <div className="efitCardHeading"><span>02</span><div><h3>{t('efit.timelineCard')}</h3></div></div>
           <EfitSignalsChart timeline={snapshot.timeline} currentTimeMs={snapshot.currentTimeMs} onSeekTimeMs={(timeMs) => void store.actions.seekTimeMs(timeMs)} />
         </article>

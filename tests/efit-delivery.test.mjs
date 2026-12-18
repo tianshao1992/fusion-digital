@@ -203,6 +203,49 @@ test("EFIT v2 Worker serves only raw-gzip reviewed chunks with no HTTP content d
   assert.deepEqual([...Buffer.from(await ranged.response.arrayBuffer()).subarray(0, 2)], [0x1f, 0x8b]);
 });
 
+test("Measured EFIT Worker exposes only #24149, byte-for-byte and read-only", async () => {
+  const prefix = "/device-data/exl50u-efit-measured-v1";
+  const route = prefix + "/shot-24149.bin";
+  const storage = "/data/exl50u-efit-measured-v1/shot-24149.bin";
+  const bytes = await readFile(resolve(publicRoot, storage.slice(1)));
+  assert.ok(bytes.length > 64);
+  for (const method of ["GET", "HEAD"]) {
+    const { response, assetRequests } = await fetchFromWorker(route, { method, headers: { "Accept-Encoding": "gzip" } });
+    assert.deepEqual(assetRequests, [{ method, pathname: storage, range: null }]);
+    assert.equal(response.status, 200);
+    secureHeaders(response);
+    assert.equal(response.headers.get("accept-ranges"), "bytes");
+    assert.equal(response.headers.get("content-type"), "application/octet-stream");
+    assert.equal(response.headers.get("content-encoding") ?? "identity", "identity");
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), method === "HEAD" ? Buffer.alloc(0) : bytes);
+  }
+  const { response } = await fetchFromWorker(route, { headers: { Range: "bytes=0-63" } });
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get("content-range"), "bytes 0-63/" + bytes.length);
+  assert.deepEqual(Buffer.from(await response.arrayBuffer()), bytes.subarray(0, 64));
+  for (const path of [prefix, prefix + "/", prefix + "/index.json", prefix + "/shot-24150.bin", storage, route + ".gz"]) {
+    const blocked = await fetchFromWorker(path);
+    assert.equal(blocked.response.status, 404, path);
+    assert.equal(blocked.assetRequests.length, 0);
+  }
+  const write = await fetchFromWorker(route, { method: "POST" });
+  assert.equal(write.response.status, 404);
+  assert.equal(write.assetRequests.length, 0);
+});
+
+test("Measured EFIT Nginx aliases deny direct storage and preserve binary offsets", async () => {
+  for (const target of ["aliyun-hk", "aliyun-mainland"]) {
+    const config = await readFile(resolve(repositoryRoot, "deploy", target, "nginx.conf"), "utf8");
+    const block = config.split("location = /device-data/exl50u-efit-measured-v1/shot-24149.bin {")[1]?.split(/\r?\n    \}/u)[0];
+    assert.ok(block, target);
+    assert.ok(block.includes("if ($request_method !~ ^(GET|HEAD)$) { return 404; }"));
+    assert.ok(block.includes("alias /srv/fusiondigital/current/dist/client/data/exl50u-efit-measured-v1/shot-24149.bin;"));
+    assert.match(block, /gzip off;\s*gzip_static off;/u);
+    assert.ok(block.includes("default_type application/octet-stream;"));
+    assert.match(config, /location ~ \^\/\(\?:device-\)\?data\/exl50u-efit-measured-v1\(\?:\/\|\$\) \{\s*return 404;/u);
+  }
+});
+
 test("Field-line delivery retains compressed bytes and rejects unreviewed paths", async () => {
   const routes = ["index.json", "shot-21066-part-000.jsonl.gz", "shot-21066-part-048.jsonl.gz", "shot-21138-part-000.jsonl.gz", "shot-21138-part-050.jsonl.gz"];
   for (const file of routes) {
@@ -321,6 +364,10 @@ test("Vite run_worker_first covers both controlled proxy and direct storage name
     "/device-data/exl50u-efit-v2/*",
     "/data/exl50u-efit-v2",
     "/data/exl50u-efit-v2/*",
+    "/device-data/exl50u-efit-measured-v1",
+    "/device-data/exl50u-efit-measured-v1/*",
+    "/data/exl50u-efit-measured-v1",
+    "/data/exl50u-efit-measured-v1/*",
   ]) {
     assert.ok(source.includes(JSON.stringify(path)), `${path} must run through the Worker first`);
   }

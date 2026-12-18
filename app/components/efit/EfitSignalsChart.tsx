@@ -17,7 +17,7 @@ type EfitSignalsChartProps = {
 export const EFIT_SIGNAL_WINDOW_MS = Object.freeze({ min: 0, max: 1000 });
 const EFIT_SIGNAL_CURSOR_SERIES_ID = 'efit-signal-ip';
 
-type EfitSignalGroupId = 'axis' | 'lcfs' | 'field' | 'safety';
+type EfitSignalGroupId = 'axis' | 'lcfs' | 'field' | 'safety' | 'kappa' | 'targets';
 
 type EfitSignal = {
   name: string;
@@ -41,10 +41,12 @@ function chartTimeFromClick(params: unknown): number | null {
 export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs }: EfitSignalsChartProps) {
   const { locale, t } = useI18n();
   const chartTheme = useChartTheme();
-  const [signalGroupId, setSignalGroupId] = useState<EfitSignalGroupId>('axis');
+  const [selectedGroupId, setSignalGroupId] = useState<EfitSignalGroupId>('axis');
+  const [fullTargetRange, setFullTargetRange] = useState(false);
+  const isSaddleShot = timeline[0]?.shot === 24149;
   const signalGroups = useMemo<readonly EfitSignalGroup[]>(() => {
     const ip: EfitSignal = { name: 'Ip', value: (frame) => frame.currentA / 1000 };
-    return [
+    const groups: EfitSignalGroup[] = [
       {
         id: 'axis',
         label: t('efit.signalGroupAxis'),
@@ -70,8 +72,30 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
         signals: [ip, { name: 'q95', value: (frame) => frame.q95 }],
       },
     ];
-  }, [t]);
-  const activeGroup = signalGroups.find((group) => group.id === signalGroupId) ?? signalGroups[0];
+    if (!isSaddleShot) return groups;
+    const hasLcfs = timeline.some((frame) => Number.isFinite(frame.lcfsRMinM) && Number.isFinite(frame.lcfsRMaxM));
+    return [
+      ...groups.filter(({ id }) => id !== 'field' && (id !== 'lcfs' || hasLcfs)),
+      {
+        id: 'kappa',
+        label: locale === 'en' ? 'Elongation κ' : '拉长比 κ',
+        axisName: 'κ',
+        signals: [ip, { name: 'κ', value: (frame) => frame.kappa }],
+      },
+      {
+        id: 'targets',
+        label: locale === 'en' ? 'Target saddles ψN' : '靶区候选鞍点 ψN',
+        axisName: 'ψN',
+        signals: [
+          ip,
+          { name: locale === 'en' ? 'Upper ψN' : '上靶区 ψN', value: (frame) => frame.saddles?.find((s) => s.region === 'upper-target')?.psiN },
+          { name: locale === 'en' ? 'Lower ψN' : '下靶区 ψN', value: (frame) => frame.saddles?.find((s) => s.region === 'lower-target')?.psiN },
+        ],
+      },
+    ];
+  }, [isSaddleShot, locale, t, timeline]);
+  const activeGroup = signalGroups.find((group) => group.id === selectedGroupId) ?? signalGroups[0];
+  const signalGroupId = activeGroup.id;
   const signalColors = useMemo(
     () => chartTheme.mode === 'dark'
       ? ['#45ddc7', '#80a7ff', '#ff9c70']
@@ -116,16 +140,21 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
           name: 'Ip / kA',
           scale: true,
           axisLine: { show: true, lineStyle: { color: signalColors[0] } },
-          axisLabel: { color: signalColors[0], fontSize: 10 },
+          axisLabel: { color: signalColors[0], fontSize: 10,
+            ...(activeGroup.id === 'targets' ? { formatter: (value: number) => value.toFixed(0) } : {}),
+          },
           nameTextStyle: { color: signalColors[0], fontSize: 10 },
           splitLine: { lineStyle: { color: chartTheme.grid } },
         },
         {
           type: 'value',
           name: activeGroup.axisName,
+          ...(activeGroup.id === 'targets' && !fullTargetRange ? { min: 0.7, max: 1.5, interval: 0.2 } : {}),
           scale: true,
           axisLine: { show: true, lineStyle: { color: signalColors[1] } },
-          axisLabel: { color: signalColors[1], fontSize: 10 },
+          axisLabel: { color: signalColors[1], fontSize: 10,
+            ...(activeGroup.id === 'targets' ? { formatter: (value: number) => value.toFixed(1) } : {}),
+          },
           nameTextStyle: { color: signalColors[1], fontSize: 10 },
           splitLine: { show: false },
         },
@@ -136,10 +165,15 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
         type: 'line',
         yAxisIndex: index === 0 ? 0 : 1,
         data: buildGapAwareSignalSeries(timelineInWindow, signal.value),
+        ...(activeGroup.id === 'targets' ? {
+          tooltip: { valueFormatter: (value: unknown) => typeof value === 'number' && Number.isFinite(value)
+            ? value.toFixed(index === 0 ? 1 : 4) : '—' },
+        } : {}),
         connectNulls: false,
         showSymbol: false,
         lineStyle: { width: index === 0 ? 1.8 : 1.4 },
-        sampling: 'lttb',
+        // Downsampling can remove a null separator or a short-lived saddle.
+        sampling: isSaddleShot ? 'none' : 'lttb',
         markLine: index === 0 ? {
           silent: true,
           symbol: 'none',
@@ -151,11 +185,17 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
             padding: [3, 6],
           },
           data: [],
+        } : index === 1 && activeGroup.id === 'targets' ? {
+          silent: true,
+          symbol: 'none',
+          lineStyle: { color: chartTheme.muted, width: 1, type: 'dashed' as const },
+          label: { show: true, position: 'insideEndTop', formatter: 'ψN = 1', color: chartTheme.muted, fontSize: 10 },
+          data: [{ yAxis: 1 }],
         } : undefined,
         animation: false,
       })),
     };
-  }, [activeGroup, chartTheme, signalColors, t, timelineInWindow]);
+  }, [activeGroup, chartTheme, fullTargetRange, isSaddleShot, signalColors, t, timelineInWindow]);
 
   const cursorOption = useMemo<EChartsCoreOption>(() => ({
     series: [{
@@ -207,6 +247,18 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
           </select>
         </label>
       </div>
+      {signalGroupId === 'targets' && (
+        <div className="efitSaddleRail efitTargetRange">
+          <span>{fullTargetRange
+            ? (locale === 'en' ? 'ψN · Full range' : 'ψN · 全范围')
+            : (locale === 'en' ? 'ψN · Window 0.7–1.5' : 'ψN · 显示范围 0.7–1.5')}</span>
+          <button type="button" onClick={() => setFullTargetRange((full) => !full)}>
+            {fullTargetRange
+              ? (locale === 'en' ? 'Focus 0.7–1.5' : '聚焦 0.7–1.5')
+              : (locale === 'en' ? 'Show all' : '查看全部')}
+          </button>
+        </div>
+      )}
       <EfitCanvasChart
         option={option}
         incrementalOption={cursorOption}

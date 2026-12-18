@@ -57,7 +57,7 @@ test('EFIT controls, store and Three overlay share one external frame state', as
   const overlay = await source('app/components/device-viewer/EfitThreeOverlay.ts');
 
   assert.match(workspace, /const base = createEfitHybridDataSource/);
-  assert.match(workspace, /createEfitStore\(device\.id === 'exl-50u-2026-upgrade' \? withFieldlineEquilibria\(base\) : base\)/,
+  assert.match(workspace, /createEfitStore\(device\.id === 'exl-50u-2026-upgrade' \? withMeasuredEquilibrium\(withFieldlineEquilibria\(base\)\) : base\)/,
     'EXL reviewed raw equilibria must extend the existing source without a second playback store');
   assert.equal((workspace.match(/createEfitStore\(/g) ?? []).length, 1);
   assert.match(workspace, /createEfitHybridDataSource\(\{ indexUrl: endpoint \}\)/);

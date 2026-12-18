@@ -317,7 +317,9 @@ const controlledExl50uGeneralAssemblyAssets = createControlledExl50uGeneralAssem
   EXL50U_GENERAL_ASSEMBLY_RELEASE_ASSETS,
 );
 
+const measuredEfitRoute = "/device-data/exl50u-efit-measured-v1/shot-24149.bin";
 const controlledEfitAssets = new Map<string, string>([
+  [measuredEfitRoute, "/data/exl50u-efit-measured-v1/shot-24149.bin"],
   ["/device-data/exl50u-efit/index.json", "/data/exl50u-efit/index.json"],
   ["/device-data/exl50u-efit/shot-18301.bin", "/data/exl50u-efit/shot-18301.bin"],
   ["/device-data/exl50u-efit/shot-18303.bin", "/data/exl50u-efit/shot-18303.bin"],
@@ -363,8 +365,10 @@ function isControlledEfitNamespace(pathname: string): boolean {
   return [
     "/device-data/exl50u-efit",
     "/device-data/exl50u-efit-v2",
+    "/device-data/exl50u-efit-measured-v1",
     "/data/exl50u-efit",
     "/data/exl50u-efit-v2",
+    "/data/exl50u-efit-measured-v1",
     "/device-data/exl50u-fieldlines-v1",
     "/data/exl50u-fieldlines-v1",
   ].some((root) => pathname === root || pathname.startsWith(`${root}/`));
@@ -838,7 +842,14 @@ const worker = {
     if (controlledEfitPath && (request.method === "GET" || request.method === "HEAD")) {
       const assetUrl = new URL(controlledEfitPath, request.url);
       const assetRequest = new Request(assetUrl, request);
+      const measured = url.pathname === measuredEfitRoute;
+      if (measured) assetRequest.headers.set("Accept-Encoding", "identity");
       const assetResponse = await env.ASSETS.fetch(assetRequest);
+      // The measured binary is byte-addressed. Never relabel encoded bytes as identity.
+      if (measured && (assetResponse.headers.get("Content-Encoding") ?? "identity").toLowerCase() !== "identity") {
+        await discardUpstreamBody(assetResponse);
+        return new Response(null, { status: 502, headers: secureInlineHeaders(new Headers()) });
+      }
       const headers = secureInlineHeaders(assetResponse.headers);
       headers.set("Accept-Ranges", "bytes");
       headers.set("Content-Type", controlledEfitContentType(controlledEfitPath));

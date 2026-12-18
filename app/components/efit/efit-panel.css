@@ -205,6 +205,36 @@
 
 .efitMetricStrip > div:last-child { border-right: 0; }
 .efitMetricStrip span { color: #638e87; font: 600 0.58rem/1.2 ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.efitMetricStrip .efitKappa { text-transform: none; }
+
+.efitSaddleRail,
+.efitSaddleLegend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  color: var(--efit-muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+.efitSaddleRail { margin: 10px 0; }
+.efitTargetRange { margin: 6px 12px; justify-content: space-between; }
+.efitSaddleLegend { padding: 8px 16px 0; font-variant-numeric: tabular-nums; }
+.efitSaddleLegend span { white-space: nowrap; }
+.efitSaddleRail button {
+  padding: 6px 12px;
+  border: 1px solid var(--efit-line);
+  border-radius: 6px;
+  color: var(--efit-ink);
+  background: var(--efit-panel);
+  font: 600 0.75rem/1.4 var(--efit-numeric-font);
+  cursor: pointer;
+}
+.efitSaddleRail button:is(:hover, [aria-pressed=true]) {
+  border-color: var(--efit-accent);
+  color: var(--efit-accent);
+}
+.efitSaddleRail button:disabled { opacity: .5; cursor: not-allowed; }
 .efitMetricStrip strong {
   color: #d5f2ec;
   font-family: var(--efit-numeric-font);

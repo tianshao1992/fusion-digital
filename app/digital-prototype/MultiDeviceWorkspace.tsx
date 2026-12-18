@@ -30,6 +30,7 @@ import IcrfAntennaPanel from './IcrfAntennaPanel';
 import EfitFieldlinePanel from './EfitFieldlinePanel';
 import type { FieldlineView } from '../components/efit/fieldlines';
 import { withFieldlineEquilibria } from '../components/efit/fieldline-data-source';
+import { measuredShot, withMeasuredEquilibrium } from '../components/efit/measured-data-source';
 import type { EfitAlignmentContract, EfitThreeOverlayOptions } from '../components/device-viewer/EfitThreeOverlay';
 import { ICRF_DEFAULT_OPTIONS, type IcrfAntennaOptions, type IcrfAntennaStatus } from '../components/device-viewer/icrfAntenna';
 
@@ -369,7 +370,7 @@ function StandardDeviceExperience({ device }: { device: DeviceCatalogEntry }) {
   const efitStore = useMemo(() => {
     if (!endpoint) return null;
     const base = createEfitHybridDataSource({ indexUrl: endpoint });
-    return createEfitStore(device.id === 'exl-50u-2026-upgrade' ? withFieldlineEquilibria(base) : base);
+    return createEfitStore(device.id === 'exl-50u-2026-upgrade' ? withMeasuredEquilibrium(withFieldlineEquilibria(base)) : base);
   }, [endpoint, device.id]);
 
   useEffect(() => () => efitStore?.destroy(), [efitStore]);
@@ -398,6 +399,9 @@ export default function MultiDeviceWorkspace({ catalog }: { catalog: DeviceCatal
 
   useEffect(() => {
     workspaceMountedRef.current = true;
+    if (new URLSearchParams(window.location.search).get('shot') === String(measuredShot)) {
+      setSelectedId('exl-50u-2026-upgrade');
+    }
     return () => { workspaceMountedRef.current = false; };
   }, []);
   useEffect(() => { selectedDeviceRef.current = current.id; }, [current.id]);
@@ -536,6 +540,9 @@ function DeviceAnalysisPanel({
 }) {
   const { content, locale, t } = useI18n();
   const english = locale === 'en';
+  const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
+  const replay = device.id === 'exl-50u-2026-upgrade' && params?.get('shot') === String(measuredShot);
+  const requestedTime = Number(params?.get('t_ms'));
   const efitTabId = `${device.id}-analysis-tab-efit`;
   const diagnosticTabId = `${device.id}-analysis-tab-diagnostic`;
   const sensorsTabId = `${device.id}-analysis-tab-sensors`;
@@ -583,8 +590,8 @@ function DeviceAnalysisPanel({
     >
       <EfitPanel
         store={store}
-        preferredShot={overlay.defaultShot}
-        preferredTimeMs={overlay.defaultTimeMs}
+        preferredShot={replay ? measuredShot : overlay.defaultShot}
+        preferredTimeMs={replay ? (requestedTime >= 100 && requestedTime <= 912 ? requestedTime : 500) : overlay.defaultTimeMs}
         title={t('workspace.efitTitle')}
         overlayControls={fieldlinePanel}
       />

@@ -68,8 +68,12 @@ function finiteExtent(values: number[], paddingRatio = 0.05): [number, number] |
 }
 
 export default function EfitEquilibriumChart({ frame, geometry }: EfitEquilibriumChartProps) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const chartTheme = useChartTheme();
+  const coreLabel = locale === 'en' ? 'Main X candidate' : '主 X 候选';
+  const targetLabel = locale === 'en' ? 'Target saddle candidate' : '靶区候选鞍点';
+  const coreColor = chartTheme.mode === 'dark' ? '#ffe39a' : '#834705';
+  const targetColor = chartTheme.mode === 'dark' ? '#83caff' : '#07599e';
   const topologyLabel = useCallback((kind: EfitTopologyKind) => t(efitTopologyMessageKey(kind)), [t]);
   const extent = geometry?.gridExtentM;
   const dataAspectRatio = extent && extent[1] > extent[0] && extent[3] > extent[2]
@@ -100,6 +104,30 @@ export default function EfitEquilibriumChart({ frame, geometry }: EfitEquilibriu
       data: flatVectorPairs(edge.pointsRzM, edge.closed),
     })).filter(({ data }) => data.length >= 2);
     const separatrixData = [...legacySeparatrixData, ...graphSeparatrixData];
+    // Grid-derived psiN=1 branches are independent open traces, not wall
+    // intersections or inputs to any flux-band or divertor polygon.
+    const branchSeries = (frame?.boundaryBranches ?? []).map((branch, index) => ({
+      name: `ψN = 1 · ${index + 1}`,
+      type: 'line' as const,
+      data: vectorPairs(branch.rM, branch.zM, branch.validPoints, false),
+      showSymbol: false,
+      silent: true,
+      connectNulls: false,
+      lineStyle: { width: 1.9, color: chartTheme.accent },
+      z: 15,
+      animation: false,
+    }));
+    const saddleData = frame?.shot === 24149 ? (frame.saddles ?? []).map((point) => {
+      const isTarget = point.region.endsWith('-target');
+      const side = point.region.startsWith('upper') ? (locale === 'en' ? 'Upper' : '上') : (locale === 'en' ? 'Lower' : '下');
+      return {
+        name: `${side} · ${isTarget ? targetLabel : coreLabel} · ψN ${point.psiN.toFixed(4)}`,
+        value: [point.rM, point.zM],
+        symbol: isTarget ? 'emptyCircle' : X_POINT_SYMBOL,
+        symbolSize: isTarget ? 10 : 14,
+        itemStyle: { color: isTarget ? targetColor : coreColor, borderColor: chartTheme.tooltipBackground, borderWidth: 1.2, opacity: 1 },
+      };
+    }) : [];
     const xPointData = [
       ...(topology?.xPoints ?? []).flatMap((point, index) => (
         Number.isFinite(point.rM) && Number.isFinite(point.zM) ? [{
@@ -194,7 +222,7 @@ export default function EfitEquilibriumChart({ frame, geometry }: EfitEquilibriu
     };
 
     const surfaceSeries = contourData.map(({ contour, data }) => ({
-      name: contour.kind === 'lcfs' ? 'LCFS' : `ψN ${contour.psiN.toFixed(1)}`,
+      name: contour.kind === 'lcfs' ? 'LCFS' : `ψN ${contour.psiN.toFixed(frame?.shot === 24149 ? 2 : 1)}`,
       type: 'line' as const,
       data,
       showSymbol: false,
@@ -336,6 +364,16 @@ export default function EfitEquilibriumChart({ frame, geometry }: EfitEquilibriu
         }] : []),
         ...surfaceSeries,
         ...separatrixSeries,
+        ...branchSeries,
+        ...(saddleData.length ? [{
+          name: locale === 'en' ? 'Saddle candidates' : '候选鞍点',
+          type: 'scatter' as const,
+          data: saddleData,
+          tooltip: { trigger: 'item' as const, confine: true },
+          emphasis: { scale: 1.4 },
+          z: 22,
+          animation: false,
+        }] : []),
         ...(xPointData.length > 0 ? [{
           name: t('efit.chart.xPoint'),
           type: 'scatter' as const,
@@ -389,7 +427,7 @@ export default function EfitEquilibriumChart({ frame, geometry }: EfitEquilibriu
         }] : []),
       ],
     };
-  }, [chartTheme, frame, geometry, t, topologyLabel]);
+  }, [chartTheme, coreColor, coreLabel, frame, geometry, locale, t, targetColor, targetLabel, topologyLabel]);
 
   const fallback = frame ? (
     <div className="efitChartTextFallback">
@@ -402,7 +440,7 @@ export default function EfitEquilibriumChart({ frame, geometry }: EfitEquilibriu
     <div className="efitChartTextFallback"><strong>{t('efit.chart.equilibrium')}</strong><span>{t('efit.chart.waiting')}</span></div>
   );
 
-  return (
+  const chart = (
     <EfitCanvasChart
       option={option}
       ariaLabel={frame ? t('efit.chart.frameAria', {
@@ -416,5 +454,20 @@ export default function EfitEquilibriumChart({ frame, geometry }: EfitEquilibriu
       className="efitEquilibriumChart"
       dataAspectRatio={dataAspectRatio}
     />
+  );
+  if (frame?.shot !== 24149) return chart;
+  return (
+    <>
+      <div className="efitSaddleLegend">
+        <span style={{ color: coreColor }}>× {coreLabel}</span>
+        <span style={{ color: targetColor }}>○ {targetLabel}</span>
+        {(['upper-target', 'lower-target'] as const).map((region) => (
+          <span key={region}>
+            {region === 'upper-target' ? (locale === 'en' ? 'Upper' : '上') : (locale === 'en' ? 'Lower' : '下')} ψN {frame.saddles?.find((s) => s.region === region)?.psiN.toFixed(4) ?? '—'}
+          </span>
+        ))}
+      </div>
+      {chart}
+    </>
   );
 }

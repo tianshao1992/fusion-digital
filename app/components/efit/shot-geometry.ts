@@ -31,6 +31,8 @@ export function efitShotOptionLabel(
   shot: EfitShotManifest,
   formatFrames: (count: number) => string = (count) => `${count.toLocaleString('zh-CN')} 帧`,
 ): string {
-  const displayableFrames = shot.frames.filter((frame) => frame.quality.state !== 'invalid' && frame.quality.state !== 'missing').length;
+  // A lazy timeline has only its verified count until selected.
+  const displayableFrames = shot.frames.length === 0 ? shot.frameCount
+    : shot.frames.filter((frame) => frame.quality.state !== 'invalid' && frame.quality.state !== 'missing').length;
   return `#${shot.shot} · ${formatFrames(displayableFrames)}`;
 }
