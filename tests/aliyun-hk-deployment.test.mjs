@@ -273,10 +273,14 @@ test("Hong Kong Nginx uses safe named aliases and lossless static compression", 
   assert.doesNotMatch(nginx, /location ~ \^\/(?:\(\?:device-\)\?)?data\/\([^\n]+\)\/[^{]+\{\s*alias/u);
   assert.match(nginx, /\.jsonl\\\.gz\)\$ \{[\s\S]*?gzip off;[\s\S]*?gzip_static off;/u);
   assert.match(nginx, /location ~ \^\/\(\?:device-\)\?data\/exl50u-efit[^{]+\{\s*return 404;/u);
-  assert.match(
-    nginx,
-    /location = \/media\/beijing-challenge\/lawyer\.mp4 \{[\s\S]*?gzip off;[\s\S]*?gzip_static off;[\s\S]*?default_type video\/mp4;[\s\S]*?add_header Accept-Ranges \$fusiondigital_partial_accept_ranges always;/u,
-  );
+  for (const path of ["/media/beijing-challenge/lawyer.mp4", "/media/ai4s-2026/zlink.mp4"]) {
+    const block = nginx.split("location = " + path + " {")[1]?.split(/\r?\n    \}/u)[0];
+    assert.ok(block, path);
+    assert.match(block, /gzip off;/u);
+    assert.match(block, /gzip_static off;/u);
+    assert.match(block, /default_type video\/mp4;/u);
+    assert.match(block, /add_header Accept-Ranges \$fusiondigital_partial_accept_ranges always;/u);
+  }
   assert.doesNotMatch(nginx, /location [^=\n]*\/media\//u);
 });
 

@@ -1,0 +1,113 @@
+.shArcWrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+  border: var(--rule);
+  background: var(--color-surface);
+}
+.shArcGraph {
+  --arc-grid: color-mix(in srgb, var(--color-border) 34%, transparent);
+  background-color: var(--color-surface-muted);
+  background-image: linear-gradient(var(--arc-grid) 1px,transparent 1px), linear-gradient(90deg,var(--arc-grid) 1px,transparent 1px);
+  background-size: 25px 25px;
+  padding: clamp(18px, 2.4vw, 42px);
+}
+.shArcLoop, .shArcBridge {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(88px, 9vw, 142px) minmax(0, 1fr);
+}
+.shArcNode {
+  position: relative;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  padding: clamp(12px, 1.45vw, 24px);
+  text-align: left;
+  color: var(--ink);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 3px;
+}
+.shArcNode > span, .shArcPanel small {
+  color: var(--sage);
+  font: 600 12px/1.5 var(--mono);
+  letter-spacing: .08em;
+}
+.shArcNode strong { font-size: clamp(16px, 1.35vw, 22px); }
+.shArcNode small { font: 13px/1.5 var(--mono); color: var(--muted); }
+.shArcNode:hover, .shArcNode[aria-pressed=true] {
+  border-color: var(--accent);
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--color-surface));
+}
+.shArcNode[aria-pressed=true] { box-shadow: inset 3px 0 var(--accent); }
+.shArcNode[aria-pressed=true] > span, .shArcPanel small { color: var(--accent); }
+.shArcNode[aria-pressed=true]::after {
+  content: '';
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+.shArc-device {
+  background-image: url('/images/beijing-challenge/device.webp');
+  background-size: 31% auto;
+  background-position: right center;
+  background-repeat: no-repeat;
+  padding-right: 31%;
+}
+.shArcSignals, .shArcBridge, .shArcResults {
+  color: var(--muted); font: 600 13px/1.45 var(--mono); text-align: center;
+}
+.shArcSignals { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.shArcSignals span { display: grid; gap: 4px; }
+.shArcSignals i {
+  position: relative;
+  display: block;
+  font-size: 0;
+  height: 2px; background: currentColor;
+}
+.shArcSignals i::after {
+  content: '';
+  position: absolute; right: 1px; top: -3px;
+  width: 7px; height: 7px;
+  border-right: 2px solid currentColor; border-top: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.shArcSignals span:last-child i { transform: rotate(180deg); }
+.shArcLoop[data-highlight=true] .shArcSignals span:first-child { color: var(--sage); }
+.shArcLoop[data-highlight=true] .shArcSignals span:last-child { color: var(--accent); }
+.shArcBridge, .shArcResults { padding-block: 12px; }
+.shArcBridge span:last-child { grid-column: 3; }
+.shArc-validation { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.shArcPanel { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 3vw, 52px); gap: 24px; }
+.sh26 .shArcPanel h3 { font-size: clamp(24px, 2vw, 36px); letter-spacing: -.03em; margin: 8px 0 16px; }
+.shArcPanel p { line-height: 1.85; font-size: clamp(16px, 1.2vw, 20px); color: var(--muted); }
+.shArcPanel strong { display: block; margin-top: 22px; padding-top: 18px; border-top: var(--rule); color: var(--sage); }
+.shArcPanel button { align-self: flex-start; background: transparent; border: 0; padding: 8px 0; font: inherit; font-weight: 600; color: var(--accent); }
+.shArcPanel button span { margin-left: .65em; }
+.shArcSource { display: flex; gap: 10px 20px; flex-wrap: wrap; padding-top: 14px; font-size: 14px; color: var(--muted); }
+.shArcSource span { margin-right: auto; }
+.shArcSource a { color: var(--accent); }
+.shArcSource a:hover { text-decoration: underline; }
+@media (max-width: 1180px) {
+  .shArc-device { background-image: none; padding-right: 10px; }
+}
+@media (max-width: 1040px) {
+  .shArcWrap { grid-template-columns: 1fr; }
+  .shArcPanel { gap: 8px; }
+}
+@media (max-width: 580px) {
+  .shArcGraph { padding: 10px; }
+  .shArcLoop, .shArcBridge { grid-template-columns: minmax(0,1fr) 66px minmax(0,1fr); }
+  .shArcSignals, .shArcBridge, .shArcResults { font-size: 11px; }
+  .shArcNode { min-height: 84px; padding: 10px 8px; }
+  .shArcNode > span { font-size: 10px; letter-spacing: 0; }
+  .shArcNode strong { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+  .shArcNode small { display: none; }
+  .shArcNode[aria-pressed=true]::after { right: 6px; top: 6px; width: 5px; height: 5px; }
+  .shArc-validation { min-height: 48px; justify-content: center; }
+}

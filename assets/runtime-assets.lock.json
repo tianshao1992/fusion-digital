@@ -8,14 +8,129 @@
       "public/models/iter-high-detail-v1/",
       "public/models/exl50u-general-assembly-v1/*.glb"
     ],
-    "fileCount": 918,
-    "totalBytes": 412820813,
-    "treeSha256": "7210b16c54d40a9809003f0ba8545a7994412f0308130677397b3849da51f2fa",
+    "fileCount": 943,
+    "totalBytes": 431467152,
+    "treeSha256": "e61c8daaa8fb119cbe06e7365bd2132643064c0da3ea47507bfda821a5ed5b7b",
     "files": [
       {
         "path": "public/FusionDigital-technical-roadmap-2026-08-15.docx",
         "bytes": 50188,
         "sha256": "b319df2248e038dda29c9485c34c97cc4ba8f8afee781474d8fe79873d3caa58"
+      },
+      {
+        "path": "public/data/ai4s-2026/23957.json",
+        "bytes": 330221,
+        "sha256": "6fcb6eb48d0e57d7a96657ef117faee4a90114159b6c097862849086166dfe81"
+      },
+      {
+        "path": "public/data/ai4s-2026/23958.json",
+        "bytes": 405549,
+        "sha256": "be460061ffac2405b2ee74771e6ff5f138e7c4a0d026334903b0a8359eca11e7"
+      },
+      {
+        "path": "public/data/ai4s-2026/23959.json",
+        "bytes": 428166,
+        "sha256": "67e3a70fc9488a6d8feae81cb6195cfb2020d50d68e1a75f2e932fcecb85fa93"
+      },
+      {
+        "path": "public/data/ai4s-2026/23960.json",
+        "bytes": 413975,
+        "sha256": "b27ee23400f36004fda0ffff9685681a1ca8c76c2d456f32f9dd601611e9357b"
+      },
+      {
+        "path": "public/data/ai4s-2026/23961.json",
+        "bytes": 259871,
+        "sha256": "af7339fbcc101af5edf4eb5dd0ec54e7ea8e105dd1636abb9100de4e77f0741a"
+      },
+      {
+        "path": "public/data/ai4s-2026/23962.json",
+        "bytes": 431188,
+        "sha256": "324cd21cd7544b5c72d7462f59c1acc0d30f21f4648f50beaa78a3e3a57297e2"
+      },
+      {
+        "path": "public/data/ai4s-2026/23963.json",
+        "bytes": 420656,
+        "sha256": "76e3ef3dd95f5b2d879a1be0bb50965b8083bfedc06bed22a58f5f8494a50f32"
+      },
+      {
+        "path": "public/data/ai4s-2026/23964.json",
+        "bytes": 437769,
+        "sha256": "dd4144d4cd0dbd1cc760b3fe115d7de70e2b4c65b1ab59d9c037828e081dfa24"
+      },
+      {
+        "path": "public/data/ai4s-2026/23965.json",
+        "bytes": 385948,
+        "sha256": "641c418fb1193f3318053443969b0e36d5a164d2fbabfbfa4f1418a0ead0dc14"
+      },
+      {
+        "path": "public/data/ai4s-2026/23966.json",
+        "bytes": 380129,
+        "sha256": "efbb4f374ed853c2ef4ac73759df54d33b48dc201a3b49ae536fdce976f5c8f9"
+      },
+      {
+        "path": "public/data/ai4s-2026/23967.json",
+        "bytes": 386788,
+        "sha256": "737f55160cf07a88564cfeb7412ac8db7fe5209e2e91b1d82f7f89f632ea1603"
+      },
+      {
+        "path": "public/data/ai4s-2026/23968.json",
+        "bytes": 262548,
+        "sha256": "bb31500e696777e2bf48e12a14d1672dd195d7a1c527cded8298dc31afdfcc11"
+      },
+      {
+        "path": "public/data/ai4s-2026/23969.json",
+        "bytes": 384352,
+        "sha256": "53010d4d743fde7ff84c74bd05b2c00be1c30a1f0242776f6cbb08b24dc17ad7"
+      },
+      {
+        "path": "public/data/ai4s-2026/23971.json",
+        "bytes": 349154,
+        "sha256": "d1bbd23255dca79b42e68247fa5473c823cad050eb087b4e17cdf54f358db854"
+      },
+      {
+        "path": "public/data/ai4s-2026/23972.json",
+        "bytes": 396969,
+        "sha256": "b40e48958ed6376a5fd46ab8c2ca95c7350a1caa402474ee7825d5c7ce61f813"
+      },
+      {
+        "path": "public/data/ai4s-2026/23973.json",
+        "bytes": 456108,
+        "sha256": "eb6336c5b4084f9e884faca5e3a864ba1d529b6cade18e8733cc30dff3d4d4d5"
+      },
+      {
+        "path": "public/data/ai4s-2026/23974.json",
+        "bytes": 439702,
+        "sha256": "3d7ce3ae2a8dfa512de27f3ec6933e89dc44c71b61418ae0ac12168939046eae"
+      },
+      {
+        "path": "public/data/ai4s-2026/23977.json",
+        "bytes": 534022,
+        "sha256": "e3f235241207c40800f3027d14e4327ab41067f5032be6d70c35081e9b286d43"
+      },
+      {
+        "path": "public/data/ai4s-2026/23978.json",
+        "bytes": 391462,
+        "sha256": "7be12c3634d3188f86ec5b82b6bc586e6091a2da169d93e89d9ac453ffc7c4a4"
+      },
+      {
+        "path": "public/data/ai4s-2026/23979.json",
+        "bytes": 401337,
+        "sha256": "e0c4143470943d31b2aab88920b5a27b623b7f21089866489ab78dc6780adc4d"
+      },
+      {
+        "path": "public/data/ai4s-2026/23980.json",
+        "bytes": 436605,
+        "sha256": "a4ae323b59ebd6de9a4841b11b14fff350dcd5f4277b245475f7d70e3cfbde90"
+      },
+      {
+        "path": "public/data/ai4s-2026/23981.json",
+        "bytes": 398824,
+        "sha256": "e3ae74fd0cff37d15043c8e10669d6a6eaec11585cb7b2e95f7d9581b501803f"
+      },
+      {
+        "path": "public/data/ai4s-2026/23985.json",
+        "bytes": 266972,
+        "sha256": "974f3a0c63fe20f9f07248ca8565ad39a29f9318e0b43c9e4f84fa44f6373a56"
       },
       {
         "path": "public/data/exl50u-efit-v2/index.json",
@@ -3818,6 +3933,11 @@
         "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
       },
       {
+        "path": "public/images/ai4s-2026/zlink-poster.webp",
+        "bytes": 28252,
+        "sha256": "3604119f2e2ac87c193f5c720ada11e7ab440cfdb03b469f4aee21ea157b7698"
+      },
+      {
         "path": "public/images/beijing-challenge/award.webp",
         "bytes": 75478,
         "sha256": "9ca1d96f1073f694b5b083df359dd00c4b0e587b1905417b1ac0e3ff62be97e3"
@@ -3951,6 +4071,11 @@
         "path": "public/licenses/THREE-LICENSE.txt",
         "bytes": 1081,
         "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+      },
+      {
+        "path": "public/media/ai4s-2026/zlink.mp4",
+        "bytes": 9619772,
+        "sha256": "efd67ad6d94f36d910570b0329173ba0cb200a0b7fb70ded42cb816729bd99fc"
       },
       {
         "path": "public/media/beijing-challenge/lawyer.mp4",

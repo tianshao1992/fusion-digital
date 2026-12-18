@@ -41,6 +41,7 @@ test('English presentation surfaces contain no source-language Han text', async 
   const routes = [
     '/', '/digital-prototype', '/explore', '/vision', '/control/exl50u', '/physics', '/engineering', '/control', '/diagnostics', '/data-foundation', '/fusion-data', '/simulations', '/ai', '/facilities',
     '/platform', '/search', '/knowledge-graph', '/roadmap', '/account', '/research-review',
+    '/challenges/ai4s-2026', '/challenges/ai4s-2026/algorithm', '/challenges/ai4s-2026/experiment', '/challenges/ai4s-2026/data',
   ];
   for (const pathname of routes) {
     const response = await render(pathname, { cookie: 'fusiondigital_locale=en' });
@@ -435,6 +436,65 @@ test('independent research pages preserve diagrams, devices, photographs and sci
     'domain-ai-native-dark-image2.png',
   ]) assert.match(html, new RegExp(figure.replaceAll('.', '\\.')));
   assert.doesNotMatch(html, /发电系统|POWER SYSTEMS|本质安全/);
+});
+
+test('Beijing proposal preserves deep links and separates the Shanghai shot results', async () => {
+  const html = await htmlFor('/beijing-challenge');
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  for (const id of ['detail', 't1', 't2', 't3', 'how', 'plan', 'o-record']) assert.ok(html.includes('id="' + id + '"'));
+  assert.ok(html.includes('bjChallenge') && html.includes('shHero'));
+  assert.ok(html.includes('href="/challenges/ai4s-2026/experiment#teams"'));
+  assert.ok(html.includes('/data?shot=23959&amp;t_ms=400'));
+  const summary = html.match(/<dl class="bjResults">([\s\S]*?)<\/dl>/)?.[1] ?? '';
+  assert.deepEqual(Array.from(summary.matchAll(/<dd>(\d+)<\/dd>/g), match => match[1]), ['8', '23', '18', '16']);
+});
+
+test('Shanghai competition has exactly four sections and direct shot links', async () => {
+  const base = '/challenges/ai4s-2026';
+  const tabs = ['', '/algorithm', '/experiment', '/data'];
+  for (const tab of tabs) {
+    const html = await htmlFor(base + tab);
+    const nav = html.match(/<nav class="shNav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+    assert.equal((nav.match(/<a\b/g) || []).length, 4, tab);
+    for (const suffix of tabs) assert.ok(nav.includes('href="' + base + suffix + '"'));
+    assert.equal((html.match(/<h1\b/g) || []).length, 1);
+    if (tab !== '/data') {
+      const repos = html.match(/<section class="shRepos"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+      const branches = tab === '/algorithm' ? ['main', 'xpt-semifinal'] :
+        tab === '/experiment' ? ['multi-shot'] : ['main', 'xpt-semifinal', 'multi-shot'];
+      for (const branch of branches) {
+        assert.ok(repos.includes('href="https://github.com/dsqzhou/fusion-control-comp/tree/' + branch + '"'));
+      }
+      if (tab !== '/experiment') assert.ok(html.includes('href="https://competition.ai4s.com.cn/m/12"'));
+      if (tab) {
+        assert.ok(html.indexOf(repos) < html.indexOf('<h1'), 'relevant code before the brief');
+        assert.ok((html.match(/<math\b/g) || []).length >= 2);
+      }
+    }
+    if (!tab) {
+      const hero = html.match(/<header class="shHero">([\s\S]*?)<\/header>/)?.[1] ?? '';
+      for (const photo of ['exl50u-device.jpg', 'award.webp', 'group.webp']) assert.ok(hero.includes(photo));
+      assert.ok(hero.includes('/experiment#teams') && !hero.includes('shot-23959.webp'));
+      assert.ok(html.includes('https://competition.ai4s.com.cn/race/12/rank'));
+      assert.match(html, /<strong>134<\/strong>[\s\S]*<strong>60<\/strong>/);
+    }
+    if (tab === '/algorithm') {
+      assert.ok(html.includes('https://competition.ai4s.com.cn/race/12/description'));
+      assert.ok(html.includes('id="shTau"') && html.includes('examples/train_f2_ppo.py'));
+      assert.ok(html.includes('shWindings') && html.includes('shMode'));
+      assert.ok(html.includes('configs/xpt_reference_targets.json') && html.includes('configs/f1_reference_targets.json'));
+      assert.equal((html.match(/<table\b/g) || []).length, 2);
+      for (const task of ['F-1', 'F-2a', 'F-2b']) assert.ok(html.includes('>' + task + '</th>'));
+    }
+    if (tab === '/experiment') {
+      assert.ok(html.includes('/data?shot=23979&amp;t_ms=555'));
+      assert.ok(html.includes('multi-shot/docs/cases.md') && html.includes('21743_300'));
+      assert.equal((html.match(/class="shArcNode /g) || []).length, 5);
+      assert.ok(html.includes('id="shArcDetail"'));
+      assert.ok(html.includes('/media/ai4s-2026/zlink.mp4') && html.includes('ZLink'));
+    }
+    if (tab === '/data') assert.ok(html.includes('78.3') && html.includes('69.6'));
+  }
 });
 
 test('scroll-story homepage presents six ordered themes and preserves functional entry points', async () => {

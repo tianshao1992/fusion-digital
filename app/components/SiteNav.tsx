@@ -11,7 +11,7 @@ import { selectVisibleNavigationKeys } from './site-nav-layout';
 import { ThemeSwitcher, type ThemeSwitcherLabels } from './theme';
 
 type SiteNavProps = {
-  active?: 'home' | 'physics' | 'engineering' | 'control' | 'diagnostics' | 'data' | 'fusionData' | 'simulations' | 'ai' | 'facilities' | 'prototype' | 'knowledge' | 'roadmap' | 'account' | 'platform';
+  active?: 'home' | 'physics' | 'engineering' | 'control' | 'diagnostics' | 'data' | 'fusionData' | 'simulations' | 'ai' | 'facilities' | 'prototype' | 'knowledge' | 'roadmap' | 'account' | 'platform' | 'challenge';
 };
 
 const links = [
@@ -48,6 +48,8 @@ export default function SiteNav({active = 'home'}: SiteNavProps) {
   const moreRef = useRef<HTMLDivElement>(null);
   const knowledgeRef = useRef<HTMLDetailsElement>(null);
   const mobileKnowledgeRef = useRef<HTMLDetailsElement>(null);
+  const challengeRef = useRef<HTMLDetailsElement>(null);
+  const mobileChallengeRef = useRef<HTMLDetailsElement>(null);
   // SSR deliberately exposes every destination. JavaScript then contracts the
   // row after measuring it, while no-script visitors retain a complete nav.
   const [visibleKeys, setVisibleKeys] = useState<string[]>(() => links.map(({ key }) => key));
@@ -119,7 +121,7 @@ export default function SiteNav({active = 'home'}: SiteNavProps) {
   useEffect(() => {
     const closeKnowledgeOutside = (event: PointerEvent | FocusEvent) => {
       if (!(event.target instanceof Node)) return;
-      closeOpenDisclosuresOutside(event.target, [knowledgeRef.current, mobileKnowledgeRef.current]);
+      closeOpenDisclosuresOutside(event.target, [knowledgeRef.current, mobileKnowledgeRef.current, challengeRef.current, mobileChallengeRef.current]);
     };
     document.addEventListener('pointerdown', closeKnowledgeOutside);
     document.addEventListener('focusin', closeKnowledgeOutside);
@@ -182,7 +184,28 @@ export default function SiteNav({active = 'home'}: SiteNavProps) {
     items[(nextIndex + items.length) % items.length]?.focus();
   };
 
-  const renderLink = (item: NavigationLink, menuItem = false) => <Link
+  const renderLink = (item: NavigationLink, menuItem = false, mobile = false) => {
+    if (item.key === 'challenge') {
+      const ref = mobile ? mobileChallengeRef : challengeRef;
+      const close = () => {
+        if (ref.current) ref.current.open = false;
+        setMoreOpen(false);
+      };
+      const destinations = <>{[
+        ['/challenges/ai4s-2026', '上海 · 可控核聚变赛道', 'Shanghai · AI4S Fusion'],
+        [item.href, '北京 · AI 与聚变挑战赛', 'Beijing · AI × Fusion Challenge'],
+      ].map(([href, zh, en]) => <Link key={href} href={href} className="siteKnowledgeHome"
+        onClick={close} role={menuItem ? 'menuitem' : undefined} tabIndex={menuItem ? -1 : undefined}>
+        {locale === 'zh-CN' ? zh : en}
+      </Link>)}</>;
+      if (menuItem) return <div key={item.key} className="siteChallengeLinks">{destinations}</div>;
+      return <details ref={ref} key={item.key} className={mobile ? 'mobileKnowledgeNav' : 'siteKnowledgeNav'}
+        data-primary-nav="challenge">
+        <summary className={active === item.key ? 'active' : ''}>{t(item.label)}<span aria-hidden>⌄</span></summary>
+        <div className="siteKnowledgeMenu siteChallengeLinks">{destinations}</div>
+      </details>;
+    }
+    return <Link
     className={active === item.key ? 'active' : ''}
     href={item.href}
     key={item.key}
@@ -192,6 +215,7 @@ export default function SiteNav({active = 'home'}: SiteNavProps) {
     data-primary-nav={item.key}
     onClick={menuItem ? () => setMoreOpen(false) : undefined}
   >{t(item.label)}</Link>;
+  };
 
   const renderKnowledgeMenu = (mobile = false) => <details
     className={mobile ? 'mobileKnowledgeNav' : 'siteKnowledgeNav'}
@@ -287,7 +311,7 @@ export default function SiteNav({active = 'home'}: SiteNavProps) {
     {renderAccountAccess()}
     <details className="mobileNav">
       <summary data-agent-safe="click" aria-label={t('nav.open')}>{t('nav.menu')}</summary>
-      <div>{links.map((item) => renderLink(item))}{renderKnowledgeMenu(true)}{renderAccountAccess(true)}<div className="siteMobilePreferences" aria-label={t('preferences.group')}>{localeButton('siteLocaleSwitch siteLocaleSwitch--mobile')}<ThemeSwitcher labels={themeLabels} compact /></div></div>
+      <div>{links.map((item) => renderLink(item, false, true))}{renderKnowledgeMenu(true)}{renderAccountAccess(true)}<div className="siteMobilePreferences" aria-label={t('preferences.group')}>{localeButton('siteLocaleSwitch siteLocaleSwitch--mobile')}<ThemeSwitcher labels={themeLabels} compact /></div></div>
     </details>
   </nav>;
 }

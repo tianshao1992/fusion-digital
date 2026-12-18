@@ -62,7 +62,8 @@ test('root shell and navigation wire preferences with a direct prototype destina
   assert.match(nav, /document\.addEventListener\('pointerdown', closeOutside\)/);
   assert.match(nav, /document\.addEventListener\('pointerdown', closeKnowledgeOutside\)/);
   assert.match(nav, /document\.removeEventListener\('pointerdown', closeKnowledgeOutside\)/);
-  assert.match(nav, /closeOpenDisclosuresOutside\(event\.target, \[knowledgeRef\.current, mobileKnowledgeRef\.current\]\)/);
+  assert.match(nav, /closeOpenDisclosuresOutside\(event\.target, \[knowledgeRef\.current, mobileKnowledgeRef\.current, challengeRef\.current, mobileChallengeRef\.current\]\)/);
+  assert.match(nav, /'\/challenges\/ai4s-2026'/);
   assert.match(nav, /event\.key === 'Escape'/);
   assert.match(nav, /aria-current=\{active === item\.key \? 'page' : undefined\}/);
   assert.match(nav, /data-nav-active=\{active === item\.key \? 'true' : undefined\}/);
@@ -70,7 +71,7 @@ test('root shell and navigation wire preferences with a direct prototype destina
   assert.match(nav, /const overflowItems = useMemo\([\s\S]*?links\.filter\(\(\{ key \}\) => !visibleKeys\.includes\(key\)\)/);
   assert.match(nav, /\{visibleItems\.map\(\(item\) => renderLink\(item\)\)\}/);
   assert.match(nav, /\{overflowItems\.map\(\(item\) => renderLink\(item, true\)\)\}/);
-  assert.match(nav, /<div>\{links\.map\(\(item\) => renderLink\(item\)\)\}\{renderKnowledgeMenu\(true\)\}/);
+  assert.match(nav, /<div>\{links\.map\(\(item\) => renderLink\(item, false, true\)\)\}\{renderKnowledgeMenu\(true\)\}/);
   assert.match(nav, /import \{ knowledgeModules \} from '\.\.\/data\/knowledge-modules'/);
   assert.equal((modules.match(/no: '0[1-9]'|no: '10'/g) ?? []).length, 10);
   assert.match(nav, /data-knowledge-module=\{item\.id\}/);

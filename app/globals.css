@@ -79,6 +79,8 @@ h1,h2,h3,h4 { font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans S
 .siteLinksMeasure > span[data-nav-more] { display: flex; gap: 4px; font-weight: 900; }
 .siteLinksMeasure i { font: inherit; }
 .siteKnowledgeNav { position: relative; flex: 0 0 auto; }
+.siteKnowledgeNav .siteChallengeLinks { width: max-content; padding: 7px; }
+.siteMoreMenu .siteChallengeLinks { border-top: 1px solid var(--line); }
 .siteKnowledgeNav > summary { display: flex; align-items: center; gap: 5px; padding: 29px 0 25px; border-bottom: 2px solid transparent; color: var(--color-ink-muted); font-size: 12px; font-weight: 800; line-height: 18px; list-style: none; white-space: nowrap; cursor: pointer; }
 .siteKnowledgeNav > summary::-webkit-details-marker,.mobileKnowledgeNav > summary::-webkit-details-marker { display: none; }
 .siteKnowledgeNav > summary:hover,.siteKnowledgeNav > summary.active,.siteKnowledgeNav[open] > summary { color: var(--color-accent-strong); border-color: var(--color-accent); }

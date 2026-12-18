@@ -1,13 +1,13 @@
 # /beijing-challenge
 
-Planning page of the Beijing AI and Fusion Challenge (discussion draft). It is a
-self-contained document with its own styles and two views (home, detailed plan),
-so `route.ts` returns `challenge.html` as-is instead of rendering it inside the
-site layout.
+Planning page of the Beijing AI and Fusion Challenge (discussion draft).
+`page.tsx` and `Beijing.tsx` replace the standalone generated document. Keep
+the old section anchors, especially `#o-record`, working for shared links.
+The bilingual page uses Shanghai's layout styles and experiment totals from
+`app/challenges/ai4s-2026/competition.ts`. Only Shanghai has measured results.
 
-- `challenge.html` is generated from the page source kept outside this repository;
-  do not edit it by hand here. Regenerate it together with the pictures.
-- Pictures are in `public/images/beijing-challenge/`; the one video is
+- Pictures are in `public/images/beijing-challenge/`; the Shanghai interviews and team video use
+  `public/media/ai4s-2026/zlink.mp4` and
   `public/media/beijing-challenge/lawyer.mp4`, served by an exact Nginx location
   in `deploy/aliyun-hk/nginx.conf` so that byte ranges work (a new video needs
   its own location there). After adding, replacing or
@@ -23,11 +23,6 @@ site layout.
   track (award ceremony, on-machine validation at ENN) supplied by the project
   owner; they show participants and are published at the owner's request. The
   video `lawyer.mp4` (and its poster frame) was recorded on site on
-  2026-12-13 and supplied by the project owner. The physics figure inside the
-  page is an analytic Grad-Shafranov solution computed for this page; the
-  operating-space panel is schematic. The shot statistics of
-  the on-machine validation (23 shots, 16 on target) are as reported by the
-  EXL-50U team, as are the intelligent-control figures in the closing section
-  (stage statistics to 2026-09-26 as in `app/components/home/home-content.ts`;
-  1000+ successful shots to the end of November 2026 and 10+ agent-run shots
-  from the team's 2026-11-30 deck).
+  2026-12-13 and supplied by the project owner. The ZLink team produced the
+  separate training video. The EXL-50U team reported 18 stable shots out of
+  23, of which 16 reached the target shape.

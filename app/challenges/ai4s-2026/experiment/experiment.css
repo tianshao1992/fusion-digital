@@ -1,0 +1,6 @@
+.shVideo#zlink video { height: auto; aspect-ratio: 960 / 544; }
+.shShotStudy { container-type: inline-size; }
+@container (max-width: 435px) {
+  .shShotStudy .shPair { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .shShotStudy .shInset svg { width: 158px; max-width: 100%; display: block; }
+}
