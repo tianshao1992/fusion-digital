@@ -11,6 +11,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { trackAnalyticsContent } from '@/app/analytics/client';
 import { waitForSiteCondition } from '../agent/site-action-runtime';
 import { useSiteActionAdapter } from '../components/agent-workspace/SiteOperations';
@@ -390,7 +391,9 @@ function StandardDeviceExperience({ device }: { device: DeviceCatalogEntry }) {
 
 export default function MultiDeviceWorkspace({ catalog }: { catalog: DeviceCatalog }) {
   const { content, t } = useI18n();
-  const [selectedId, setSelectedId] = useState(catalog.devices[0].id);
+  const params = useSearchParams();
+  const [selectedId, setSelectedId] = useState(() => params.get('shot') === String(measuredShot)
+    ? 'exl-50u-2026-upgrade' : catalog.devices[0].id);
   const current = catalog.devices.find((device) => device.id === selectedId) ?? catalog.devices[0];
   const catalogAdapterId = useId();
   const selectedDeviceRef = useRef(current.id);
@@ -399,9 +402,6 @@ export default function MultiDeviceWorkspace({ catalog }: { catalog: DeviceCatal
 
   useEffect(() => {
     workspaceMountedRef.current = true;
-    if (new URLSearchParams(window.location.search).get('shot') === String(measuredShot)) {
-      setSelectedId('exl-50u-2026-upgrade');
-    }
     return () => { workspaceMountedRef.current = false; };
   }, []);
   useEffect(() => { selectedDeviceRef.current = current.id; }, [current.id]);
@@ -540,9 +540,9 @@ function DeviceAnalysisPanel({
 }) {
   const { content, locale, t } = useI18n();
   const english = locale === 'en';
-  const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
-  const replay = device.id === 'exl-50u-2026-upgrade' && params?.get('shot') === String(measuredShot);
-  const requestedTime = Number(params?.get('t_ms'));
+  const params = useSearchParams();
+  const replay = device.id === 'exl-50u-2026-upgrade' && params.get('shot') === String(measuredShot);
+  const requestedTime = Number(params.get('t_ms'));
   const efitTabId = `${device.id}-analysis-tab-efit`;
   const diagnosticTabId = `${device.id}-analysis-tab-diagnostic`;
   const sensorsTabId = `${device.id}-analysis-tab-sensors`;
