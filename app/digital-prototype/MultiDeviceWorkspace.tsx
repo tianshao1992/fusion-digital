@@ -31,7 +31,7 @@ import IcrfAntennaPanel from './IcrfAntennaPanel';
 import EfitFieldlinePanel from './EfitFieldlinePanel';
 import type { FieldlineView } from '../components/efit/fieldlines';
 import { withFieldlineEquilibria } from '../components/efit/fieldline-data-source';
-import { measuredShot, withMeasuredEquilibrium } from '../components/efit/measured-data-source';
+import { measuredReplay, measuredShot, withMeasuredEquilibrium } from '../components/efit/measured-data-source';
 import type { EfitAlignmentContract, EfitThreeOverlayOptions } from '../components/device-viewer/EfitThreeOverlay';
 import { ICRF_DEFAULT_OPTIONS, type IcrfAntennaOptions, type IcrfAntennaStatus } from '../components/device-viewer/icrfAntenna';
 
@@ -78,6 +78,8 @@ function DeviceViewer({
   fieldlineView?: FieldlineView;
 }) {
   const [showEfitSection, setShowEfitSection] = useState(true);
+  const params = useSearchParams();
+  const target = efitOverlay ? measuredReplay(params.get('shot'), params.get('t_ms')) : null;
   const [showEfitSurface, setShowEfitSurface] = useState(true);
   const [showEfitAxis, setShowEfitAxis] = useState(true);
   const [efitMode, setEfitMode] = useState<'physical' | 'xray'>('xray');
@@ -97,6 +99,7 @@ function DeviceViewer({
     viewerId={device.id}
     sectionId={`${device.id}-workspace`}
     workspace
+    startCompetitionReplay={target !== null && target.shot !== measuredShot}
     showDownloadActions={false}
     showFootnotes={false}
     securityNotice={device.statement}
@@ -392,7 +395,7 @@ function StandardDeviceExperience({ device }: { device: DeviceCatalogEntry }) {
 export default function MultiDeviceWorkspace({ catalog }: { catalog: DeviceCatalog }) {
   const { content, t } = useI18n();
   const params = useSearchParams();
-  const [selectedId, setSelectedId] = useState(() => params.get('shot') === String(measuredShot)
+  const [selectedId, setSelectedId] = useState(() => measuredReplay(params.get('shot'), params.get('t_ms'))
     ? 'exl-50u-2026-upgrade' : catalog.devices[0].id);
   const current = catalog.devices.find((device) => device.id === selectedId) ?? catalog.devices[0];
   const catalogAdapterId = useId();
@@ -541,8 +544,7 @@ function DeviceAnalysisPanel({
   const { content, locale, t } = useI18n();
   const english = locale === 'en';
   const params = useSearchParams();
-  const replay = device.id === 'exl-50u-2026-upgrade' && params.get('shot') === String(measuredShot);
-  const requestedTime = Number(params.get('t_ms'));
+  const replay = device.id === 'exl-50u-2026-upgrade' ? measuredReplay(params.get('shot'), params.get('t_ms')) : null;
   const efitTabId = `${device.id}-analysis-tab-efit`;
   const diagnosticTabId = `${device.id}-analysis-tab-diagnostic`;
   const sensorsTabId = `${device.id}-analysis-tab-sensors`;
@@ -590,8 +592,8 @@ function DeviceAnalysisPanel({
     >
       <EfitPanel
         store={store}
-        preferredShot={replay ? measuredShot : overlay.defaultShot}
-        preferredTimeMs={replay ? (requestedTime >= 100 && requestedTime <= 912 ? requestedTime : 500) : overlay.defaultTimeMs}
+        preferredShot={replay?.shot ?? overlay.defaultShot}
+        preferredTimeMs={replay?.timeMs ?? overlay.defaultTimeMs}
         title={t('workspace.efitTitle')}
         overlayControls={fieldlinePanel}
       />

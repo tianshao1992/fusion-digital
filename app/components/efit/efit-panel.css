@@ -80,6 +80,15 @@
   letter-spacing: -0.035em;
 }
 
+.efitCompetition {
+  margin: 10px 0; padding: 10px 12px; border-left: 3px solid var(--accent);
+  background: var(--color-surface-muted); font-size: 14px; line-height: 1.6;
+}
+.efitCompetition > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.efitCompetition span { font-weight: 600; }
+.efitCompetition a { color: var(--efit-accent); font-weight: 700; white-space: nowrap; }
+.efitCompetition small { color: var(--efit-muted); }
+
 .efitShotSelect {
   display: grid;
   flex: 0 0 auto;

@@ -17,7 +17,7 @@ type EfitSignalsChartProps = {
 export const EFIT_SIGNAL_WINDOW_MS = Object.freeze({ min: 0, max: 1000 });
 const EFIT_SIGNAL_CURSOR_SERIES_ID = 'efit-signal-ip';
 
-type EfitSignalGroupId = 'axis' | 'lcfs' | 'field' | 'safety' | 'kappa' | 'targets';
+type EfitSignalGroupId = 'axis' | 'lcfs' | 'field' | 'safety' | 'kappa' | 'targets' | 'control' | 'position' | 'tracking';
 
 type EfitSignal = {
   name: string;
@@ -44,8 +44,10 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
   const [selectedGroupId, setSignalGroupId] = useState<EfitSignalGroupId>('axis');
   const [fullTargetRange, setFullTargetRange] = useState(false);
   const isSaddleShot = timeline[0]?.shot === 24149;
+  const competition = !!timeline[0]?.competition;
+  const maxTime = competition && timeline.at(-1)!.timeMs > EFIT_SIGNAL_WINDOW_MS.max ? 1200 : EFIT_SIGNAL_WINDOW_MS.max;
   const signalGroups = useMemo<readonly EfitSignalGroup[]>(() => {
-    const ip: EfitSignal = { name: 'Ip', value: (frame) => frame.currentA / 1000 };
+    const ip: EfitSignal = { name: 'Ip', value: (frame) => frame.competition?.ip ?? frame.currentA / 1000 };
     const groups: EfitSignalGroup[] = [
       {
         id: 'axis',
@@ -72,17 +74,29 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
         signals: [ip, { name: 'q95', value: (frame) => frame.q95 }],
       },
     ];
-    if (!isSaddleShot) return groups;
+    if (!isSaddleShot && !competition) return groups;
     const hasLcfs = timeline.some((frame) => Number.isFinite(frame.lcfsRMinM) && Number.isFinite(frame.lcfsRMaxM));
-    return [
-      ...groups.filter(({ id }) => id !== 'field' && (id !== 'lcfs' || hasLcfs)),
+    const reviewed: EfitSignalGroup[] = [
+      ...groups.filter(({ id }) => id !== 'field' && (!competition || id !== 'safety') && (id !== 'lcfs' || hasLcfs)),
       {
         id: 'kappa',
         label: locale === 'en' ? 'Elongation κ' : '拉长比 κ',
         axisName: 'κ',
         signals: [ip, { name: 'κ', value: (frame) => frame.kappa }],
       },
-      {
+    ];
+    if (competition) return [...reviewed, {
+        id: 'tracking', label: locale === 'en' ? 'Current tracking' : '电流跟踪', axisName: '',
+        signals: [ip, { name: 'Ip ref', value: frame => frame.competition?.ref }],
+      }, {
+        id: 'control', label: locale === 'en' ? 'Control Rmin / Rmax' : '控制 Rmin / Rmax', axisName: 'Rmin / Rmax',
+        signals: [ip, { name: 'Rmin', value: frame => frame.competition?.rmin },
+          { name: 'Rmax', value: frame => frame.competition?.rmax }],
+      }, {
+        id: 'position', label: locale === 'en' ? 'Vertical position' : '垂直位置', axisName: 'Zp',
+        signals: [ip, { name: 'Zp', value: frame => frame.competition?.zp }],
+      }];
+    return [...reviewed, {
         id: 'targets',
         label: locale === 'en' ? 'Target saddles ψN' : '靶区候选鞍点 ψN',
         axisName: 'ψN',
@@ -91,9 +105,8 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
           { name: locale === 'en' ? 'Upper ψN' : '上靶区 ψN', value: (frame) => frame.saddles?.find((s) => s.region === 'upper-target')?.psiN },
           { name: locale === 'en' ? 'Lower ψN' : '下靶区 ψN', value: (frame) => frame.saddles?.find((s) => s.region === 'lower-target')?.psiN },
         ],
-      },
-    ];
-  }, [isSaddleShot, locale, t, timeline]);
+      }];
+  }, [isSaddleShot, competition, locale, t, timeline]);
   const activeGroup = signalGroups.find((group) => group.id === selectedGroupId) ?? signalGroups[0];
   const signalGroupId = activeGroup.id;
   const signalColors = useMemo(
@@ -103,8 +116,8 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
     [chartTheme.mode],
   );
   const timelineInWindow = useMemo(
-    () => timeline.filter((frame) => frame.timeMs >= EFIT_SIGNAL_WINDOW_MS.min && frame.timeMs <= EFIT_SIGNAL_WINDOW_MS.max),
-    [timeline],
+    () => timeline.filter((frame) => frame.timeMs >= EFIT_SIGNAL_WINDOW_MS.min && frame.timeMs <= maxTime),
+    [timeline, maxTime],
   );
   const option = useMemo<EChartsCoreOption>(() => {
     return {
@@ -124,7 +137,7 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
       xAxis: {
         type: 'value',
         min: EFIT_SIGNAL_WINDOW_MS.min,
-        max: EFIT_SIGNAL_WINDOW_MS.max,
+        max: maxTime,
         interval: 200,
         name: 't / s',
         nameLocation: 'middle',
@@ -137,7 +150,7 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
       yAxis: [
         {
           type: 'value',
-          name: 'Ip / kA',
+          name: competition ? 'Ip' : 'Ip / kA',
           scale: true,
           axisLine: { show: true, lineStyle: { color: signalColors[0] } },
           axisLabel: { color: signalColors[0], fontSize: 10,
@@ -149,6 +162,7 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
         {
           type: 'value',
           name: activeGroup.axisName,
+          show: activeGroup.id !== 'tracking',
           ...(activeGroup.id === 'targets' && !fullTargetRange ? { min: 0.7, max: 1.5, interval: 0.2 } : {}),
           scale: true,
           axisLine: { show: true, lineStyle: { color: signalColors[1] } },
@@ -163,7 +177,7 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
         id: index === 0 ? EFIT_SIGNAL_CURSOR_SERIES_ID : `efit-signal-${activeGroup.id}-${index}`,
         name: signal.name,
         type: 'line',
-        yAxisIndex: index === 0 ? 0 : 1,
+        yAxisIndex: index === 0 || activeGroup.id === 'tracking' ? 0 : 1,
         data: buildGapAwareSignalSeries(timelineInWindow, signal.value),
         ...(activeGroup.id === 'targets' ? {
           tooltip: { valueFormatter: (value: unknown) => typeof value === 'number' && Number.isFinite(value)
@@ -171,9 +185,9 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
         } : {}),
         connectNulls: false,
         showSymbol: false,
-        lineStyle: { width: index === 0 ? 1.8 : 1.4 },
+        lineStyle: { width: index === 0 ? 1.8 : 1.4, type: index && activeGroup.id === 'tracking' ? 'dashed' : 'solid' },
         // Downsampling can remove a null separator or a short-lived saddle.
-        sampling: isSaddleShot ? 'none' : 'lttb',
+        sampling: isSaddleShot || competition ? 'none' : 'lttb',
         markLine: index === 0 ? {
           silent: true,
           symbol: 'none',
@@ -195,7 +209,7 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
         animation: false,
       })),
     };
-  }, [activeGroup, chartTheme, fullTargetRange, isSaddleShot, signalColors, t, timelineInWindow]);
+  }, [activeGroup, chartTheme, fullTargetRange, isSaddleShot, competition, maxTime, signalColors, t, timelineInWindow]);
 
   const cursorOption = useMemo<EChartsCoreOption>(() => ({
     series: [{
@@ -203,12 +217,12 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
       type: 'line',
       markLine: {
         label: { formatter: `${(currentTimeMs / 1000).toFixed(3)} s` },
-        data: currentTimeMs >= EFIT_SIGNAL_WINDOW_MS.min && currentTimeMs <= EFIT_SIGNAL_WINDOW_MS.max
+        data: currentTimeMs >= EFIT_SIGNAL_WINDOW_MS.min && currentTimeMs <= maxTime
           ? [{ xAxis: currentTimeMs }]
           : [],
       },
     }],
-  }), [currentTimeMs]);
+  }), [currentTimeMs, maxTime]);
 
   const ipRange = useMemo(() => {
     const validIp = timelineInWindow.filter((frame) => Number.isFinite(frame.currentA));
@@ -220,7 +234,7 @@ export default function EfitSignalsChart({ timeline, currentTimeMs, onSeekTimeMs
     <div className="efitChartTextFallback">
       <strong>{t('efit.signalFallback')}</strong>
       <span>{t('efit.frames', { count: timelineInWindow.length.toLocaleString(locale) })}</span>
-      <span>{ipRange ? `Ip ${ipRange}` : t('efit.noIp')}</span>
+      <span>{competition ? 'AI4S · Ip / Ip ref' : ipRange ? `Ip ${ipRange}` : t('efit.noIp')}</span>
       <span>{t('efit.currentTime', { time: (currentTimeMs / 1000).toFixed(3) })}</span>
     </div>
   );

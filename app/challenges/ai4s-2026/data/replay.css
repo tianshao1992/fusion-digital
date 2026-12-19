@@ -49,6 +49,14 @@
 .shShape figcaption span:first-child { color: #eef6f1; }
 .shShape figcaption span:first-child::before, .shShape figcaption b::before { content: ''; display: inline-block; vertical-align: middle; width: 15px; margin-right: 6px; border-top: 2px solid; }
 .shShape figcaption b { color: #ffae7e; }
+.shData .shToPrototype {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 4px 10px; padding: 11px 14px; margin-top: 12px; font-size: 14px;
+  border: 1px solid #ffb791; border-radius: 3px; font-weight: 700;
+  color: #181d19; background: #ffb791; text-decoration: none;
+}
+.shData .shToPrototype span { font: bold 13px var(--mono); }
+.shData .shToPrototype:hover, .shData .shToPrototype:focus-visible { background: #ffceb1; color: #141a17; }
 .shSource { display: flex; gap: 18px; margin-block: 14px 28px; font-size: 13px; color: var(--muted); }
 .shSource b { font: 600 13px/1.6 var(--mono); flex-shrink: 0; }
 

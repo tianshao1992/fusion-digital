@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { codeFile, replay, teams, stable, onTarget, total } from '../competition';
+import { codeFile, prototypeReplay, replay, teams, stable, onTarget, total } from '../competition';
 import { fluxColors, fluxLevels } from '../data/FluxContours';
 import ControlArchitecture from './ControlArchitecture';
 import ShotStudy from './ShotStudy';
@@ -92,7 +92,12 @@ export default function Experiment() {
       <div>{teams.map((team, i) => <article key={team.zh}>
         <small>0{i+1}</small>
         <h3>{en ? team.en : team.zh}</h3>
-        <div>{team.shots.map(n => <Link key={n} href={replay(n)}>#{n}</Link>)}</div>
+        <div>{team.shots.map(n => <span className="shShotPair" key={n}>
+          <Link href={replay(n)}>#{n}</Link>
+          <a href={prototypeReplay(n)} aria-label={(en ? 'Open in digital prototype' : '在数字样机中查看') + ' #' + n}>
+            {en ? '3D' : '样机'} ↗
+          </a>
+        </span>)}</div>
       </article>)}</div>
     </section>
     <section id="zlink" className="shInner shSplit shSection shVideo" aria-labelledby="shZlinkTitle">

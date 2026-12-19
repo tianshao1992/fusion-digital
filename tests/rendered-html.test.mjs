@@ -445,6 +445,9 @@ test('Beijing proposal preserves deep links and separates the Shanghai shot resu
   assert.ok(html.includes('bjChallenge') && html.includes('shHero'));
   assert.ok(html.includes('href="/challenges/ai4s-2026/experiment#teams"'));
   assert.ok(html.includes('/data?shot=23959&amp;t_ms=400'));
+  assert.ok(html.includes('/digital-prototype?shot=23959&amp;t_ms=400#prototype-workspace'));
+  assert.equal((html.match(/<article class="bjTrack"/g) ?? []).length, 3);
+  for (const label of ['建议评分权重', '硬件在环', '暂未开放报名']) assert.ok(html.includes(label), label);
   const summary = html.match(/<dl class="bjResults">([\s\S]*?)<\/dl>/)?.[1] ?? '';
   assert.deepEqual(Array.from(summary.matchAll(/<dd>(\d+)<\/dd>/g), match => match[1]), ['8', '23', '18', '16']);
 });
@@ -475,6 +478,8 @@ test('Shanghai competition has exactly four sections and direct shot links', asy
       const hero = html.match(/<header class="shHero">([\s\S]*?)<\/header>/)?.[1] ?? '';
       for (const photo of ['exl50u-device.jpg', 'award.webp', 'group.webp']) assert.ok(hero.includes(photo));
       assert.ok(hero.includes('/experiment#teams') && !hero.includes('shot-23959.webp'));
+      assert.match(hero, /<h1[^>]*>[^]*?AI[^]*?<\/h1>/);
+      for (const name of ['联合主办', '复旦大学', '上海科学智能研究院', '赛道协办', '新奥科技发展有限公司', '新奥聚变']) assert.ok(hero.includes(name), name);
       assert.ok(html.includes('https://competition.ai4s.com.cn/race/12/rank'));
       assert.match(html, /<strong>134<\/strong>[\s\S]*<strong>60<\/strong>/);
     }
@@ -482,12 +487,15 @@ test('Shanghai competition has exactly four sections and direct shot links', asy
       assert.ok(html.includes('https://competition.ai4s.com.cn/race/12/description'));
       assert.ok(html.includes('id="shTau"') && html.includes('examples/train_f2_ppo.py'));
       assert.ok(html.includes('shWindings') && html.includes('shMode'));
+      for (const item of ['shDelay', 'Grad–Shafranov', 'SemifinalReward', 'PPO-Clip', 'docs/power_supply_model.md']) assert.ok(html.includes(item), item);
       assert.ok(html.includes('configs/xpt_reference_targets.json') && html.includes('configs/f1_reference_targets.json'));
       assert.equal((html.match(/<table\b/g) || []).length, 2);
       for (const task of ['F-1', 'F-2a', 'F-2b']) assert.ok(html.includes('>' + task + '</th>'));
     }
     if (tab === '/experiment') {
       assert.ok(html.includes('/data?shot=23979&amp;t_ms=555'));
+      const roster = html.split('id="teams"')[1].split('</section>')[0];
+      assert.equal(new Set(roster.match(/digital-prototype\?shot=\d+&amp;t_ms=300#prototype-workspace/g)).size, 23);
       assert.ok(html.includes('multi-shot/docs/cases.md') && html.includes('21743_300'));
       assert.equal((html.match(/class="shArcNode /g) || []).length, 5);
       assert.ok(html.includes('id="shArcDetail"'));

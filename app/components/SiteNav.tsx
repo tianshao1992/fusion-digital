@@ -192,7 +192,7 @@ export default function SiteNav({active = 'home'}: SiteNavProps) {
         setMoreOpen(false);
       };
       const destinations = <>{[
-        ['/challenges/ai4s-2026', '上海 · 可控核聚变赛道', 'Shanghai · AI4S Fusion'],
+        ['/challenges/ai4s-2026', '上海 · AI 与可控核聚变', 'Shanghai · AI4S Fusion'],
         [item.href, '北京 · AI 与聚变挑战赛', 'Beijing · AI × Fusion Challenge'],
       ].map(([href, zh, en]) => <Link key={href} href={href} className="siteKnowledgeHome"
         onClick={close} role={menuItem ? 'menuitem' : undefined} tabIndex={menuItem ? -1 : undefined}>

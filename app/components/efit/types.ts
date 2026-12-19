@@ -245,6 +245,8 @@ export type EfitFrameSummary = {
   qualityValidity?: 'unavailable' | 'partial' | 'usable';
   qualityFlags?: readonly string[];
   currentA: number;
+  /** Competition controller channels retain their original, unverified units. */
+  competition?: { ip: number; ref: number; rmin: number; rmax: number; zp: number; span: number };
   rAxisM: number;
   zAxisM: number;
   bcentrT: number;

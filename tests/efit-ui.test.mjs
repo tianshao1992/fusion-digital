@@ -345,7 +345,8 @@ test('EFIT signal groups keep Ip/R/Z as default and expose reviewed G-file scala
     'cursor-only updates must use ECharts merge semantics');
   assert.match(signals, /EFIT_SIGNAL_WINDOW_MS = Object\.freeze\(\{ min: 0, max: 1000 \}\)/);
   assert.match(signals, /min: EFIT_SIGNAL_WINDOW_MS\.min/);
-  assert.match(signals, /max: EFIT_SIGNAL_WINDOW_MS\.max/);
+  assert.match(signals, /max: maxTime/);
+  assert.match(signals, /const maxTime = competition && .* > EFIT_SIGNAL_WINDOW_MS\.max \? 1200 : EFIT_SIGNAL_WINDOW_MS\.max/);
   assert.match(signals, /interval: 200/);
   assert.doesNotMatch(signals, /dataZoom:/, 'the reviewed 0–1.0 s window must not be silently zoomed to another range');
   assert.match(messages, /'efit\.signalGroupLcfs': 'LCFS Rmin \/ Rmax'/);

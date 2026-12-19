@@ -241,7 +241,7 @@ function isSimplePolygon(polygon: readonly DivertorRzPoint[]): boolean {
   return true;
 }
 
-function containsPoint(polygon: readonly DivertorRzPoint[], point: DivertorRzPoint): boolean {
+export function containsPoint(polygon: readonly DivertorRzPoint[], point: DivertorRzPoint): boolean {
   let inside = false;
   for (let current = 0, previous = polygon.length - 1; current < polygon.length; previous = current, current += 1) {
     const a = polygon[current];

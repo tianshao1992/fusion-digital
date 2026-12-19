@@ -104,6 +104,7 @@ export type TokamakCadViewerProps = {
   viewerId?: string;
   sectionId?: string;
   workspace?: boolean;
+  startCompetitionReplay?: boolean;
   showDownloadActions?: boolean;
   showFootnotes?: boolean;
   securityNotice?: string;
@@ -480,6 +481,7 @@ function TokamakCadViewerSession({
   viewerId = 'paramak-tokamak-demo',
   sectionId,
   workspace = false,
+  startCompetitionReplay = false,
   showDownloadActions = true,
   showFootnotes = false,
   securityNotice,
@@ -908,6 +910,8 @@ function TokamakCadViewerSession({
         const initialChoice = initialViewerModelChoice(variants, preferPreview);
         if (!initialChoice.model) throw new Error(i18nRef.current.t('viewer.errorManifest'));
         const autoLoadAnonymousModel = initialChoice.anonymousHighOnly && !preferPreview;
+        const autoLoadCompetitionModel = startCompetitionReplay && viewerId === 'exl-50u-2026-upgrade'
+          && initialChoice.model.delivery === 'monolithic' && !preferPreview;
         if (initialChoice.anonymousHighOnly && autoLoadAnonymousModel) {
           anonymousHighDetailIntentRef.current = true;
         }
@@ -924,7 +928,7 @@ function TokamakCadViewerSession({
             ? current
             : initialChoice.model?.id ?? null);
         }
-        if (autoLoadAnonymousModel) {
+        if (autoLoadAnonymousModel || autoLoadCompetitionModel) {
           setErrorMessage('');
           setProgress(0);
           setActivated(true);
@@ -940,7 +944,7 @@ function TokamakCadViewerSession({
         setErrorMessage(error instanceof Error ? i18nRef.current.content(error.message) : i18nRef.current.t('viewer.errorManifest'));
       });
     return () => controller.abort();
-  }, [manifestAttempt, manifestUrl]);
+  }, [manifestAttempt, manifestUrl, startCompetitionReplay, viewerId]);
 
   useEffect(() => {
     if (!activated || !mountRef.current || !manifest || !selectedModel) return;

@@ -222,7 +222,7 @@ export default function EfitEquilibriumChart({ frame, geometry }: EfitEquilibriu
     };
 
     const surfaceSeries = contourData.map(({ contour, data }) => ({
-      name: contour.kind === 'lcfs' ? 'LCFS' : `ψN ${contour.psiN.toFixed(frame?.shot === 24149 ? 2 : 1)}`,
+      name: contour.kind === 'lcfs' ? 'LCFS' : `ψN ${contour.psiN.toFixed(frame?.shot === 24149 || frame?.competition ? 2 : 1)}`,
       type: 'line' as const,
       data,
       showSymbol: false,

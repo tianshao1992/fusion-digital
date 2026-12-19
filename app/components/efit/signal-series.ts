@@ -13,15 +13,18 @@ export function buildGapAwareSignalSeries(
   value: (frame: EfitFrameSummary) => number | null | undefined,
 ): EfitSignalSeriesPoint[] {
   const points: EfitSignalSeriesPoint[] = [];
-  let previousTimeMs: number | undefined;
+  let previous: EfitFrameSummary | undefined;
 
   timeline.forEach((frame) => {
-    if (previousTimeMs !== undefined && frame.timeMs > previousTimeMs + 1) {
-      points.push([previousTimeMs + 1, null]);
+    // AI4S exports sparse keyframes, not a 1 kHz grid. Only break at a real source gap.
+    if (previous && (frame.competition
+      ? previous.competition?.span !== frame.competition.span
+      : frame.timeMs > previous.timeMs + 1)) {
+      points.push([previous.timeMs + 1, null]);
     }
     const sample = value(frame);
     points.push([frame.timeMs, typeof sample === 'number' && Number.isFinite(sample) ? sample : null]);
-    previousTimeMs = frame.timeMs;
+    previous = frame;
   });
 
   return points;

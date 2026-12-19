@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import FluxContours from '../data/FluxContours';
 import { ShotResource } from '../data/ShotResource';
-import { codeFile, replay, sources } from '../competition';
+import { codeFile, prototypeReplay, replay } from '../competition';
 import { limiter, xpt, strikes, xPoints } from './targets';
 
 // Approximate structure traced against the metre axes of the official XPT illustration
@@ -39,6 +39,9 @@ function Examples({en}:{en:boolean}) {
             : <span>{en ? 'No EFIT frame' : '该时刻无重建帧'}</span>;
         }}</ShotResource>
         <Link href={replay(shot,ms)}>#{shot} · {ms} ms →</Link>
+        <Link className="shOpenTwin" href={prototypeReplay(shot,ms)}>
+          {en ? 'View in prototype' : '数字样机查看'} ↗
+        </Link>
       </div>)}
     </div>
     <figcaption>{en ? 'Offline EFIT · EXL-50U v2 limiter. Examples from the machine, not simulations of F-1 or F-2.' : '实机放电的离线 EFIT 重建，白线为样机 v2 限制器参考轮廓。这两炮不对应 F-1、F-2 的仿真结果。'}</figcaption>
@@ -100,7 +103,7 @@ export function ReferenceShapes({ en }: { en: boolean }) {
 export function FluxStudy({ en }: { en: boolean }) {
   return <section className="shInner shSplit shSection shScience">
     <div>
-      <p className="shKicker">02.2　/　{en ? 'MAGNETIC TOPOLOGY' : '科学计算'}</p>
+      <p className="shKicker">02.3　/　{en ? 'MAGNETIC TOPOLOGY' : '磁拓扑'}</p>
       <h2>{en ? 'From a flux grid to an X-point' : '从磁通网格识别 X 点'}</h2>
       <p>{en ? 'In an R–Z cross-section a magnetic surface appears as a contour of poloidal flux ψ. Normalize by the axis and boundary values. The axis is then at 0 and the last closed flux surface at 1.' : '在 R–Z 截面上，同一磁面上的极向磁通 ψ 相等。用磁轴和最外闭合磁面的磁通归一化，磁轴对应 0，边界对应 1。这样就能在不同放电时刻用同一把尺子读图。'}</p>
       <div className="shEquation">
@@ -127,33 +130,43 @@ export function FluxStudy({ en }: { en: boolean }) {
     <aside className="shFluxNote">
       <h3>{en ? 'What changes in XPT?' : 'XPT 要多控什么？'}</h3>
       <div className="shEquation">
-        <math display="block" aria-label={en ? 'An ideal secondary X-point has boundary flux' : '理想次级 X 点的磁通等于边界磁通'}>
-          <msub><mi>ψ</mi><msub><mi>X</mi><mn>2</mn></msub></msub><mo>=</mo><msub><mi>ψ</mi><mi>LCFS</mi></msub>
+        <math display="block" aria-label={en ? 'Minimise the flux mismatch at a target point' : '目标点的磁通与边界磁通之差应接近零'}>
+          <msub><mi>δψ</mi><mi>j</mi></msub><mo>=</mo><mi>ψ</mi><mo>(</mo>
+          <msubsup><mi>R</mi><mi>j</mi><mo>∗</mo></msubsup><mo>,</mo>
+          <msubsup><mi>Z</mi><mi>j</mi><mo>∗</mo></msubsup><mo>)</mo>
+          <mo>−</mo><msub><mi>ψ</mi><mi>LCFS</mi></msub>
         </math>
       </div>
+      <p>{en ? 'In the isoflux example, sample ψ at eight fixed boundary targets and four target X-points. Aim for small residuals δψ and a weak poloidal field at each target X-point. Those eight boundary samples are not strike points.' : '复赛代码给出一种等磁通方法：在 8 个固定边界点和 4 个目标 X 点处插值，尽量减小磁通残差 δψ；在目标 X 点处还要求极向场接近零。这里的 8 个边界采样点与打击点不同。'}</p>
       <dl className="shSignals">
         <div><dt>32 × 2</dt><dd>{en ? 'Clockwise (R, Z) boundary samples describe shape, but not the open branches outside it.' : '顺时针排列的 32 对边界坐标描述形状，不能单独确定边界外的开放磁面。'}</dd></div>
         <div><dt>4 × X</dt><dd>{en ? 'Track the position and flux of the upper and lower primary and secondary saddles.' : '上下各有主、次两个 X 点。复赛需要同时跟踪它们的位置与磁通。'}</dd></div>
         <div><dt>8 × SP</dt><dd>{en ? 'Open branches intersect the targets at eight strike points. Their positions describe the exhaust geometry, not a measured heat flux.' : '开放磁面分支与靶板相交，形成 8 个目标打击点。它们给出排热位置，热流大小还需独立诊断。'}</dd></div>
       </dl>
-      <a className="shExternal" target="_blank" rel="noreferrer" href={sources.description[4]}>{en ? 'Official brief · XPT observables' : '官方赛题 · 复赛重点关注量'} ↗</a>
+      <a className="shExternal" target="_blank" rel="noreferrer" href={codeFile('xpt-semifinal','docs/XPT_CONTROL.md')}>{en ? 'XPT control · isoflux features' : '复赛仓库 · 等磁通与 X 点控制'} ↗</a>
     </aside>
   </section>;
 }
 
-// Normalized response to a unit step, not the competition's sampled parameters.
+// Unit step after a zero prehistory, 1 ms per tick. The semifinal branch limits
+// phase (not voltage). Hold delay and calibration fixed to isolate that effect.
+const phaseStep = 7.2 * Math.PI / 180;
+
 export function SupplyStudy({ en }: { en: boolean }) {
   const [tau, setTau] = useState(3);
+  const [delay, setDelay] = useState(3);
   const response = (t: number) => 1 - Math.exp(-t / tau);
   const curve = Array.from({length: 161}, (_, i) =>
     (40 + i * 2) + ',' + (166 - 140 * response(i / 10))).join(' ');
+  const limited = (k: number) => Math.sin(Math.min(Math.PI / 2, phaseStep * Math.max(k - delay + 1, 0)));
+  const trace = Array.from({length: 17}, (_, k) => {
+    const x = 40 + 20 * k;
+    const y = 166 - 140 * limited(k);
+    return k === 0 ? 'M40 166' : 'H' + x + 'V' + y;
+  }).join('');
   return <figure className="shStudy shSupply">
-    <div className="shMeter"><span>{en ? 'Power supply' : '电源响应'}</span><span>{en ? 'Unit step' : '单位阶跃'}</span></div>
-    <math display="block" aria-label={en ? 'First-order lag' : '一阶惯性环节'}>
-      <mi>τ</mi><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac>
-      <mo>+</mo><mi>v</mi><mo>=</mo><mi>u</mi>
-    </math>
-    <svg viewBox="0 0 395 206" role="img" aria-label={en ? 'Command versus filtered voltage' : '指令与滤波后电压对比'}>
+    <div className="shMeter"><span>{en ? 'CS / PF supply' : 'CS / PF 电源响应'}</span><span>{en ? 'Unit step' : '单位阶跃'}</span></div>
+    <svg viewBox="0 0 395 206" role="img" aria-label={en ? 'Unit step: delayed phase-limited response and a first-order comparison' : '单位阶跃：带延迟和相位限速的响应，与一阶响应对比'}>
       <g fontFamily="monospace" fontSize="12" fill="#bdd4c9">
         {[0,.5,1].map(v => <g key={v} transform={'translate(40 '+(166 - 140*v)+')'}>
           <text x="-10" y="4" textAnchor="end">{v}</text>
@@ -165,12 +178,17 @@ export function SupplyStudy({ en }: { en: boolean }) {
         <text x="374" y="186">ms</text>
       </g>
       <path d="M40 166V26H360" stroke="#ffb78b" strokeWidth="2" strokeDasharray="5 4" fill="none"/>
-      <polyline points={curve} stroke="#80ebcc" strokeWidth="3" fill="none"/>
+      <polyline points={curve} stroke="#b4c7ff" strokeWidth="2" fill="none" strokeDasharray="2 3"/>
+      <path d={trace} stroke="#80ebcc" strokeWidth="2.6" fill="none" />
       <circle cx="60" cy={166-140*response(1)} r="4.5" fill="#fff" />
     </svg>
-    <div className="shMeter"><span>{en ? 'Command u' : '指令 u'}</span><span>{en ? 'Response v' : '响应 v'}</span><output htmlFor="shTau">1 ms · {(100*response(1)).toFixed(1)}%</output></div>
+    <div className="shMeter"><span>{en ? '– – Command' : '– – 指令'}</span><span>{en ? '━ Phase limit' : '━ 相位限速'}</span><span className="shLagKey">{en ? '··· First order' : '··· 一阶对照'}</span></div>
+    <label htmlFor="shDelay">{en ? 'Fixed delay' : '固定传输延迟'} d <b>{delay} ms</b></label>
+    <input type="range" min="2" max="5" id="shDelay" value={delay} onChange={e=>setDelay(e.currentTarget.valueAsNumber)} />
+    <div className="shMeter"><span>{en ? 'Phase-limited output' : '相位限速输出'}</span><output htmlFor="shDelay">5 ms · {(100*limited(5)).toFixed(1)}%</output></div>
     <label htmlFor="shTau">{en ? 'Time constant' : '时间常数'} τ <b>{tau} ms</b></label>
     <input type="range" min="1" max="8" id="shTau" value={tau} onChange={e=>setTau(e.currentTarget.valueAsNumber)} />
-    <figcaption>{en ? 'Illustration with a fixed τ and zero initial output, not actual supply settings. The semifinal varies τ at each step and includes gain and offset errors (y = ax + b).' : '演示采用固定 τ、零初值，白点是 1 ms 后的响应，不代表实机参数。复赛逐步随机采样 τ，并引入增益和零点偏差 y = ax + b。'}</figcaption>
+    <div className="shMeter"><span>τ dv/dt + v = u</span><output htmlFor="shTau">1 ms · {(100*response(1)).toFixed(1)}%</output></div>
+    <figcaption>{en ? 'Normalised voltage. Green: a step from an existing zero command with fixed delay and no calibration error. Dotted: first-order lag for comparison only. Neither trace is a measured discharge.' : '纵轴为电压与满幅电压之比。绿线按复赛相位限速计算，假设此前指令为零、延迟固定、无标定偏差。点线仅作一阶惯性对照，白点为 1 ms 响应。两条曲线均非实测。'}</figcaption>
   </figure>;
 }

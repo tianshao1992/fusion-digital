@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState, type PointerEvent } from 'react';
 import { useEnglish } from '../Shared';
-import { onTarget, replay, shotTeam, stable, taskCount, tasks, teams, total } from '../competition';
+import { onTarget, prototypeReplay, replay, shotTeam, stable, taskCount, tasks, teams, total } from '../competition';
 import { atTime, makeTrace, type Signal, type Snapshot } from './traces';
 import FluxContours from './FluxContours';
 import { ShotResource } from './ShotResource';
@@ -160,6 +160,13 @@ function ShotViewer({ data, initialTime }: { data: Snapshot; initialTime?: numbe
         </div>
         <figcaption><span>{en ? 'Limiter reference' : '限制器参考轮廓'}</span><b>ψₙ = 1</b>
           <span>EFIT　{first}–{last} ms</span></figcaption>
+        {frame?.lines.some(Boolean)
+          ? <a className="shToPrototype" href={prototypeReplay(data.shot, frame.t)}>
+              {en ? 'Open in prototype' : '在数字样机中查看'} <span>{frame.t} ms ↗</span>
+            </a>
+          : <button type="button" className="shToPrototype" onClick={() => seek(300)}>
+              {en ? 'Return to a valid frame' : '回到有效位形'} <span>300 ms ↶</span>
+            </button>}
       </figure>
     </div>
 

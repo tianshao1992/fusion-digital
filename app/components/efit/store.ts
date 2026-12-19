@@ -236,17 +236,20 @@ export function createEfitStore(
     const nextIndex = clampIndex(frameIndex, timeline.length);
     if (shot === null || nextIndex < 0) return;
     const summary = timeline[nextIndex];
+    // A direct replay link selects an instant; it did not play through earlier gaps.
+    const gaps = activeShotManifest()?.gaps ?? [];
+    const gapNotice = summary.competition && reason === 'seek'
+      ? gaps.find(gap => requestedTimeMs !== undefined && requestedTimeMs > gap.afterMs && requestedTimeMs < gap.beforeMs) ?? null
+      : crossedGap(gaps, snapshot.currentTimeMs, summary.timeMs, requestedTimeMs);
     if (snapshot.currentFrame?.shot === shot && snapshot.currentFrame.index === nextIndex) {
-      const gaps = activeShotManifest()?.gaps ?? [];
       emit({
         currentFrameIndex: nextIndex,
         currentTimeMs: summary.timeMs,
-        gapNotice: crossedGap(gaps, snapshot.currentTimeMs, summary.timeMs, requestedTimeMs),
+        gapNotice,
       });
       return;
     }
 
-    const previousTime = snapshot.currentTimeMs;
     const sequence = ++requestSequence;
     requestController?.abort();
     requestController = new AbortController();
@@ -261,14 +264,13 @@ export function createEfitStore(
     try {
       const frame = await dataSource.loadFrame(shot, nextIndex, { signal: requestController.signal });
       if (destroyed || sequence !== requestSequence || snapshot.activeShot !== shot) return;
-      const gaps = activeShotManifest()?.gaps ?? [];
       emit({
         currentFrame: frame,
         currentFrameIndex: nextIndex,
         currentTimeMs: frame.timeMs,
         status: 'ready',
         error: null,
-        gapNotice: crossedGap(gaps, previousTime, frame.timeMs, requestedTimeMs),
+        gapNotice,
       });
       if (reason === 'playback') {
         // Source timelines are commonly sampled at 1 kHz while a display can

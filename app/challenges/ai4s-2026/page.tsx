@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { base, onTarget, stable, teams, total, sources } from './competition';
+import { base, onTarget, prototypeReplay, stable, teams, total, sources } from './competition';
 import Participants from './Participants';
 import { CodeLinks, Next, Reading, useEnglish } from './Shared';
 
@@ -16,7 +16,7 @@ function EventGallery({ en }: { en: boolean }) {
   return <div className="shGallery">
     <Link href={base + '/experiment'}>
       <img src="/photos/exl50u-device.jpg" alt={en ? 'The EXL-50U tokamak at ENN' : '新奥玄龙-50U 球形托卡马克实景'} width="1300" height="678" fetchPriority="high" />
-      <span>EXL-50U · {en ? 'Inside the hall' : '玄龙实机'} <small>© ENN Research</small></span>
+      <span>{en ? 'ENN Fusion · EXL-50U' : '新奥聚变 · 玄龙-50U'} <small>© ENN Research</small></span>
     </Link>
     <Link href={base + '/algorithm#awards'}>
       <img src="/images/beijing-challenge/award.webp" width="1100" height="734" alt={en ? 'The winning teams on stage in Shanghai' : '上海，获奖队伍登上颁奖台'} />
@@ -33,14 +33,33 @@ export default function Overview() {
   const en = useEnglish();
   return <>
     <header className="shHero">
-      <div className="shInner">
+      <div className="shInner shEdition">
         <div className="shLead">
           <p className="shKicker">{en ? '4th World AI4S Prize · Fusion' : '第四届世界科学智能大赛 · 可控核聚变赛道'}</p>
-          <h1>{en ? <>Can your code<br/><em>shape plasma?</em></> : <>用代码驾驭<br/><em>高温等离子体</em></>}</h1>
-          <p>{en ? 'Every millisecond, your algorithm sets 12 coil voltages. Can it keep the plasma in position while changing its shape?' : '每隔一毫秒，算法就要调节 12 路线圈电压。怎样让等离子体稳在指定位置，还能按要求改变形状？'}</p>
-          <p>{en ? 'Lawyers, students and engineers took on the challenge. Eight teams ran 23 shots on EXL-50U. Of the 18 stable shots, 16 reached the target shape.' : '律师、学生和工程师都来应战。8 支队伍在玄龙-50U 完成 23 炮实验。18 炮实现稳定控制，其中 16 炮达到目标位形。'}</p>
+          <h1>{en ? <>Can AI control<br/><em>hot plasma?</em></> : <>用 AI 驾驭<br/><em>高温等离子体</em></>}</h1>
+          <p>{en ? 'In simulation, AI sets 12 coil voltages every millisecond. Can it reshape the plasma while keeping it in position?' : '仿真中，AI 每毫秒调节 12 路线圈电压。怎样稳住等离子体的位置，同时改变它的形状？'}</p>
+          <dl className="shHosts">
+            <div>
+              <dt>{en ? 'Organizers' : '联合主办'}</dt>
+              <dd><a href="https://alumni.fudan.edu.cn/d4/ab/c14607a775339/page.htm" target="_blank" rel="noreferrer">
+                {en ? 'Fudan University and Shanghai Academy of AI for Science' : '复旦大学、上海科学智能研究院'} <span aria-hidden>↗</span>
+              </a></dd>
+            </div>
+            <div>
+              <dt>{en ? 'Track partner' : '赛道协办'}</dt>
+              <dd>
+                <a href="https://www.ennresearch.com/" target="_blank" rel="noreferrer">
+                  {en ? 'ENN Science and Technology Development Co., Ltd.' : '新奥科技发展有限公司'} <span aria-hidden>↗</span>
+                </a>
+                <p>{en
+                  ? <>The <strong>ENN Fusion</strong> team helped design the challenge, provided the simulator and hosted {teams.length} teams for {total} shots on EXL-50U.</>
+                  : <><strong>新奥聚变</strong>团队参与出题，提供仿真平台，并组织 {teams.length} 支队伍在玄龙-50U 上完成 {total} 炮实验。</>}</p>
+              </dd>
+            </div>
+          </dl>
           <div className="shActions">
-            <Link className="shButton" href={base + '/data'}>{en ? 'Replay 23 shots' : '回看 23 炮实验'} <span aria-hidden>→</span></Link>
+            <Link className="shButton" href={base + '/data'}>{en ? `Replay ${total} shots` : `回看 ${total} 炮实验`} <span aria-hidden>→</span></Link>
+            <a href={prototypeReplay(23959, 400)}>{en ? '3D prototype' : '数字样机'} · #23959 ↗</a>
             <a href={sources.task[4]} target="_blank" rel="noreferrer">{en ? 'Official brief' : '大赛官网 · 赛题'} <span aria-hidden>↗</span></a>
           </div>
         </div>
@@ -61,7 +80,7 @@ export default function Overview() {
       <div>
         <p className="shKicker">2026　/　SHANGHAI</p>
         <h2>{en ? 'The season' : '赛程回顾'}</h2>
-        <p>{en ? 'Fudan University and the Shanghai Academy of AI for Science opened the competition to individuals and teams of up to three. ENN Fusion helped set the plasma control challenge, with a prize pool of RMB 200,000.' : '上海科学智能研究院与复旦大学联合主办，新奥聚变参与出题。可控核聚变赛道面向各行业开放，1 至 3 人即可组队，赛道奖金池为 20 万元。'}</p>
+        <p>{en ? 'Students, engineers and lawyers competed individually or in teams of up to three for a share of RMB 200,000. After the Shanghai finals in July, selected teams tested their algorithms on EXL-50U in December.' : '学生、工程师、律师都来应战。参赛者可单人报名或组队参赛，每队最多 3 人，赛道奖金池为 20 万元。7 月上海决赛后，部分队伍在 12 月把算法从仿真平台带进了玄龙-50U 控制大厅。'}</p>
         <ol>{dates.map(([date, zh, label, href], i) => <li key={date}>
           <a href={href} target={i < 3 ? '_blank' : undefined} rel="noreferrer"><time>{date}</time>{en ? label : zh}<span aria-hidden>{i < 3 ? '↗' : '→'}</span></a>
         </li>)}</ol>

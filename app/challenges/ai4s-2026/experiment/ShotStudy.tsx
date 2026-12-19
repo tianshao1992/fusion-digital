@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { replay } from '../competition';
+import { prototypeReplay, replay } from '../competition';
 import { currentTracking, makeTrace, type Snapshot } from '../data/traces';
 import FluxContours from '../data/FluxContours';
 import { ShotResource } from '../data/ShotResource';
@@ -56,6 +56,7 @@ function Measurements({ data, en }: { data: Snapshot; en: boolean }) {
     </dl>
     <figcaption><span>N = {tracking.points.length} · 300–600 ms</span>
       <Link href={replay(data.shot,frame.t)}>{en ? 'Replay at ' : '回看 '}{frame.t} ms →</Link>
+      <a href={prototypeReplay(data.shot, frame.t)}>{en ? '3D prototype' : '数字样机'} ↗</a>
     </figcaption>
   </figure>;
 }

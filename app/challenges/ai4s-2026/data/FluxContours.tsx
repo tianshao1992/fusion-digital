@@ -1,8 +1,8 @@
 import { memo, useId } from 'react';
 import DeviceOutline from '../DeviceOutline';
-import type { Frame } from './traces';
+import { fluxLevels, type Frame } from './traces';
 
-export const fluxLevels = [.2, .4, .6, .8, .95, 1] as const;
+export { fluxLevels };
 export const fluxColors = ['#ada3ff', '#66baff', '#4be2dd', '#91eeaf', '#ffe27a', '#ffae7e'] as const;
 
 // Snapshot exporter: R=0.2…2.2 and Z=+1.9…−1.9 m → 200 × 380 SVG units.

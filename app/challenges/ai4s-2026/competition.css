@@ -49,6 +49,21 @@
 .sh26:lang(en) .shHero h1 { font-size: clamp(36px,4.7vw,81px); }
 .shHero h1 em, .shHero .shKicker { color: #f3a47f; }
 .sh26 .shHero .shLead > p:not(.shKicker) { color: #c8d3cc; max-width: 28em; font-size: clamp(16px,1.27vw,21px); line-height: 1.72; }
+.sh26 .shHosts { display: grid; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #486056; font-size: clamp(14px,1.14vw,18px); }
+.shHosts > div { display: grid; grid-template-columns: 5em 1fr; gap: 8px; align-items: baseline; }
+.shHosts:lang(en) > div { grid-template-columns: 7em 1fr; }
+.shHosts dt { color: #b7cabe; font-size: .9em; }
+.shHosts dd { margin: 0; }
+.shHosts a { font-weight: 600; }
+.shHosts a span { font-size: .84em; }
+.shHosts a:hover, .shHosts a span, .shHosts strong { color: #ffb38d; }
+.shHosts dd p { color: #c8d3cc; margin-top: 5px; }
+.shEdition .shActions { margin-top: 24px; }
+@media (min-width: 681px) {
+  .shEdition .shGallery { align-self: stretch; grid-template-rows: auto max-content; }
+  .shEdition .shGallery a:first-child { aspect-ratio: auto; }
+  .shEdition .shGallery a:first-child img { position: absolute; inset: 0; }
+}
 .shActions { display: flex; gap: 16px 32px; flex-wrap: wrap; align-items: center; margin-top: 32px; font-weight: 700; }
 .shActions a { display: inline-flex; align-items: center; gap: 20px; }
 .shActions a:hover { color: var(--accent); }
@@ -188,6 +203,9 @@
   .shNav small { display: block; margin: 0 0 3px; font-size: 10px; }
   .shHero .shInner, .shReading > div, .shRoster > div { grid-template-columns: 1fr; }
   .shHero .shInner { gap: 25px; padding-block: 28px 18px; }
+  .sh26 .shHosts { margin-top: 15px; padding-top: 13px; gap: 8px; }
+  .shHosts > div { grid-template-columns: 4em 1fr; }
+  .shHosts:lang(en) > div { grid-template-columns: 1fr; gap: 2px; }
   .sh26 .shHero .shLead > p:not(.shKicker) { font-size: 15px; line-height: 1.6; margin-top: 9px; }
   .shHero .shActions { margin-top: 21px; gap: 12px 18px; }
   .shHero .shActions a { gap: 8px; }

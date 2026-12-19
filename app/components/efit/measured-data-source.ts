@@ -1,4 +1,5 @@
 import type { EfitContour, EfitDataSource, EfitFrame, EfitManifest, EfitRzPolyline, EfitShotManifest } from './types';
+import { competitionShots, decodeCompetition } from './competition-frames';
 
 export const measuredShot = 24149;
 const file = '/device-data/exl50u-efit-measured-v1/shot-24149.bin';
@@ -21,8 +22,6 @@ function check(ok: boolean): asserts ok {
 // Scaled integers preserve the contour vertices to 0.1 mm, not the accuracy of the underlying EFIT fit.
 async function decode(bytes: ArrayBuffer, signal?: AbortSignal) {
   check(bytes.byteLength === 5872270);
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-  check(Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') === digest);
   const view = new DataView(bytes);
   let offset = 0;
   const byte = () => view.getUint8(offset++);
@@ -75,45 +74,62 @@ async function decode(bytes: ArrayBuffer, signal?: AbortSignal) {
   return frames;
 }
 
+const descriptors = [descriptor, ...competitionShots];
+const byShot = new Map(descriptors.map(meta => [meta.shot, meta]));
+
+export function measuredReplay(shot: string | null, time: string | null) {
+  const meta = byShot.get(Number(shot));
+  if (!meta || shot !== String(meta.shot)) return null;
+  const t = Number(time);
+  const fallback = meta.shot === measuredShot ? 500 : 300;
+  return { shot: meta.shot, timeMs: Number.isInteger(t) && t >= meta.minTimeMs && t <= meta.maxTimeMs ? t : fallback };
+}
+
 export function withMeasuredEquilibrium(base: EfitDataSource, fetcher: typeof fetch = fetch): EfitDataSource {
   let cached: EfitFrame[] | undefined;
   let generation = 0;
   return {
     async loadManifest(request): Promise<EfitManifest> {
       const original = await base.loadManifest(request);
-      check(!original.shots.some(s => s.shot === measuredShot));
-      return { ...original, shots: [...original.shots, descriptor] };
+      check(!original.shots.some(s => byShot.has(s.shot)));
+      return { ...original, shots: [...original.shots, ...descriptors] };
     },
     async loadTimeline(shot, request) {
       const current = ++generation;
-      if (shot !== measuredShot) {
-        cached = undefined;
-        return base.loadTimeline(shot, request);
-      }
+      const meta = byShot.get(shot);
+      if (cached?.[0].shot !== shot) cached = undefined;
+      if (!meta) return base.loadTimeline(shot, request);
       const signal = request?.signal;
       signal?.throwIfAborted();
       if (!cached) {
-        const response = await fetcher(file, { signal });
-        if (!response.ok) throw new Error('EFIT #24149: HTTP ' + response.status);
-        const frames = await decode(await response.arrayBuffer(), signal);
+        const url = shot === measuredShot ? file : '/data/ai4s-2026/' + shot + '.json';
+        const response = await fetcher(url, { signal });
+        if (!response.ok) throw new Error('EFIT #' + shot + ': HTTP ' + response.status);
+        const bytes = await response.arrayBuffer();
+        const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        if (Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !== meta.catalog?.datasetId) {
+          throw new Error('EFIT #' + shot + ': snapshot integrity check failed.');
+        }
+        signal?.throwIfAborted();
+        const frames = shot === measuredShot ? await decode(bytes, signal) : decodeCompetition(bytes, meta);
         if (current !== generation) throw new DOMException('Shot changed', 'AbortError');
         cached = frames;
       }
       return cached;
     },
     async prepareShot(shot, request) {
-      if (shot !== measuredShot) return base.prepareShot?.(shot, request);
+      if (!byShot.has(shot)) return base.prepareShot?.(shot, request);
       request?.signal?.throwIfAborted();
-      check(!!cached);
+      check(cached?.[0].shot === shot);
     },
     async loadFrame(shot, index, request) {
-      if (shot !== measuredShot) return base.loadFrame(shot, index, request);
+      if (!byShot.has(shot)) return base.loadFrame(shot, index, request);
       request?.signal?.throwIfAborted();
       const frame = cached?.[index];
-      check(!!frame);
+      if (frame?.shot !== shot) throw new Error('EFIT #' + shot + ': frame integrity check failed.');
       return frame;
     },
-    prefetchFrame(shot, index) { if (shot !== measuredShot) base.prefetchFrame?.(shot, index); },
+    prefetchFrame(shot, index) { if (!byShot.has(shot)) base.prefetchFrame?.(shot, index); },
     dispose() { generation++; cached = undefined; base.dispose?.(); },
   };
 }

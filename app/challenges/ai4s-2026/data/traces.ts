@@ -1,6 +1,7 @@
 export type Sample = [number, number];
 export type Signal = 'ip' | 'ref' | 'rmax' | 'rmin' | 'zp' | 'kappa';
-export type Frame = { t: number; lines: string[] };
+export type Frame = { t: number; lines: string[]; axis?: [number, number] };
+export const fluxLevels = [.2, .4, .6, .8, .95, 1] as const;
 export type Snapshot = {
   shot: number;
   series: Record<Signal, Sample[]>;

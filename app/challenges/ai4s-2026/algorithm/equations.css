@@ -1,0 +1,43 @@
+.sh26 .shDerivation { align-items: start; }
+.shDerivation > *, .sh26 .shFluxNote { min-width: 0; }
+.sh26 .shDerivation h3 { margin-top: 18px; }
+.sh26 .shExamples .shOpenTwin {
+  display: block;
+  color: #85e9c9;
+  padding-block: 8px;
+}
+.sh26 .shDerivation .shSupply { align-self: center; }
+.sh26 .shDerivation .shSupply svg { margin-top: 12px; }
+.shSupply .shMeter:nth-of-type(2) span:nth-child(2) { color: #80ebcc; }
+.shSupply .shMeter:nth-of-type(2) span.shLagKey { color: #b4c7ff; }
+.sh26 .shDerivation .shSupply figcaption {
+  display: block;
+  color: #c6ded1;
+  margin-top: 20px;
+  font-size: clamp(13px, 1vw, 16px);
+}
+.shFluxNote > p, .shCalc p {
+  color: var(--muted);
+  line-height: 1.76;
+  font-size: clamp(15px, 1.08vw, 18px);
+}
+.shCalc { border-block: var(--rule); margin-top: 20px; }
+.shCalc summary { color: var(--accent); font-weight: 600; cursor: pointer; padding-block: 15px; }
+.shCalc summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.shCalc[open] { padding-bottom: 20px; }
+.sh26 :is(.shDerivation, .shFluxNote) .shEquation {
+  container-type: inline-size;
+  padding-block: 15px;
+  margin-block: 18px;
+  overflow-x: auto;
+}
+.sh26 :is(.shDerivation, .shFluxNote) math {
+  font-size: clamp(16px, 5.1cqi, 29px);
+  padding: 6px 0;
+}
+.sh26 .shDerivation .shCalc math { font-size: clamp(15px, 4.6cqi, 25px); }
+.sh26 .shDerivation math + math { margin-top: 5px; }
+@media (max-width: 640px) {
+  .sh26 .shDerivation .shKicker { letter-spacing: .04em; }
+  .sh26 .shDerivation .shMeter { font-size: 11px; letter-spacing: .05em; }
+}

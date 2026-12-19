@@ -36,7 +36,7 @@
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern .vinext --ignore-pattern public --ignore-pattern research",
     "test:home": "tsx --test tests/home-evidence.test.mts tests/home-chart-theme.test.mts",
     "test:icrf-antenna": "tsx --test tests/icrf-antenna.test.mts",
-    "test:efit-fieldlines": "tsx --test tests/efit-fieldlines.test.mts tests/efit-measured.test.mts",
+    "test:efit-fieldlines": "tsx --test tests/efit-fieldlines.test.mts tests/efit-measured.test.mts tests/ai4s-shanghai.test.mts tests/ai4s-prototype.test.mts",
     "check": "npm run test:home && npm run assets:check-sites-static-offload-lock && npm run lint && npm run test:icrf-antenna && npm run test:efit-fieldlines && npm run test:visualization && npm test && npm run test:simulations && npm run test:synthetic-diagnostics && npm run test:control-engines",
     "research:ai": "node scripts/research/ai-native.mjs rebuild",
     "research:audit": "node scripts/research/ai-native.mjs audit",

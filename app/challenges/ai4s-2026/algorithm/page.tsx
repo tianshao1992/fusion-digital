@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { CodeLinks, Next, Reading, useEnglish } from '../Shared';
 import { codeFile, sources } from '../competition';
 import { FluxStudy, ReferenceShapes, SupplyStudy } from './Science';
+import { Equilibrium, Learning, VoltageLaw } from './Equations';
+import './equations.css';
 
 const steps = [
   ['初始化', 'Reset', 'reset(seed, options) 选取初始平衡。hold 固定目标，trajectory 逐步给出参考轨迹；评测还会换用同类但未公开的起始位形。', 'reset(seed, options) selects an equilibrium. Hold keeps a fixed target, while trajectory mode supplies a varying reference. Tests use unseen starts of the same type.'],
@@ -79,6 +81,8 @@ function TaskBrief({ en }: { en: boolean }) {
       <div>
         <CurrentTargets en={en} />
         <p>{en ? 'F-1 holds 500 kA for 100 ms, then ramps down to 200 kA. F-2a and F-2b share a trajectory but start with different magnetic topologies. The semifinal coil current limits are 45 kA for CS, 14 kA per PF and 4 kA for VS.' : 'F-1 前 100 ms 保持 500 kA，随后线性降至 200 kA。两项 F-2 电流轨迹相同，起始磁拓扑不同。复赛还要求遵守线圈电流上限：CS 45 kA、各路 PF 14 kA、VS 4 kA。'}</p>
+        <p>{en ? 'The public training example uses a different F-1 ramp: it interpolates between the endpoints over the whole episode. Use the supplied reference for each test.' : '注意区分赛题与训练示例：公开脚本的 F-1 在整个回合内线性降流，没有图中的 100 ms 平台。测试时应读取该任务实际下发的参考轨迹。'}</p>
+        <a className="shExternal" href={codeFile('xpt-semifinal','examples/semifinal_training_common.py#L77-L84')} target="_blank" rel="noreferrer">{en ? 'Reference trajectory · build_reference' : '训练参考轨迹 · build_reference'} ↗</a>
       </div>
     </section>
   </>;
@@ -92,17 +96,18 @@ export default function Algorithm() {
     <section className="shInner shSplit shSection shOpening">
       <div>
         <p className="shKicker">02.1　/　{en ? 'PLASMA PHYSICS' : '物理问题'}　·　EXL-50U</p>
-        <h1>{en ? <>Shaping plasma<br/><em>with magnetic fields</em></> : <>用磁场控制<br/><em>等离子体位形</em></>}</h1>
+        <h1>{en ? <>How AI shapes plasma<br/><em>with magnetic fields</em></> : <>AI 如何用磁场<br/><em>控制等离子体位形</em></>}</h1>
         <p>{en ? 'Where the plasma edge sits determines where heat reaches the divertor. The challenge is to reshape that edge while tracking the requested plasma current.' : '聚变装置既要约束高温等离子体，又要把热量引向能承受它的靶板。赛题要求算法一边跟踪等离子体电流，一边改变磁场，控制边界的位置与形状。'}</p>
         <p>{en ? 'The orange contour is the last closed flux surface (LCFS). In F-1 a limiter sets the edge. In F-2, secondary X-points help spread heat across more strike points. Each cross marks an X-point, where the poloidal field vanishes.' : '橙线是最外闭合磁面（LCFS）的截面。F-1 的边界由限制器限定；F-2 则要在上下各形成一个主 X 点和一个次级 X 点，让热流分散到更多打击点。图中的叉号标记极向磁场为零的位置。'}</p>
         <a className="shExternal" href={sources.description[4]} target="_blank" rel="noreferrer">{en ? 'Official problem statement' : '大赛官网 · 赛题说明'} ↗</a>
       </div>
       <ReferenceShapes en={en}/>
     </section>
+    <Equilibrium en={en} />
     <FluxStudy en={en} />
-    <section className="shInner shSplit shSection shScience">
+    <section className="shInner shSplit shSection shScience shDerivation">
       <div>
-        <p className="shKicker">02.3　/　{en ? 'FEEDBACK POLICY' : '算法实现'}</p>
+        <p className="shKicker">02.4　/　{en ? 'FEEDBACK POLICY' : '闭环控制'}</p>
         <h2>{en ? 'A decision every millisecond' : '每毫秒，算出 12 路电压'}</h2>
         <p>{en ? 'This is nonlinear, multi-input multi-output feedback. A voltage changes coil current, which changes the field and several plasma variables together. Every millisecond the policy maps observations o and targets r to 12 physical voltages u.' : '这是非线性多输入多输出（MIMO）反馈控制。线圈电压改变线圈电流，进而改变磁场，一路动作就可能同时影响位置和形状。策略 π 每毫秒根据观测 o 和目标 r 更新 12 路物理电压 u。'}</p>
         <div className="shEquation">
@@ -116,11 +121,13 @@ export default function Algorithm() {
           {steps.map(([zh, label], i) => <button key={zh} aria-pressed={i === step} onClick={() => setStep(i)}>{en ? label : zh}</button>)}
         </div>
         <p className="shExplanation" aria-live="polite">{steps[step][en ? 3 : 2]}</p>
-        <p>{en ? 'The official PPO + Ray baseline learns from simulated episodes. Teams design their own rewards. The submitted Docker service runs inference only and must return all 12 voltages even when the policy uses fewer actions internally.' : '官方基线用 PPO 与 Ray 在仿真中采样、更新策略，参赛者自行设计奖励。提交时只运行 Docker 推理服务；即使模型内部用更少的动作，服务也要还原为 12 路电压。'}</p>
-        <a className="shExternal" href={codeFile('xpt-semifinal','examples/train_f2_ppo.py')} target="_blank" rel="noreferrer">{en ? 'PPO training example · F-2' : 'F-2 训练示例 · 近端策略优化（PPO）'} ↗</a>
+        <p>{en ? 'The semifinal example pairs ten PF coils into five symmetric pairs. With CS and VS, that gives seven independent commands. The inference service still returns twelve voltages. Each channel has its own limit and delay; rectifier phase can change by at most 7.2° per step.' : '复赛示例把 10 路 PF 按上下对称分成 5 对，再加 CS 和 VS，策略只需给出 7 个独立指令。推理服务仍要返回 12 路电压。各通道有自己的限幅和延迟，整流相位每步最多变化 7.2°。'}</p>
+        <VoltageLaw en={en} />
+        <a className="shExternal" href={codeFile('xpt-semifinal','environment/power_supply.py')} target="_blank" rel="noreferrer">{en ? 'Simulation code · actuator model' : '仿真源码 · 执行器模型'} ↗</a>
       </div>
       <SupplyStudy en={en} />
     </section>
+    <Learning en={en} />
     <TaskBrief en={en} />
     <section id="awards" className="shInner shSection shSplit shAward">
       <img src="/images/beijing-challenge/award.webp" loading="lazy" alt={en ? 'Award ceremony' : '可控核聚变赛道颁奖现场'} width="1100" height="734" />

@@ -38,6 +38,11 @@ export function replay(shot: number, ms?: number) {
   return base + '/data?shot=' + shot + (ms === undefined ? '' : '&t_ms=' + ms);
 }
 
+// 300 ms is a published, displayable keyframe for every entry, including short discharges.
+export function prototypeReplay(shot: number, ms = 300) {
+  return '/digital-prototype?shot=' + shot + '&t_ms=' + ms + '#prototype-workspace';
+}
+
 // Event log totals, not computed from discharge lengths or missing EFIT frames.
 export const tasks = [
   { zh: '常规偏滤器', en: 'Conventional divertor', target: 8, currentOnly: 0, unstable: 2, disruption: 1 },

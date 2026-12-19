@@ -8,6 +8,7 @@ import EfitSignalsChart from './EfitSignalsChart';
 import EfitTimelineControls from './EfitTimelineControls';
 import { efitShotOptionLabel, resolveShotGeometry } from './shot-geometry';
 import { trackAnalyticsContent } from '@/app/analytics/client';
+import { replay, shotTeam } from '../../challenges/ai4s-2026/competition';
 import type { EfitStore } from './store';
 import { useEfitStore } from './use-efit-store';
 import './efit-panel.css';
@@ -47,7 +48,8 @@ export default function EfitPanel({
     initializedRef.current = store;
     void (async () => {
       await store.actions.initialize(preferredShot);
-      if (preferredTimeMs !== undefined && Number.isFinite(preferredTimeMs)) {
+      if (preferredTimeMs !== undefined && Number.isFinite(preferredTimeMs)
+        && (preferredShot === undefined || store.getSnapshot().activeShot === preferredShot)) {
         await store.actions.seekTimeMs(preferredTimeMs);
       }
     })();
@@ -74,14 +76,23 @@ export default function EfitPanel({
   }
 
   const frame = snapshot.currentFrame;
+  const team = shotTeam(snapshot.activeShot ?? 0);
+  const english = locale === 'en';
+  const shots = snapshot.manifest?.shots ?? [];
+  const entries = shots.filter(item => shotTeam(item.shot));
+  const option = (item: typeof shots[number]) => (
+    <option key={item.shot} value={item.shot}>
+      {efitShotOptionLabel(item, (count) => t('efit.frames', { count: count.toLocaleString(locale) }))}
+    </option>
+  );
   const isSaddleShot = snapshot.activeShot === 24149;
-  const equilibriumTitle = isSaddleShot
+  const equilibriumTitle = team ? (english ? 'R–Z flux contours' : 'R–Z 磁通等值线') : isSaddleShot
     ? (locale === 'en' ? 'R–Z flux & saddle candidates' : 'R–Z 磁通与候选鞍点')
     : t('efit.equilibriumCard');
-  const equilibriumCopy = isSaddleShot
+  const equilibriumCopy = team ? (english ? 'EXL-50U reference wall · offline EFIT' : 'EXL-50U 参考壁面 · 离线 EFIT') : isSaddleShot
     ? (locale === 'en' ? 'Reference wall, not measured for this shot. XPT is unconfirmed.' : '参考壁面非本炮测量，尚未确认 XPT。')
     : t('efit.equilibriumCardCopy');
-  const timelineCopy = isSaddleShot
+  const timelineCopy = team ? (english ? 'Keyframes · controller readings and EFIT' : '关键帧 · 控制器原值与 EFIT') : isSaddleShot
     ? (locale === 'en' ? 'Axis, closed LCFS bounds, q95, κ and target saddle candidate ψN.' : '磁轴、闭合 LCFS 半径、q95、拉长比 κ 与靶区候选鞍点 ψN。')
     : t('efit.timelineCardCopy');
   const quality = frame?.quality;
@@ -148,15 +159,21 @@ export default function EfitPanel({
             }}
           >
             {!snapshot.manifest && <option value="">{t('efit.loading')}</option>}
-            {snapshot.manifest?.shots.map((shot) => (
-              <option key={shot.shot} value={shot.shot}>
-                {efitShotOptionLabel(shot, (count) => t('efit.frames', { count: count.toLocaleString(locale) }))}
-              </option>
-            ))}
+            {shots.filter(item => !shotTeam(item.shot)).map(option)}
+            {entries.length > 0 && <optgroup label={english ? 'Shanghai AI4S · 23 shots' : '上海 AI 赛 · 23 炮'}>
+              {entries.map(option)}
+            </optgroup>}
           </select>
         </label>
       </header>
 
+      {team && <div className="efitCompetition">
+        <div>
+          <span>{english ? 'Shanghai AI4S' : '上海 AI 赛'} · {english ? team.en : team.zh}</span>
+          {frame && <a href={replay(frame.shot, frame.timeMs)}>{english ? 'Shot data' : '赛事数据'} · {frame.timeMs} ms ↗</a>}
+        </div>
+        <small>{english ? 'EFIT keyframes · reference wall · raw controller channels' : 'EFIT 关键帧 · 参考壁面 · 控制通道为原值'}</small>
+      </div>}
       {overlayControls}
       {frame?.fieldlineFrame && <p className="efitNoScript">{locale === 'en'
         ? 'IMAS source equilibrium · q95 interpolated from the source q profile. Wall/divertor outline not verified for these shots.'
@@ -203,13 +220,14 @@ export default function EfitPanel({
 
       <div className="efitMetricStrip" aria-label={t('efit.metricsAria')}>
         <div><span>t</span><strong>{finiteText(frame?.timeMs !== undefined ? frame.timeMs / 1000 : undefined, 3, 's')}</strong></div>
-        <div><span>Ip</span><strong>{finiteText(frame?.currentA !== undefined ? frame.currentA / 1000 : undefined, 1, 'kA')}</strong></div>
+        <div><span>Ip</span><strong>{team ? finiteText(frame?.competition?.ip, 1, '') : finiteText(frame?.currentA !== undefined ? frame.currentA / 1000 : undefined, 1, 'kA')}</strong></div>
         <div><span>Raxis</span><strong>{finiteText(frame?.rAxisM, 3, 'm')}</strong></div>
         <div><span>Zaxis</span><strong>{finiteText(frame?.zAxisM, 3, 'm')}</strong></div>
-        {isSaddleShot
+        {isSaddleShot || team
           ? <div><span className="efitKappa">{locale === 'en' ? 'Elongation κ' : '拉长比 κ'}</span><strong>{finiteText(frame?.kappa, 3, '')}</strong></div>
           : <div><span>B₀</span><strong>{finiteText(frame?.bcentrT, 3, 'T')}</strong></div>}
-        <div><span>q95</span><strong>{finiteText(frame?.q95, 2, '')}</strong></div>
+        {team ? <div><span>Ip ref</span><strong>{finiteText(frame?.competition?.ref, 1, '')}</strong></div>
+          : <div><span>q95</span><strong>{finiteText(frame?.q95, 2, '')}</strong></div>}
       </div>
 
       {isSaddleShot && (

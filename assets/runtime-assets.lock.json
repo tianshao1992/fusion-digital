@@ -9,8 +9,8 @@
       "public/models/exl50u-general-assembly-v1/*.glb"
     ],
     "fileCount": 944,
-    "totalBytes": 437339422,
-    "treeSha256": "6efde9fc024cf2c05b2f1e08662442000207af89f2dc7b96bd16461d30f19862",
+    "totalBytes": 437378257,
+    "treeSha256": "cdf4d220b73d83383a9af75c5fd3b64eb65958c359e934e81153826008aa30de",
     "files": [
       {
         "path": "public/FusionDigital-technical-roadmap-2026-08-15.docx",
@@ -19,118 +19,118 @@
       },
       {
         "path": "public/data/ai4s-2026/23957.json",
-        "bytes": 330221,
-        "sha256": "6fcb6eb48d0e57d7a96657ef117faee4a90114159b6c097862849086166dfe81"
+        "bytes": 331665,
+        "sha256": "744768c15ca28fa254249c7685680b9c50b263e0bd1d701bdff874da2e654b3f"
       },
       {
         "path": "public/data/ai4s-2026/23958.json",
-        "bytes": 405549,
-        "sha256": "be460061ffac2405b2ee74771e6ff5f138e7c4a0d026334903b0a8359eca11e7"
+        "bytes": 407214,
+        "sha256": "14daac09672e91c22c7f9b2d4534f7eb0b0c0dfcaf2b954100ac9c81e0386730"
       },
       {
         "path": "public/data/ai4s-2026/23959.json",
-        "bytes": 428166,
-        "sha256": "67e3a70fc9488a6d8feae81cb6195cfb2020d50d68e1a75f2e932fcecb85fa93"
+        "bytes": 430155,
+        "sha256": "3c64781e6dc32469ec78fb0c505adef150f045726f56f07b1b4b5bf027975e8b"
       },
       {
         "path": "public/data/ai4s-2026/23960.json",
-        "bytes": 413975,
-        "sha256": "b27ee23400f36004fda0ffff9685681a1ca8c76c2d456f32f9dd601611e9357b"
+        "bytes": 415787,
+        "sha256": "e81810de3b91b80d533286418fd8a04f9b9c6cc0f32ed7c9838ba33a49852ed7"
       },
       {
         "path": "public/data/ai4s-2026/23961.json",
-        "bytes": 259871,
-        "sha256": "af7339fbcc101af5edf4eb5dd0ec54e7ea8e105dd1636abb9100de4e77f0741a"
+        "bytes": 260591,
+        "sha256": "96bc2c4a5e7b8ad22b0de8e762d5ca5d39ac30a798a3a2f5d2cc3cdf60b1d8ef"
       },
       {
         "path": "public/data/ai4s-2026/23962.json",
-        "bytes": 431188,
-        "sha256": "324cd21cd7544b5c72d7462f59c1acc0d30f21f4648f50beaa78a3e3a57297e2"
+        "bytes": 433129,
+        "sha256": "2da41de9f0ed683d8d6c5268b586ba123deeb0998a121d64af7b3ed041884018"
       },
       {
         "path": "public/data/ai4s-2026/23963.json",
-        "bytes": 420656,
-        "sha256": "76e3ef3dd95f5b2d879a1be0bb50965b8083bfedc06bed22a58f5f8494a50f32"
+        "bytes": 422241,
+        "sha256": "da039e882c1f1cf9cacf40e09c6f765d4597ed486c5bbf9d0c447f93424e3ec2"
       },
       {
         "path": "public/data/ai4s-2026/23964.json",
-        "bytes": 437769,
-        "sha256": "dd4144d4cd0dbd1cc760b3fe115d7de70e2b4c65b1ab59d9c037828e081dfa24"
+        "bytes": 439827,
+        "sha256": "e57309c5555f410d553dd37d7d8ffd608de7614d9fb7df48a8f1c02c63d032e9"
       },
       {
         "path": "public/data/ai4s-2026/23965.json",
-        "bytes": 385948,
-        "sha256": "641c418fb1193f3318053443969b0e36d5a164d2fbabfbfa4f1418a0ead0dc14"
+        "bytes": 387627,
+        "sha256": "50030aae33fb2f75453c5ad42def07ad6d31020ab2b5877a15abc9f7005149f9"
       },
       {
         "path": "public/data/ai4s-2026/23966.json",
-        "bytes": 380129,
-        "sha256": "efbb4f374ed853c2ef4ac73759df54d33b48dc201a3b49ae536fdce976f5c8f9"
+        "bytes": 382008,
+        "sha256": "a07d7694bf97de273c4eb0da3df81b3b28bcacfe0c65ddc94f2a7433228cb577"
       },
       {
         "path": "public/data/ai4s-2026/23967.json",
-        "bytes": 386788,
-        "sha256": "737f55160cf07a88564cfeb7412ac8db7fe5209e2e91b1d82f7f89f632ea1603"
+        "bytes": 388511,
+        "sha256": "59e7a6b592136ae2c0fe1b9ebdd8c05230144c3c191cd2bedbbacbdf8fdb0c9f"
       },
       {
         "path": "public/data/ai4s-2026/23968.json",
-        "bytes": 262548,
-        "sha256": "bb31500e696777e2bf48e12a14d1672dd195d7a1c527cded8298dc31afdfcc11"
+        "bytes": 263272,
+        "sha256": "20fb602fa564b488011be09dbcc71453765b33ec3060c6040f71bd8abd866e84"
       },
       {
         "path": "public/data/ai4s-2026/23969.json",
-        "bytes": 384352,
-        "sha256": "53010d4d743fde7ff84c74bd05b2c00be1c30a1f0242776f6cbb08b24dc17ad7"
+        "bytes": 385796,
+        "sha256": "295b7f2323fc7a3d3ccb4eaa6bb3aabf9cd2118e772da7e71d2831bfd4a94fa8"
       },
       {
         "path": "public/data/ai4s-2026/23971.json",
-        "bytes": 349154,
-        "sha256": "d1bbd23255dca79b42e68247fa5473c823cad050eb087b4e17cdf54f358db854"
+        "bytes": 350490,
+        "sha256": "f107cc705312ec791727b325c3dc30963b4d605c06380c7625f473b5f0f82171"
       },
       {
         "path": "public/data/ai4s-2026/23972.json",
-        "bytes": 396969,
-        "sha256": "b40e48958ed6376a5fd46ab8c2ca95c7350a1caa402474ee7825d5c7ce61f813"
+        "bytes": 398771,
+        "sha256": "01c28a1d4ff53da63f8618d22d3735ac5615f35d51f646a1b14e14b1c05cc1d8"
       },
       {
         "path": "public/data/ai4s-2026/23973.json",
-        "bytes": 456108,
-        "sha256": "eb6336c5b4084f9e884faca5e3a864ba1d529b6cade18e8733cc30dff3d4d4d5"
+        "bytes": 458747,
+        "sha256": "21c6e2721458c8b6f29547719eea1a566aa4c196f8b5651b0326b1aeda177372"
       },
       {
         "path": "public/data/ai4s-2026/23974.json",
-        "bytes": 439702,
-        "sha256": "3d7ce3ae2a8dfa512de27f3ec6933e89dc44c71b61418ae0ac12168939046eae"
+        "bytes": 441703,
+        "sha256": "e599487252c0fbb22d7e95501b63d95d00aaeb6df0ebeac6ea3099386f9dd91b"
       },
       {
         "path": "public/data/ai4s-2026/23977.json",
-        "bytes": 534022,
-        "sha256": "e3f235241207c40800f3027d14e4327ab41067f5032be6d70c35081e9b286d43"
+        "bytes": 536685,
+        "sha256": "99e8cbd2cf6ae1d0e3b1e7c940c80dc33ec71adb76a1dbf60e53a13b73d0f4b3"
       },
       {
         "path": "public/data/ai4s-2026/23978.json",
-        "bytes": 391462,
-        "sha256": "7be12c3634d3188f86ec5b82b6bc586e6091a2da169d93e89d9ac453ffc7c4a4"
+        "bytes": 393078,
+        "sha256": "33e5e352d92f0486aab315d481c48038d9cf039a27020ba0b754ca16bc6f7477"
       },
       {
         "path": "public/data/ai4s-2026/23979.json",
-        "bytes": 401337,
-        "sha256": "e0c4143470943d31b2aab88920b5a27b623b7f21089866489ab78dc6780adc4d"
+        "bytes": 402978,
+        "sha256": "1c24e71b5d385a66b1df6327befde5335e82d415e886d0d85d23e54810386d0a"
       },
       {
         "path": "public/data/ai4s-2026/23980.json",
-        "bytes": 436605,
-        "sha256": "a4ae323b59ebd6de9a4841b11b14fff350dcd5f4277b245475f7d70e3cfbde90"
+        "bytes": 438521,
+        "sha256": "36f0e15394593d84bb875c201e94aa7aa7c5578e9f11861f7eaae0780c7c0b5c"
       },
       {
         "path": "public/data/ai4s-2026/23981.json",
-        "bytes": 398824,
-        "sha256": "e3ae74fd0cff37d15043c8e10669d6a6eaec11585cb7b2e95f7d9581b501803f"
+        "bytes": 400634,
+        "sha256": "3b7b71a64a4a76090f3c435001475db2e8e4e6ebd20989d330e9247e1b96db47"
       },
       {
         "path": "public/data/ai4s-2026/23985.json",
-        "bytes": 266972,
-        "sha256": "974f3a0c63fe20f9f07248ca8565ad39a29f9318e0b43c9e4f84fa44f6373a56"
+        "bytes": 267720,
+        "sha256": "4f3a0cb9a2fb3bf580976eff66ed557fa25a59a7bab6ed03745062d1b8d7082d"
       },
       {
         "path": "public/data/exl50u-efit-measured-v1/shot-24149.bin",

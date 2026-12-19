@@ -25,7 +25,7 @@ export const capabilities = [
   { id: '04', href: '/search', title: ['证据检索', 'Evidence search'], short: ['论文、代码与原始依据', 'Papers, code & original sources'] },
   { id: '05', href: '/knowledge-graph', title: ['知识图谱', 'Knowledge graph'], short: ['连接跨领域研究', 'Connected research'] },
   { id: '06', href: '/facilities', title: ['装置观测台', 'Fusion facilities'], short: ['全球装置与工程进展', 'Devices & engineering progress'] },
-  { id: '07', href: '/challenges/ai4s-2026', title: ['上海 · 可控核聚变赛道', 'Shanghai · AI4S Fusion'], short: ['算法比赛与 23 炮实机回放', 'Algorithms and 23 shot replays'] },
+  { id: '07', href: '/challenges/ai4s-2026', title: ['上海 · AI 与可控核聚变', 'Shanghai · AI4S Fusion'], short: ['新奥玄龙-50U · 23 炮实机回放', 'ENN EXL-50U · 23 shot replays'] },
   { id: '08', href: '/beijing-challenge', title: ['北京 · AI 与聚变挑战赛', 'Beijing · AI × Fusion Challenge'], short: ['三道赛题与办赛规划', 'Three problems & competition plan'] },
 ] as const;
 

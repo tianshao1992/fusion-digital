@@ -171,17 +171,19 @@ test('high-only catalog activation auto-starts on capable desktops and remains e
   );
   assert.match(
     source,
-    /if \(initialChoice\.anonymousHighOnly && autoLoadAnonymousModel\) \{[\s\S]*?anonymousHighDetailIntentRef\.current = true;[\s\S]*?if \(autoLoadAnonymousModel\) \{[\s\S]*?setActivated\(true\);[\s\S]*?setStatus\('loading'\);/,
+    /if \(initialChoice\.anonymousHighOnly && autoLoadAnonymousModel\) \{[\s\S]*?anonymousHighDetailIntentRef\.current = true;[\s\S]*?if \(autoLoadAnonymousModel \|\| autoLoadCompetitionModel\) \{[\s\S]*?setActivated\(true\);[\s\S]*?setStatus\('loading'\);/,
     'capable desktops must auto-start the sole reviewed high-detail choice',
   );
   assert.match(source, /anonymousHighDetailIntentRef\.current = isAnonymousShardChoice\(next\)/);
+  assert.match(source, /const autoLoadCompetitionModel = startCompetitionReplay && viewerId === 'exl-50u-2026-upgrade'\s*&& initialChoice\.model\.delivery === 'monolithic' && !preferPreview;/,
+    'contest deep links must never bypass the preview preference or auto-start the large sharded assembly');
 });
 
 test('anonymous high-detail retry reloads only the model and does not refetch the manifest', async () => {
   const source = await readFile(new URL('../app/components/TokamakCadViewer.tsx', import.meta.url), 'utf8');
   assert.match(source, /const \[manifestAttempt, setManifestAttempt\] = useState\(0\)/);
   assert.match(source, /const \[modelAttempt, setModelAttempt\] = useState\(0\)/);
-  assert.match(source, /\}, \[manifestAttempt, manifestUrl\]\);/);
+  assert.match(source, /\}, \[manifestAttempt, manifestUrl, startCompetitionReplay, viewerId\]\);/);
   assert.match(source, /if \(retryAnonymousHigh\) setModelAttempt\(\(value\) => value \+ 1\)/);
   assert.doesNotMatch(source, /if \(retryAnonymousHigh\) setManifestAttempt/);
   assert.match(source, /if \(manifest && isAnonymousVisualizationManifest\(manifest\)\) \{\s*setModelAttempt[\s\S]*?\} else \{\s*setManifestAttempt/,
