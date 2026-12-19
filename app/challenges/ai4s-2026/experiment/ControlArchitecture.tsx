@@ -1,105 +1,128 @@
 'use client';
 
-import { useState } from 'react';
-import { sources } from '../competition';
+import { useId, useState } from 'react';
+import { sources, total, teams } from '../competition';
+import DeviceOutline from '../DeviceOutline';
 import './architecture.css';
 
-const nodes = {
-  simulation: {
-    code: 'I  /  SIM',
-    title: ['多保真仿真', 'Simulation'],
-    signal: 'SSM → HFM → TSM',
-    description: ['用历史放电建立初始平衡。赛题采用高保真仿真器（HFM）。策略每给出一组电压，仿真器就推进一步，返回电流、位置和最外闭合磁面（LCFS）。', 'A discharge record initializes the equilibrium. In the high-fidelity model (HFM) used for the challenge, each voltage action advances the simulator by one step, returning current, position and the last closed flux surface (LCFS).'],
-    flow: ['线圈电压 → 仿真器 → 状态', 'Coil voltages → simulator → state'],
+const modules = [
+  {
+    code: '01 / SIM', signal: 'FGE · Δx',
+    title: ['平衡仿真', 'Plant model'],
+    text: ['从历史放电选取参考平衡，给线圈施加电压，计算电流和等离子体边界怎样变化。策略在仿真中先试动作，再接触真机。', 'Start with a recorded equilibrium. Apply coil voltages in simulation and predict how the currents and plasma boundary change before trying a policy on the machine.'],
+    target: 'training', link: ['FGE 线性化', 'FGE linearization'],
   },
-  learning: {
-    code: 'II  /  RL',
-    title: ['强化学习', 'Policy training'],
-    signal: 'Actor · Critic',
-    description: ['策略网络根据状态选取动作，价值网络评估长期回报。训练中用电流、位置和形状的跟踪误差构造奖励，反复调整网络参数。', 'The actor chooses an action and the critic estimates its long-term return. Training updates the networks using rewards based on current, position and shape errors.'],
-    flow: ['状态与目标 → 策略 → 电压动作', 'State + target → policy → action'],
+  {
+    code: '02 / POLICY', signal: 'RL · MPC',
+    title: ['策略设计', 'Policy design'],
+    text: ['强化学习（RL）从反复试验中学会选择动作。模型预测控制（MPC）则预测未来几步的响应，在电源约束下选择当前动作。两者都要在不同初态和干扰下复测。', 'Reinforcement learning (RL) learns actions through repeated trials. Model predictive control (MPC) predicts future responses and selects the next action under supply constraints. Test both across initial states and disturbances.'],
+    target: 'transfer', link: ['真机适应方法', 'Preparing for transfer'],
   },
-  device: {
-    code: 'EXL-50U',
-    title: ['装置与控制系统', 'Device & PCS'],
-    signal: 'PCS · RFM',
-    description: ['等离子体控制系统（PCS）接收控制动作，装置响应由诊断系统测量。实时信号经反射内存（RFM）送往推理端，历史记录则供离线分析与仿真使用。', 'The plasma control system (PCS) receives actions. Diagnostics measure the response and share signals via reflective memory (RFM). Archived records support analysis and simulation.'],
-    flow: ['控制系统 → 装置 → 诊断信号', 'PCS → device → diagnostics'],
+  {
+    code: '03 / REAL', signal: 'PT-EFIT · R/Z',
+    title: ['反演与控制', 'Inference'],
+    text: ['磁诊断信号经反射内存送达推理节点。PT-EFIT 重建磁面，R/Z 估计器并行跟踪位置。控制器根据状态与目标的差异，向等离子体控制系统（PCS）发送指令。', 'Reflective memory carries magnetic measurements to the inference node. PT-EFIT reconstructs flux surfaces while a parallel estimator tracks position. The controller compares state with target and returns commands to the plasma control system (PCS).'],
+    target: 'reconstruction', link: ['EFIT 与 PT-EFIT', 'EFIT and PT-EFIT'],
   },
-  inference: {
-    code: 'III  /  REAL',
-    title: ['实机推理', 'Inference'],
-    signal: 'TensorRT',
-    description: ['重建网络根据诊断信号估计等离子体状态。策略网络据此生成 12 路电压指令，交给装置控制系统。赛题要求通信与计算在 1 毫秒内完成，训练时的参数优化不在实时闭环中。', 'A reconstruction network estimates plasma state from diagnostics. The policy maps it to 12 voltage commands for the PCS. The challenge allows 1 ms for computation and communication together. Training stays outside this loop.'],
-    flow: ['诊断 → 状态重建 → 策略 → PCS', 'Signals → state → policy → PCS'],
+  {
+    code: '04 / PLANT', signal: 'PCS · PF · VS',
+    title: ['玄龙-50U', 'EXL-50U'],
+    text: ['PCS 通过电源改变线圈电流，进而改变约束等离子体的磁场。诊断系统把装置的实际响应送回推理节点，下一步控制从这次观测开始。', 'The PCS drives power supplies to change coil currents and the magnetic field confining the plasma. Diagnostics feed the response back to the inference node for the next decision.'],
+    target: 'communication', link: ['追踪通信链路', 'Trace the signal path'],
   },
-  validation: {
-    code: 'IV  /  TEST',
-    title: ['放电验证', 'Pulse validation'],
-    signal: 'Open loop · Closed loop',
-    description: ['开环测试检查策略在给定输入下的输出。闭环实验检验装置响应如何影响下一步动作。放电后分别比较电流跟踪和位形演化，再评估是否需要调参。', 'Open-loop tests inspect policy output for a given input. Closed-loop tests include the effect of the device response on the next action. Compare current and shape after the pulse before tuning.'],
-    flow: ['开环测试 → 闭环实验 → 复盘', 'Open loop → closed loop → review'],
+  {
+    code: '05 / TEST', signal: 'OPEN → CLOSED',
+    title: ['实验验证', 'Validation'],
+    text: ['先用历史信号做开环回放，检查指令是否合理。闭环实验中，指令会改变下一帧观测。放电后对照实测信号和离线重建，找出仿真与实机的差异，再修正模型。', 'Replay recorded inputs in open loop to inspect proposed commands. In closed loop each action changes the next observation. After the pulse, compare the simulated response with recorded signals and offline reconstructions to refine the model.'],
+    target: 'teams', link: ['按队伍查看炮次', 'Browse team shots'],
   },
-};
+] as const;
 
-type NodeKey = keyof typeof nodes;
-const order = Object.keys(nodes) as NodeKey[];
+function SymbolPlot({ index }: { index: number }) {
+  return <svg viewBox="0 0 58 60" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+    {index === 0 && <>
+      <path d="M4 4V53H55M4 29H55M29 4V53" opacity=".45"/>
+      <path d="M5 49C18 45 19 19 29 19S42 43 54 7"/>
+      <path d="M6 40L53 5" strokeDasharray="4 3"/>
+    </>}
+    {index === 1 && [11,30,49].map(y => <g key={y}>
+      {[19,41].map(z => <path key={z} d={`M7 ${z}L29 ${y}L51 ${z}`} opacity=".58"/>)}
+      <circle cx="29" cy={y} r="4" fill="currentColor"/>
+    </g>)}
+    {index === 2 && [1,.72,.4].map(k => <path key={k} transform={`translate(27 30) scale(${k})`} d="M-15 0Q-14-41 9-17Q29 0 9 17Q-14 41-15 0Z"/>)}
+    {index === 3 && [-1,1].map(sign => <DeviceOutline key={sign} x={r=>29+sign*r*17} y={z=>30-z*17} stroke="currentColor"/>)}
+    {index === 4 && <path d="M3 47H13L19 15L26 44L31 29L36 42L41 12L48 47H56"/>}
+  </svg>;
+}
 
 export default function ControlArchitecture({ en }: { en: boolean }) {
-  const [active, setActive] = useState<NodeKey>('inference');
-  const selected = nodes[active];
+  const [active, setActive] = useState(2);
+  const selected = modules[active];
   const lang = en ? 1 : 0;
-  function moduleButton(key: NodeKey) {
-    const item = nodes[key];
-    return <button key={key} type="button" className={`shArcNode shArc-${key}`}
-      aria-pressed={active === key} aria-controls="shArcDetail" onClick={() => setActive(key)}>
+  const marker = useId();
+  function node(index: number) {
+    const item = modules[index];
+    return <button type="button" className={`shArcNode shArcStep${index}`}
+      aria-pressed={index === active} aria-controls="shArcDetail" onClick={() => setActive(index)}>
+      <SymbolPlot index={index}/>
       <span>{item.code}</span>
       <strong>{item.title[lang]}</strong>
       <small>{item.signal}</small>
     </button>;
   }
-  function loop(sim: boolean) {
-    const left = sim ? 'simulation' : 'device';
-    const right = sim ? 'learning' : 'inference';
-    return <div className="shArcLoop" data-highlight={active === left || active === right}>
-      {moduleButton(left)}
-      <div className="shArcSignals">
-        <span>{sim ? en ? 'State' : '仿真状态' : en ? 'Signals' : '诊断信号'}<i>→</i></span>
-        <span><i>←</i>{sim ? en ? 'Action' : '策略动作' : en ? 'Voltage' : '电压指令'}</span>
-      </div>
-      {moduleButton(right)}
+  function wire(upstream: string, downstream: string, vertical = false) {
+    return <div className={vertical ? 'shArcBridge' : 'shArcSignals'}>
+      {[upstream, downstream].map((label, i) => <span key={label}>
+        {label}
+        <svg viewBox={vertical ? '0 0 12 60' : '0 0 100 12'} preserveAspectRatio="none" aria-hidden="true">
+          <path d={vertical ? 'M6 60V4' : 'M0 6H96'} fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" markerEnd={`url(#${marker}-${i})`}/>
+        </svg>
+      </span>)}
     </div>;
   }
-  return <section className="shInner shSection shArc" aria-labelledby="shArcHeading">
-    <p className="shKicker">AI CONTROL　/　EXL-50U</p>
-    <h2 id="shArcHeading">{en ? 'How AI controls the plasma' : 'AI 如何控制等离子体？'}</h2>
+  return <section className="shInner shArc" aria-labelledby="shArcHeading">
+    <header>
+      <div>
+        <p className="shKicker">03　/　EXL-50U　·　2026.12.12</p>
+        <h1 id="shArcHeading">{en ? <>From simulation to <em>plasma control</em></> : <>从仿真训练到<em>真机闭环</em></>}</h1>
+      </div>
+      <a href="#teams">{en ? `${teams.length} teams · ${total} shots` : `${teams.length} 支队伍 · ${total} 炮实验`}</a>
+    </header>
     <div className="shArcWrap">
-      <div className="shArcGraph" role="group" aria-label={en ? 'Choose a control module' : '选择控制模块'}>
-        {loop(true)}
-        <div className="shArcBridge">
-          <span>↑ {en ? 'Shot archive' : '放电数据库'}</span>
-          <span>↓ {en ? 'Trained policy' : '训练后的策略'}</span>
+      <div className="shArcGraph" role="group" aria-label={en ? 'Explore the control architecture' : '选择模块，查看控制架构'}>
+        <svg width="0" height="0" aria-hidden="true" className="shArcDefs">
+          <defs>{['#8de6cd','#ffb68f'].map((color,i)=><marker key={color} id={marker+'-'+i} markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0 0L6 3L0 6Z" fill={color}/>
+          </marker>)}</defs>
+        </svg>
+        <div className="shArcLoop">
+          {node(0)}{wire(en ? 'State' : '模拟状态', en ? 'Action' : '电压动作')}{node(1)}
         </div>
-        {loop(false)}
-        <div className="shArcResults">↓ {en ? 'Discharge records' : '实验记录'}</div>
-        {moduleButton('validation')}
+        {wire(en ? 'Archives' : '历史放电', en ? 'Frozen policy' : '部署策略', true)}
+        <div className="shArcLoop">
+          {node(3)}{wire(en ? 'Signals' : '诊断信号', en ? 'Commands' : '控制指令')}{node(2)}
+        </div>
+        <svg className="shArcTest" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0V24" stroke="#8de6cd" strokeWidth="1.6" vectorEffect="non-scaling-stroke" markerEnd={`url(#${marker}-0)`}/>
+        </svg>
+        {node(4)}
       </div>
       <div className="shArcPanel">
         <div id="shArcDetail" aria-live="polite" aria-atomic="true">
           <small>{selected.code}</small>
-          <h3>{selected.title[lang]}</h3>
-          <p>{selected.description[lang]}</p>
-          <strong>{selected.flow[lang]}</strong>
+          <h2>{selected.title[lang]}</h2>
+          <p>{selected.text[lang]}</p>
         </div>
-        <button type="button" onClick={() => setActive(order[(order.indexOf(active) + 1) % order.length])}>
-          {en ? 'Next module' : '下一个模块'} <span aria-hidden="true">→</span>
-        </button>
+        <div className="shArcActions">
+          <a href={'#'+selected.target}>{selected.link[lang]}</a>
+          <button type="button" onClick={() => setActive((active + 1) % modules.length)}>{en ? 'Next module' : '下一模块'} →</button>
+        </div>
       </div>
     </div>
     <footer className="shArcSource">
-      <span>{en ? 'EXL-50U reference design. Select a module to trace its signals.' : '玄龙-50U 赛题参考架构。点击模块，查看信号流向。'}</span>
-      <a href={sources.description[4]} target="_blank" rel="noreferrer">{en ? 'Competition brief' : '官网赛题'} ↗</a>
-      <a href="https://sais-competition-pro-public.oss-cn-wulanchabu.aliyuncs.com/2026/03/30/b2d7eba3d55e408d916098b364a18348/图片4.png" target="_blank" rel="noreferrer">{en ? 'Original diagram' : '架构原图'} ↗</a>
+      <span>{en ? 'Explore the reference design. Each team chose its own approach.' : '点击模块查看信号流向。图示为参考架构，各队实现有所不同。'}</span>
+      <a href={sources.description[4]} target="_blank" rel="noreferrer">{en ? 'Competition brief' : '官网赛题'}</a>
+      <a href="https://sais-competition-pro-public.oss-cn-wulanchabu.aliyuncs.com/2026/03/30/b2d7eba3d55e408d916098b364a18348/图片4.png" target="_blank" rel="noreferrer">{en ? 'Competition diagram' : '赛题架构图'}</a>
     </footer>
   </section>;
 }

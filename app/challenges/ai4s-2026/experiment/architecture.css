@@ -1,113 +1,86 @@
-.shArcWrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
-  border: var(--rule);
-  background: var(--color-surface);
+.sh26 :is(#training, #transfer, #communication, #reconstruction) { scroll-margin-top: 100px; }
+.shArc { padding-block: clamp(24px, 2.5vw, 44px); }
+.shArc header, .shArcSource, .shArcActions {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px;
 }
+.shArc header { align-items: flex-end; margin-bottom: 22px; }
+.sh26 .shArc h1 { font-size: clamp(32px, 3.6vw, 62px); margin: 8px 0 0; }
+.shArc header a, .shArcActions a { font-weight: 650; border-bottom: 1px solid; padding-bottom: 3px; }
+.shArc a, .shArcActions button { color: var(--accent); }
+.shArc a:hover, .shArcActions button:hover { text-decoration: underline; }
+.shArcWrap { display: grid; grid-template-columns: minmax(0, 1.86fr) minmax(320px, 1fr); background: var(--color-surface); border: var(--rule); }
 .shArcGraph {
-  --arc-grid: color-mix(in srgb, var(--color-border) 34%, transparent);
-  background-color: var(--color-surface-muted);
-  background-image: linear-gradient(var(--arc-grid) 1px,transparent 1px), linear-gradient(90deg,var(--arc-grid) 1px,transparent 1px);
-  background-size: 25px 25px;
-  padding: clamp(18px, 2.4vw, 42px);
+  position: relative;
+  color: #f6f6e9;
+  background: linear-gradient(#8de6cd0c 1px,transparent 1px) 0 0 / 26px 26px,
+              linear-gradient(90deg,#8de6cd0c 1px,transparent 1px) 0 0 / 26px 26px,
+              radial-gradient(ellipse at 48% 42%,#223d34,#0b1714);
+  padding: clamp(18px,2.3vw,38px);
+  align-content: center;
 }
+.shArcDefs { position: absolute; }
 .shArcLoop, .shArcBridge {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(88px, 9vw, 142px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) clamp(95px, 11vw, 196px) minmax(0, 1fr);
 }
 .shArcNode {
-  position: relative;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 4px;
-  padding: clamp(12px, 1.45vw, 24px);
-  text-align: left;
-  color: var(--ink);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 3px;
+  display: grid; grid-template-columns: 1fr auto; gap: 4px; align-content: center;
+  padding: clamp(14px,1.35vw,24px);
+  border: 1px solid #557469; border-radius: 4px;
+  background: #132521; color: #fff9ef; text-align: left;
 }
-.shArcNode > span, .shArcPanel small {
-  color: var(--sage);
-  font: 600 12px/1.5 var(--mono);
-  letter-spacing: .08em;
-}
-.shArcNode strong { font-size: clamp(16px, 1.35vw, 22px); }
-.shArcNode small { font: 13px/1.5 var(--mono); color: var(--muted); }
-.shArcNode:hover, .shArcNode[aria-pressed=true] {
-  border-color: var(--accent);
-  background-color: color-mix(in srgb, var(--accent) 8%, var(--color-surface));
-}
-.shArcNode[aria-pressed=true] { box-shadow: inset 3px 0 var(--accent); }
-.shArcNode[aria-pressed=true] > span, .shArcPanel small { color: var(--accent); }
-.shArcNode[aria-pressed=true]::after {
-  content: '';
-  position: absolute;
-  top: 14px; right: 14px;
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background-color: var(--accent);
-}
-.shArc-device {
-  background-image: url('/images/beijing-challenge/device.webp');
-  background-size: 31% auto;
-  background-position: right center;
-  background-repeat: no-repeat;
-  padding-right: 31%;
-}
-.shArcSignals, .shArcBridge, .shArcResults {
-  color: var(--muted); font: 600 13px/1.45 var(--mono); text-align: center;
-}
-.shArcSignals { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-.shArcSignals span { display: grid; gap: 4px; }
-.shArcSignals i {
-  position: relative;
-  display: block;
-  font-size: 0;
-  height: 2px; background: currentColor;
-}
-.shArcSignals i::after {
-  content: '';
-  position: absolute; right: 1px; top: -3px;
-  width: 7px; height: 7px;
-  border-right: 2px solid currentColor; border-top: 2px solid currentColor;
-  transform: rotate(45deg);
-}
-.shArcSignals span:last-child i { transform: rotate(180deg); }
-.shArcLoop[data-highlight=true] .shArcSignals span:first-child { color: var(--sage); }
-.shArcLoop[data-highlight=true] .shArcSignals span:last-child { color: var(--accent); }
-.shArcBridge, .shArcResults { padding-block: 12px; }
-.shArcBridge span:last-child { grid-column: 3; }
-.shArc-validation { width: 100%; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-.shArcPanel { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(22px, 3vw, 52px); gap: 24px; }
-.sh26 .shArcPanel h3 { font-size: clamp(24px, 2vw, 36px); letter-spacing: -.03em; margin: 8px 0 16px; }
-.shArcPanel p { line-height: 1.85; font-size: clamp(16px, 1.2vw, 20px); color: var(--muted); }
-.shArcPanel strong { display: block; margin-top: 22px; padding-top: 18px; border-top: var(--rule); color: var(--sage); }
-.shArcPanel button { align-self: flex-start; background: transparent; border: 0; padding: 8px 0; font: inherit; font-weight: 600; color: var(--accent); }
-.shArcPanel button span { margin-left: .65em; }
-.shArcSource { display: flex; gap: 10px 20px; flex-wrap: wrap; padding-top: 14px; font-size: 14px; color: var(--muted); }
+.shArcNode span, .shArcNode small, .shArcPanel small { font: 600 13px/1.45 var(--mono); letter-spacing: .05em; }
+.shArcNode strong { font-size: clamp(17px,1.45vw,25px); line-height: 1.4; }
+.shArcNode span, .shArcNode svg { color: #8de6cd; }
+.shArcNode svg { grid-area: 1 / 2 / 4 / 3; width: clamp(38px,4vw,68px); align-self: center; }
+.shArcNode small { color: #c4d9cd; }
+.shArcNode:hover { background: #233e36; border-color: #8de6cd; }
+.shArcNode[aria-pressed=true] { background: #34271e; border-color: #ffb68f; box-shadow: inset 3px 0 #ffb68f; }
+.shArcNode[aria-pressed=true] :is(span,svg) { color: #ffb68f; }
+.shArcStep4 { width: 100%; display: flex; justify-content: space-between; align-items: center; padding-block: 12px; }
+.shArcStep4 svg { width: 38px; order: 1; }
+.shArcSignals, .shArcBridge { font: 600 clamp(12px,1vw,16px)/1.35 var(--mono); text-align: center; }
+.shArcSignals { display: grid; gap: 12px; align-content: center; }
+.shArcSignals span, .shArcBridge span { color: #8de6cd; }
+.shArcSignals span + span, .shArcBridge span + span { color: #ffb68f; }
+.shArcSignals span + span { display: flex; flex-direction: column-reverse; }
+.shArcSignals svg { width: 100%; height: 13px; display: block; }
+.shArcSignals span + span svg, .shArcBridge span + span svg { transform: rotate(180deg); }
+.shArcBridge span { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.shArcBridge span + span { grid-column: 3; flex-direction: row-reverse; }
+.shArcBridge svg { height: clamp(54px,4.6vw,76px); width: 13px; }
+.shArcTest { height: 27px; width: 100px; display: block; margin: auto; }
+.shArcPanel { display: flex; flex-direction: column; justify-content: center; padding: clamp(22px,2.6vw,46px); gap: 24px; }
+.shArcPanel small { color: var(--accent); }
+.sh26 .shArcPanel h2 { font-size: clamp(25px, 2.1vw, 38px); margin: 10px 0 15px; }
+.shArcPanel p { font-size: clamp(16px,1.14vw,19px); color: var(--muted); line-height: 1.8; }
+.shArcActions { padding-top: 16px; border-top: var(--rule); font-size: 15px; }
+.shArcActions button { background: none; border: 0; padding: 8px 0; font: inherit; font-weight: 600; }
+.shArcSource { padding-top: 15px; font-size: 14px; color: var(--muted); }
 .shArcSource span { margin-right: auto; }
-.shArcSource a { color: var(--accent); }
-.shArcSource a:hover { text-decoration: underline; }
-@media (max-width: 1180px) {
-  .shArc-device { background-image: none; padding-right: 10px; }
+
+@media (max-width: 1110px) {
+  .shArcWrap { grid-template-columns: minmax(0,1fr); }
+  .shArcPanel { gap: 12px; }
+  .shArcNode svg { width: 54px; }
+  .shArcStep4 svg { width: 30px; }
 }
-@media (max-width: 1040px) {
-  .shArcWrap { grid-template-columns: 1fr; }
-  .shArcPanel { gap: 8px; }
+@media (max-width: 620px) {
+  .shArcGraph { padding: 12px; }
+  .shArcLoop, .shArcBridge { grid-template-columns: minmax(0,1fr) 71px minmax(0,1fr); }
+  .shArcSignals, .shArcBridge { font-size: 11px; }
+  .shArcNode { padding: 12px 7px; grid-template-columns: 1fr; }
+  .shArcNode svg, .shArcStep4 small { display: none; }
+  .shArcNode strong { font-size: 15px; }
+  .shArcNode small, .shArcNode span { font-size: 11px; letter-spacing: 0; }
+  .shArcBridge span { gap: 4px; }
+  .shArcBridge svg { flex-shrink: 0; height: 42px; }
+  .shArcStep4 { justify-content: space-evenly; }
+  .shArcActions { gap: 8px; }
 }
-@media (max-width: 580px) {
-  .shArcGraph { padding: 10px; }
-  .shArcLoop, .shArcBridge { grid-template-columns: minmax(0,1fr) 66px minmax(0,1fr); }
-  .shArcSignals, .shArcBridge, .shArcResults { font-size: 11px; }
-  .shArcNode { min-height: 84px; padding: 10px 8px; }
-  .shArcNode > span { font-size: 10px; letter-spacing: 0; }
-  .shArcNode strong { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
-  .shArcNode small { display: none; }
-  .shArcNode[aria-pressed=true]::after { right: 6px; top: 6px; width: 5px; height: 5px; }
-  .shArc-validation { min-height: 48px; justify-content: center; }
+@media (max-width: 380px) {
+  .shArcGraph { padding: 8px; }
+  .shArcNode strong { font-size: 14px; }
+  .shArcNode small { font-size: 10px; }
+  .shArcLoop, .shArcBridge { grid-template-columns: minmax(0,1fr) 61px minmax(0,1fr); }
 }

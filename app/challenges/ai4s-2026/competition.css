@@ -260,7 +260,7 @@
 .shPlotSources a:hover { color: #ffc8a2; }
 .shEquation { background: var(--color-surface); border-left: 3px solid var(--accent); margin-block: 24px; }
 .sh26 math { font-size: clamp(23px,2vw,36px); padding: 19px 8px; font-family: 'Cambria Math', 'STIX Two Math', math; }
-.sh26 .shTransfer, .sh26 .shFluxNote { background: var(--color-surface); padding: clamp(22px,2.4vw,46px); border: var(--rule); border-radius: 4px; }
+.sh26 .shFluxNote { background: var(--color-surface); padding: clamp(22px,2.4vw,46px); border: var(--rule); border-radius: 4px; }
 .shInstrumentPanel label, .shSupply label { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 15px; }
 .sh26 .shSignals { margin-top: 18px; }
 .shSaddle { margin-top: 18px; border-top: var(--rule); line-height: 1.75; }
@@ -290,17 +290,7 @@
 .sh26 .shSupply svg { display: block; margin-top: 0; }
 .shScience input[type=range] { width: 100%; accent-color: var(--color-accent-strong); height: 28px; margin: 8px 0 18px; display: block; }
 .shScience small { display: block; margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.7; }
-.sh26 .shLogMetrics { display: flex; gap: 12%; padding-top: 16px; border-top: var(--rule); margin-top: 20px; }
-.shLogMetrics dt { font-size: 14px; color: var(--muted); }
-.shLogMetrics dd { font: 600 clamp(22px,2vw,32px) var(--mono); color: var(--accent); margin-top: 5px; }
 .shFluxNote .shEquation { background: var(--color-surface-muted); }
-.sh26 .shContourKey { display: flex; gap: 6px; background: #101a17; padding: 16px; margin-top: 18px; }
-.shContourKey span { flex: 1; border-top: 2px solid; color: #91e3c6; font: 13px var(--mono); padding-top: 6px; }
-.shContourKey span:last-child { color: #ffae7e; }
-.sh26 .shTransfer ol { padding: 0; margin-top: 16px; list-style: none; }
-.shTransfer li { border-block-start: var(--rule); padding-block: 14px; display: grid; align-items: center; gap: 12px; grid-template-columns: auto 1fr auto; font-weight: 600; }
-.shTransfer b { font: 13px var(--mono); color: var(--accent); }
-.shTransfer code { font: 16px var(--mono); }
 .sh26 #teams { scroll-margin-top: 88px; }
 
 .shShotStudy .shWaiting { min-height: 350px; display: grid; place-content: center; }
@@ -322,10 +312,6 @@
 .shInset svg { width: 100%; max-height: 258px; margin: auto; background-image: linear-gradient(#9bdebd1c 1px,transparent 1px),linear-gradient(90deg,#9bdebd1c 1px,transparent 1px); background-size: 16px 16px; }
 .shScience .shInstrumentPanel input { accent-color: #ffbb8d; }
 .shInstrumentPanel label span { font: 14px var(--mono); }
-.shInstrumentPanel dl { display: flex; justify-content: space-between; gap: 8px; border-block: 1px solid #40584e; padding: 14px 0; }
-.shInstrumentPanel dt { color: #bdd4c9; font-size: 13px; }
-.shInstrumentPanel dd { margin-top: 5px; font: 600 clamp(19px,1.7vw,29px) var(--mono); }
-.shInstrumentPanel dl > div:last-child dd { color: #89ebcc; }
 .sh26 .shInstrumentPanel figcaption { color: #bdd4c9; align-items: center; flex-wrap: wrap; }
 .shInstrumentPanel a { color: #ffbb8d; font-weight: 600; padding: 6px 0; }
 .shInstrumentPanel a:hover { text-decoration: underline; }
@@ -349,14 +335,11 @@
   .shRepos[data-stage] b { font-size: 13px; }
   .shRepos[data-stage] small { font-size: 10px; grid-column: 1/-1; }
   .sh26 math { font-size: clamp(17px,5.2vw,24px); padding-inline: 0; }
-  .shInstrumentPanel .shMeter, .shWaveLegend, .shInstrumentPanel dt { font-size: 11px; }
+  .shInstrumentPanel .shMeter, .shWaveLegend { font-size: 11px; }
   .shPair { gap: 8px; grid-template-columns: minmax(0,2.3fr) minmax(0,1fr); }
   .shWave { margin-left: 25px; }
   .shTimeAxis { margin-left: 16px; font-size: 9px; }
   .shWave > span { font-size: 10px; }
   .shInset span { font-size: 10px; }
   .shInstrumentPanel label, .shInstrumentPanel label span { font-size: 12px; }
-  .shInstrumentPanel dd { font-size: 17px; }
-  .shTransfer li { font-size: 14px; gap: 8px; }
-  .shTransfer code { font-size: 13px; }
 }

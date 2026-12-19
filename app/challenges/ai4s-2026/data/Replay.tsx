@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type PointerEvent } from 'react';
 import { useEnglish } from '../Shared';
 import { onTarget, prototypeReplay, replay, shotTeam, stable, taskCount, tasks, teams, total } from '../competition';
-import { atTime, makeTrace, type Signal, type Snapshot } from './traces';
+import { atTime, makeTrace, replayWindowMs, type Signal, type Snapshot } from './traces';
 import FluxContours from './FluxContours';
 import { ShotResource } from './ShotResource';
 import './replay.css';
@@ -16,8 +16,8 @@ const plots: { zh: string; en: string; keys: Signal[] }[] = [
   { zh: '拉长比', en: 'Elongation', keys: ['kappa'] },
 ];
 const names = { ip: 'Ip', ref: 'Ip ref', rmax: 'Rmax', rmin: 'Rmin', zp: 'Zp', kappa: 'κ · EFIT' };
-const whole = [-200, 1100] as const;
-const control = [300, 600] as const;
+const wholeTicks = [replayWindowMs[0], 200, 400, 600, 800, replayWindowMs[1]];
+const controlTicks = [300, 400, 500, 600];
 
 function Results() {
   const en = useEnglish();
@@ -48,12 +48,14 @@ function Results() {
 
 function ShotViewer({ data, initialTime }: { data: Snapshot; initialTime?: number }) {
   const en = useEnglish();
-  const [time, setTime] = useState(initialTime ?? (atTime(data, 400)?.lines.length ? 400 : 300));
+  const [time, setTime] = useState(() => initialTime ?? (atTime(data, 400)?.lines.some(Boolean) ? 400 : 300));
   const [zoom, setZoom] = useState(false);
   const [playFrom, setPlayFrom] = useState<number | null>(null);
   const playing = playFrom !== null;
   const [speed, setSpeed] = useState(.1);
-  const [start, end] = zoom ? control : whole;
+  const ticks = zoom ? controlTicks : wholeTicks;
+  const start = ticks[0];
+  const end = ticks[ticks.length - 1];
   useEffect(() => {
     if (playing) return;
     const timer = setTimeout(() => {
@@ -63,9 +65,11 @@ function ShotViewer({ data, initialTime }: { data: Snapshot; initialTime?: numbe
   }, [data.shot, playing, time]);
   const traces = useMemo(() => plots.map(({keys}) => makeTrace(data.series, keys, start, end)), [data, start, end]);
   const frame = atTime(data, time);
+  const visibleFrame = frame?.lines.some(Boolean) ? frame : undefined;
   const prev = data.frames.findLast(f => f.t < time && f.t >= start);
   const next = data.frames.find(f => f.t > time && f.t <= end);
   const x = (ms: number) => (ms - start) / (end - start) * 100;
+  const grid = 'M0 50H1000 ' + ticks.slice(1, -1).map(t => `M${x(t) * 10} 0V100`).join(' ');
   const first = data.frames[0].t;
   const last = data.frames[data.frames.length - 1].t;
 
@@ -114,9 +118,16 @@ function ShotViewer({ data, initialTime }: { data: Snapshot; initialTime?: numbe
         onChange={e => { if (playing) setPlayFrom(time); setSpeed(+e.target.value); }}>
         {[.025, .05, .1, .25, .5, 1].map(rate => <option key={rate} value={rate}>{rate}×</option>)}
       </select>
-      <button aria-pressed={zoom} onClick={() => { seek(!zoom && (time < 300 || time > 600) ? 300 : time); setZoom(!zoom); }}>
+      <button className="shZoom" aria-pressed={zoom} onClick={() => { seek(!zoom && (time < 300 || time > 600) ? 300 : time); setZoom(!zoom); }}>
         {zoom ? (en ? 'Full shot' : '全时段') : '300–600 ms'}
       </button>
+      {visibleFrame
+        ? <a className="shToPrototype" href={prototypeReplay(data.shot, visibleFrame.t)}>
+            {en ? 'Open in prototype' : '在数字样机中查看'} <span>{visibleFrame.t} ms</span>
+          </a>
+        : <button type="button" className="shToPrototype" onClick={() => seek(300)}>
+            {en ? '3D: jump to' : '样机：回到有效帧'} <span>300 ms</span>
+          </button>}
     </div>
 
     <div className="shPlots" data-shot={data.shot}>
@@ -137,7 +148,7 @@ function ShotViewer({ data, initialTime }: { data: Snapshot; initialTime?: numbe
               <span>{Number(trace.low.toPrecision(3))}</span>
               <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden>
                 <rect x={x(300)*10} width={(x(600)-x(300))*10} height="100" fill="var(--color-info-soft)" opacity=".68"/>
-                <path d="M0 50H1000 M250 0V100 M500 0V100 M750 0V100" stroke="var(--line)" vectorEffect="non-scaling-stroke" />
+                <path d={grid} stroke="var(--line)" vectorEffect="non-scaling-stroke" />
                 {trace.curves.map(({key, path}) =>
                   <path key={key} className={'shSig-' + key} d={path} stroke="currentColor" strokeWidth="1.75" strokeDasharray={key === 'ref' ? '6 4' : undefined} fill="none" vectorEffect="non-scaling-stroke" />)}
               </svg>
@@ -149,24 +160,17 @@ function ShotViewer({ data, initialTime }: { data: Snapshot; initialTime?: numbe
             </>}
           </div>
         </div>)}
-        <div className="shAxis">{Array.from({length:5}, (_, i) =>
-          <span key={i}>{(start + i * (end - start) / 4) / 1000}{i === 4 && ' s'}</span>)}</div>
+        <div className="shAxis">{ticks.map(t =>
+          <span key={t} style={{left:x(t)+'%'}}>{(t / 1000).toFixed(2)}{t === end && ' s'}</span>)}</div>
       </div>
 
       <figure className="shShape">
-        <div className="shPlotTitle"><h2>{en ? 'EFIT evolution' : '位形演化'}</h2><b>{frame ? frame.t + ' ms' : '—'}</b></div>
+        <div className="shPlotTitle"><h2>{en ? 'EFIT evolution' : '位形演化'}</h2><b>{visibleFrame ? visibleFrame.t + ' ms' : '—'}</b></div>
         <div className="shMap">
-          {frame?.lines.some(Boolean) ? <FluxContours shot={data.shot} frame={frame} detailed/> : <p role="status">{reason}</p>}
+          {visibleFrame ? <FluxContours shot={data.shot} frame={visibleFrame} detailed/> : <p role="status">{reason}</p>}
         </div>
         <figcaption><span>{en ? 'Limiter reference' : '限制器参考轮廓'}</span><b>ψₙ = 1</b>
           <span>EFIT　{first}–{last} ms</span></figcaption>
-        {frame?.lines.some(Boolean)
-          ? <a className="shToPrototype" href={prototypeReplay(data.shot, frame.t)}>
-              {en ? 'Open in prototype' : '在数字样机中查看'} <span>{frame.t} ms ↗</span>
-            </a>
-          : <button type="button" className="shToPrototype" onClick={() => seek(300)}>
-              {en ? 'Return to a valid frame' : '回到有效位形'} <span>300 ms ↶</span>
-            </button>}
       </figure>
     </div>
 

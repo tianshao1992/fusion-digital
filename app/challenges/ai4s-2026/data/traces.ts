@@ -2,6 +2,15 @@ export type Sample = [number, number];
 export type Signal = 'ip' | 'ref' | 'rmax' | 'rmin' | 'zp' | 'kappa';
 export type Frame = { t: number; lines: string[]; axis?: [number, number] };
 export const fluxLevels = [.2, .4, .6, .8, .95, 1] as const;
+// Presentation window only. The exported signals keep their full source range.
+export const replayWindowMs = [-50, 1000] as const;
+
+export function replayTime(raw?: string) {
+  if (!raw || !/^-?\d+$/.test(raw)) return;
+  const t = Number(raw);
+  return t >= replayWindowMs[0] && t <= replayWindowMs[1] ? t : undefined;
+}
+
 export type Snapshot = {
   shot: number;
   series: Record<Signal, Sample[]>;

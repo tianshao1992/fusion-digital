@@ -499,6 +499,19 @@ test('Shanghai competition has exactly four sections and direct shot links', asy
       assert.ok(html.includes('multi-shot/docs/cases.md') && html.includes('21743_300'));
       assert.equal((html.match(/class="shArcNode /g) || []).length, 5);
       assert.ok(html.includes('id="shArcDetail"'));
+      assert.ok(html.indexOf('id="shArcHeading"') < html.indexOf('id="training"'));
+      const signalPath = html.match(/<section id="communication"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? '';
+      for (const text of ['shCircuitWide', 'shCircuitNarrow', 'AI 控制', '本地位置估计', '电源与线圈', 'PCS', 'EXL-50U']) {
+        assert.ok(signalPath.includes(text), text);
+      }
+      assert.doesNotMatch(signalPath, /RFM[1-4]|DAQ/);
+      const transfer = html.match(/<div id="transfer">([\s\S]*?)<div class="shMethodRefs"/)?.[1] ?? '';
+      assert.equal((transfer.match(/<p>/g) ?? []).length, 2);
+      assert.doesNotMatch(transfer, /<(dl|ul|ol)\b/);
+      for (const text of ['FGE', '域随机化', '随机延迟', 'Kalman', 'Picard', '准确性', '可靠性', '实时性', 'arxiv.org/abs/2601.12378']) {
+        assert.ok(html.includes(text), text);
+      }
+      assert.doesNotMatch(html, /MAPE|shLogMetrics|电流跟得有多准|瞬时电流误差/);
       assert.ok(html.includes('/media/ai4s-2026/zlink.mp4') && html.includes('ZLink'));
     }
     if (tab === '/data') assert.ok(html.includes('78.3') && html.includes('69.6'));

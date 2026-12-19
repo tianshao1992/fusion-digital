@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { chapters, onTarget, repositories, repositoryUrl, sources, stable, teams, total } from '../app/challenges/ai4s-2026/competition.ts';
-import { atTime, currentTracking, makeTrace } from '../app/challenges/ai4s-2026/data/traces.ts';
+import { atTime, currentTracking, makeTrace, replayTime, replayWindowMs } from '../app/challenges/ai4s-2026/data/traces.ts';
 import { limiterOutline } from '../app/challenges/ai4s-2026/DeviceOutline.tsx';
 import { standings } from '../app/challenges/ai4s-2026/Participants.tsx';
 import { limiter, strikes, xPoints, xpt } from '../app/challenges/ai4s-2026/algorithm/targets.ts';
@@ -67,6 +67,12 @@ test('Shanghai teams match the 23 logged shots without duplicates', () => {
   assert.deepEqual(Object.fromEntries(entries), roster);
 });
 
+test('Replay links and plots share the inclusive −0.05 to 1.00 s display window', () => {
+  assert.deepEqual(replayWindowMs, [-50, 1000]);
+  for (const ms of [-50, 0, 300, 600, 1000]) assert.equal(replayTime(String(ms)), ms);
+  for (const raw of [undefined, '', '-51', '1001', '400.5', '0x10']) assert.equal(replayTime(raw), undefined);
+});
+
 test('current tracking uses only valid exact pairs inside the closed window without changing the input', () => {
   const series: Snapshot['series'] = {
     ip: [[0, 99], [1, 110], [2, 100], [3, 100], [4, NaN], [5, 120], [6, -80], [7, 100]],
@@ -85,6 +91,12 @@ for (const shot of Object.values(roster).flat()) {
     const file = new URL(`../public/data/ai4s-2026/${shot}.json`, import.meta.url);
     const data: Snapshot = JSON.parse(readFileSync(file, 'utf8'));
     assert.equal(data.shot, shot);
+    const plot = makeTrace(data.series, ['ip'], ...replayWindowMs);
+    assert.ok(plot);
+    const shown = [...plot.curves[0].values.keys()];
+    assert.deepEqual([shown[0], shown.at(-1)], replayWindowMs);
+    const fallback = atTime(data, 300);
+    assert.ok(fallback?.t === 300 && fallback.lines.some(Boolean), 'the prototype fallback must be a usable frame');
     for (const key of channels) {
       const samples = data.series[key];
       assert.ok(Array.isArray(samples) && samples.length > 1, key);
@@ -131,6 +143,7 @@ for (const shot of Object.values(roster).flat()) {
     }
 
     if (shot === 23959) {
+      assert.equal(atTime(data, 154)?.t, 160, 'link to the actual EFIT keyframe, not the slider time');
       const tracking = currentTracking(data.series, 300, 600);
       assert.equal(tracking.points.length, 301, 'EFIT gaps must not drop valid current pairs');
       assert.ok(tracking.mape !== null && Math.abs(tracking.mape - 2.262437) < 1e-6);
