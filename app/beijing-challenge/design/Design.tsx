@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEnglish } from '../../challenges/ai4s-2026/Shared';
 import { Downloads, Next, Status, Table } from '../Guide';
+import { Devices } from './Devices';
 
 const library = 'https://fusion30.com/FusionNexus/wiki/category/device';
 
@@ -54,10 +55,7 @@ export default function Design() {
           'Entrants may upgrade an existing machine or start from scratch, and both routes are judged in one group. The problem is open to the public, students, researchers and company teams.')}</p>
         <Status en={en} />
       </div>
-      <figure className="bjDevice">
-        <img src="/images/beijing-challenge/device.webp" width="620" height="645" alt={t('球形环装置剖视图，右侧叠加等离子体截面', 'Cutaway of a spherical torus with a plasma cross section on the right')} fetchPriority="high" />
-        <figcaption>EXL-50U <span>{t('装置剖视与等离子体截面', 'Cutaway with plasma cross section')}</span></figcaption>
-      </figure>
+      <Devices en={en} />
     </section>
 
     <section className="shInner shSplit shSection bjGuide" id="routes">

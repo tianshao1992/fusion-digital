@@ -457,7 +457,8 @@ test('Beijing has one guide per problem, each a labelled draft with its own head
   const base = '/beijing-challenge';
   const guides = {
     '': ['拟定名称', '牵头出题', '1 月 29 日前', '6 月 1 日至 15 日', '装置设计', '计算模拟', '实验运行'],
-    '/design': ['三维设计图', '现场改题', '查看初赛的 14 个评分子项', 'https://fusion30.com/FusionNexus/wiki/category/device', 'p1-design-report-template.docx', 'p1-design-report-template.tex'],
+    '/design': ['三维设计图', '现场改题', '查看初赛的 14 个评分子项', 'https://fusion30.com/FusionNexus/wiki/category/device', 'p1-design-report-template.docx', 'p1-design-report-template.tex',
+      'src="/images/beijing-challenge/device.webp"', 'class="bjPicker"', '其余七幅是为说明位形特点绘制的示意图'],
     '/simulation': ['Grad–Shafranov', '129 × 129', 'G4', '74.95', '先算后放', 'p2-submission-notes-template.docx'],
     '/control': ['入围不等于获准上机', '硬件在环', 'C4', '68.2', '±1,500 V', '/challenges/ai4s-2026/experiment#communication', '密度', '加热', '智能体', '联调', 'p3-pulse-plan-template.yaml', 'p3-goal-card-example.yaml'],
     '/notice': ['聚智逐日', '以正式通知为准', '3 月 1 日', 'mailto:', '联合主办', 'id="register"', 'id="contact"', 'entry-form-and-authorization.docx', 'id="templates"'],
@@ -467,6 +468,8 @@ test('Beijing has one guide per problem, each a labelled draft with its own head
   // One illustration per problem on the overview and the notice; template links per page (the notice adds a button).
   const illustrations = { '': 3, '/notice': 3 };
   const downloads = { '/design': 2, '/simulation': 1, '/control': 4, '/notice': 9 };
+  // Problem 1 opens with a picker of eight device concepts.
+  const concepts = { '/design': 8 };
   for (const [suffix, marks] of Object.entries(guides)) {
     const html = await htmlFor(base + suffix);
     const nav = html.match(/<nav class="shNav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
@@ -481,6 +484,7 @@ test('Beijing has one guide per problem, each a labelled draft with its own head
     assert.ok((html.match(/<math\b/g) || []).length >= (equations[suffix] ?? 0), suffix);
     assert.equal((html.match(/<svg class="bjArt"/g) || []).length, illustrations[suffix] ?? 0, suffix + ' illustrations');
     assert.equal((html.match(/href="\/downloads\/beijing-challenge\/[a-z0-9.-]+" download="/g) || []).length, downloads[suffix] ?? 0, suffix + ' template links');
+    assert.equal(new Set(html.match(/src="\/images\/beijing-challenge\/devices\/[a-z-]+-thumb\.webp"/g) || []).size, concepts[suffix] ?? 0, suffix + ' device concepts');
     // The host authority is named only once it has issued the official notice.
     assert.doesNotMatch(html, /产业局/, suffix);
   }

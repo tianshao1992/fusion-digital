@@ -72,7 +72,15 @@ English rendering.
   supplied by the project owner; `multiscale`, `coupling` and `loadchain` are
   recompressed copies of this site's own explanatory figures; `model` is a crop of
   the Paramak demo poster (MIT, see
-  `public/models/paramak-tokamak-demo/PARAMAK-LICENSE.txt`). `award`, `group`,
+  `public/models/paramak-tokamak-demo/PARAMAK-LICENSE.txt`). The seven pictures in
+  `devices/` (tokamak, stellarator, field-reversed configuration, mirror, levitated
+  dipole, Z-pinch, laser fusion, each with a thumbnail) are schematic cutaways drawn
+  for the top of Problem 1 in the form of the EXL-50U render: three.js scenes
+  rendered to PNG and exported as WebP by the project owner's generator
+  (`device_art/`: `scenes.js`, `lib.js`, `export.cjs`). The tokamak section is an
+  exact Solov'ev equilibrium (Cerfon & Freidberg 2010); the other shapes are
+  illustrative. None of them is an engineering model of a particular machine, and the
+  page says so under the pictures. The list is `design/concepts.ts`. `award`, `group`,
   `team-hall` and `shot-23959` are event photographs of the 2026 World AI4S Prize
   fusion track (award ceremony, on-machine validation at ENN) supplied by the
   project owner; they show participants and are published at the owner's request. The

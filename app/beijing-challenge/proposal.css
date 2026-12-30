@@ -128,9 +128,25 @@
 .bjMore summary:hover { color: var(--accent); }
 .bjMore[open] { padding-bottom: 20px; }
 .sh26 .bjPulse figcaption { display: block; color: #c6ded1; line-height: 1.6; padding-bottom: 14px; }
-.bjDevice img { max-height: 560px; object-fit: contain; background: #fff; }
+.bjDevices { margin: 0; min-width: 0; }
+.bjStage { position: relative; aspect-ratio: 31 / 28; max-height: 620px; width: 100%; background: #fff; border-radius: 4px; overflow: hidden; }
+.bjGuide .bjStage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; border-radius: 0; opacity: 0; transition: opacity .35s ease; }
+.bjGuide .bjStage img[data-active="true"] { opacity: 1; }
+.sh26 .bjDevices figcaption { align-items: baseline; min-height: 3.1em; }
+.bjDevices figcaption b { flex: none; color: var(--ink); font-weight: 650; }
+.bjDevices figcaption span { text-align: right; }
+.bjPicker { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.bjPicker button { appearance: none; display: grid; align-content: start; justify-items: center; gap: 2px; min-width: 0; padding: 4px 2px 7px; border: 1px solid transparent; border-radius: 4px; background: #fff; color: #5d6670; font: inherit; font-size: 12px; line-height: 1.25; cursor: pointer; transition: border-color .2s, color .2s; }
+.bjGuide .bjPicker img { width: 100%; height: auto; border-radius: 0; }
+.bjPicker span { overflow-wrap: anywhere; text-align: center; }
+.bjPicker button:hover { border-color: #c9ced4; color: #1f2429; }
+.bjPicker button[aria-pressed="true"] { border-color: var(--accent); color: #1f2429; font-weight: 650; }
+.bjPicker button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sh26 .bjDevices .bjDeviceNote { margin-top: 10px; max-width: none; color: var(--muted); font-size: 13px; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .bjGuide .bjStage img { transition: none; } }
 @media (max-width: 900px) {
   .bjChallenge .shNav .shInner { grid-template-columns: repeat(5, 1fr); gap: 0; }
+  .bjPicker { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .bjTrack, .bjRules { grid-template-columns: 1fr; gap: 20px; }
   .bjHead, .bjPair { grid-template-columns: 1fr; gap: 26px; }
   .bjChallenge .bjOpen { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 5%; }

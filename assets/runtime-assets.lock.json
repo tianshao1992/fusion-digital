@@ -8,9 +8,9 @@
       "public/models/iter-high-detail-v1/",
       "public/models/exl50u-general-assembly-v1/*.glb"
     ],
-    "fileCount": 952,
-    "totalBytes": 437600934,
-    "treeSha256": "c88d28bd6c10d00ce4283b88b46dee32bdb5838c027236a81581c7ea03ba84a5",
+    "fileCount": 967,
+    "totalBytes": 438037158,
+    "treeSha256": "c2cb4670fd224d95a85de8bfc4aba028bc46acd9856cf47764098b0cf1051bdb",
     "files": [
       {
         "path": "public/FusionDigital-technical-roadmap-2026-08-15.docx",
@@ -4001,6 +4001,81 @@
         "path": "public/images/beijing-challenge/device.webp",
         "bytes": 80306,
         "sha256": "632fe6382ed79363355b03435c1e0f0d74d81244806457620f95d27894d3616b"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/dipole-thumb.webp",
+        "bytes": 6932,
+        "sha256": "bca0f4ba12e3a31342225b1109a807b5d339629bbe848c50302cdd74002f0f0b"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/dipole.webp",
+        "bytes": 41218,
+        "sha256": "b0bdc326e0b56c3a6cf67462ffa5c6de043150311e6765735c7995abbffbead0"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/frc-thumb.webp",
+        "bytes": 7286,
+        "sha256": "43f2174b85982c24294a07935ac7d8af607fb69871b29c452b45c25e9b70a870"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/frc.webp",
+        "bytes": 52108,
+        "sha256": "e6317b0b754bda524ea1f0672441a663f2fa5a1cd69f04309bc09d60a8afec86"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/laser-thumb.webp",
+        "bytes": 7700,
+        "sha256": "0f1baef487427b3c93b676a07a8df15d975a559c50cbba454454dbe4ac9941d6"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/laser.webp",
+        "bytes": 48472,
+        "sha256": "381c39005144c8c09bb3ff09b584314befe27a26fdfaafb2b77bbe6f007a17bd"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/mirror-thumb.webp",
+        "bytes": 6904,
+        "sha256": "934e434e24eaa57117fa9318d3f0b61df39ce847a75e02ccf6db35bf330a5110"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/mirror.webp",
+        "bytes": 47494,
+        "sha256": "3b5835cdf350116e8ba00f8fd4ef0b9d3979f993fd1e76260d2a4966c184e70d"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/spherical-torus-thumb.webp",
+        "bytes": 12832,
+        "sha256": "e9196af769c0a2ef9bcc8f003eab9426c689128bcd792dc2891af5e5552f8cd2"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/stellarator-thumb.webp",
+        "bytes": 7456,
+        "sha256": "65067d6f9bcc1562a4e344b961773d08e278a0ca9068619631af1b6b4823bc41"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/stellarator.webp",
+        "bytes": 55450,
+        "sha256": "a233345a310dba825894ba8a409ae261088d50b8baf993ecb5625a29d67f8209"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/tokamak-thumb.webp",
+        "bytes": 9630,
+        "sha256": "eb755fa963d46f72f938077d6bb899ce32b3ba7d968ec2ac6fc3f512104683ae"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/tokamak.webp",
+        "bytes": 78522,
+        "sha256": "fe091108fee8043c974568e8819bcda802b75f44d1546e084c399f3c6818c9b3"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/z-pinch-thumb.webp",
+        "bytes": 6862,
+        "sha256": "f2d943efdc365ddad5b386daca035b52d89dcdcc42ef2a7471dbfcd19451b147"
+      },
+      {
+        "path": "public/images/beijing-challenge/devices/z-pinch.webp",
+        "bytes": 47358,
+        "sha256": "939a533b07419ebe932b3b14ab9214ae2a4a50fa9ac3d4eb88c475d66a42a85e"
       },
       {
         "path": "public/images/beijing-challenge/digital.webp",

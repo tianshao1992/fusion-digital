@@ -5,6 +5,7 @@ import { main, minis } from '../app/beijing-challenge/art-data.ts';
 import { folder, templates } from '../app/beijing-challenge/downloads.ts';
 import { chapters, inquiry, label, ordinals, root, schedule, topics } from '../app/beijing-challenge/proposal.ts';
 import { points, sample, sampleTotal, tracking } from '../app/beijing-challenge/control/Control.tsx';
+import { devices, folder as pictures } from '../app/beijing-challenge/design/concepts.ts';
 import { details } from '../app/beijing-challenge/design/Design.tsx';
 import { example, weights } from '../app/beijing-challenge/simulation/Simulation.tsx';
 
@@ -105,4 +106,27 @@ test('illustration data describe closed flux surfaces and two X-points', () => {
   assert.ok(main.separatrix.length >= 2 && main.separatrix.every(path => path.startsWith('M')));
   assert.deepEqual(minis.map(({ id }) => id), ['G1', 'G2', 'G3', 'G4']);
   for (const { rings } of minis) for (const path of rings) assert.match(path, /^M[-\d. L]+Z$/);
+});
+
+test('Problem 1 opens with pictures of eight fusion concepts, each a tracked public file', () => {
+  assert.equal(pictures, '/images/beijing-challenge/');
+  assert.deepEqual(devices.map(({ slug }) => slug), ['spherical-torus', 'tokamak', 'stellarator', 'frc', 'mirror', 'dipole', 'z-pinch', 'laser']);
+  // Extended WebP header: canvas width and height minus one, three bytes each.
+  const size = (file: Buffer) => file.toString('latin1', 12, 16) === 'VP8X' ? [1 + file.readUIntLE(24, 3), 1 + file.readUIntLE(27, 3)] : null;
+  for (const { slug, picture, thumb, width, height, name, tab, note, alt } of devices) {
+    assert.match(picture, /^(devices\/)?[a-z0-9-]+\.webp$/, slug);
+    assert.equal(thumb, 'devices/' + slug + '-thumb.webp');
+    const file = readFileSync('public' + pictures + picture);
+    assert.ok(file.length > 20000, picture);
+    assert.deepEqual(size(file) ?? [width, height], [width, height], picture);
+    assert.deepEqual(size(readFileSync('public' + pictures + thumb)), [176, 160], thumb);
+    for (const [zh, en] of [name, tab, note, alt]) {
+      assert.ok(zh.length > 0, slug);
+      assert.match(en, /^[\x20-\x7e\u2019]+$/, slug + ': ' + en);
+    }
+    // Only the first picture shows a real machine; the drawn ones say that they are schematic.
+    if (slug === 'spherical-torus') continue;
+    assert.match(alt[0], /示意图/, slug);
+    assert.match(alt[1], /^Schematic /, slug);
+  }
 });
