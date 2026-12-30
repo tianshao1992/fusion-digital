@@ -30,7 +30,8 @@
 
 .bjVisual { align-self: start; }
 .bjVisual img { width: 100%; height: auto; border-radius: 4px; }
-#t3 .bjVisual img { aspect-ratio: 1.85; object-fit: cover; }
+.bjArt { display: block; width: 100%; height: auto; border-radius: 4px; }
+.bjArt text { font-family: inherit; }
 .bjChallenge .bjVisual figcaption { line-height: 1.6; }
 .bjVisual h4, .bjBar { margin: 30px 0 0; padding: 16px 0 8px; font-weight: 650; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--sage); }
 .bjVisual h4 small, .bjBar small { font: 600 13px var(--mono); color: var(--accent); }
@@ -113,6 +114,15 @@
 .bjRefs { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 22px; color: var(--accent); font-size: clamp(15px,1.05vw,17px); font-weight: 600; }
 .bjRefs a { border-bottom: 1px solid; padding-block: 4px; }
 .bjRefs a:hover { color: var(--sage); }
+.bjChallenge .bjDownloads { list-style: none; padding: 0; margin: 22px 0 0; border-top: 2px solid var(--sage); }
+.bjDownloads a { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 2px 18px; align-items: center; padding: 14px 6px; border-bottom: var(--rule); }
+.bjDownloads b { font-size: clamp(16px,1.2vw,19px); font-weight: 650; }
+.bjDownloads small { grid-column: 1; color: var(--muted); font-size: clamp(14px,1vw,16px); line-height: 1.6; }
+.bjDownloads span { grid-column: 2; grid-row: 1 / 3; display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font: 600 13px var(--mono); }
+.bjDownloads i { font-style: normal; font-size: 18px; }
+.bjDownloads a:hover { background: var(--color-surface-muted); color: var(--accent); }
+.sh26 .bjDownloadBlock .bjDownloadNote { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.6; max-width: none; }
+.bjGuide #templates h3 { margin-top: 12px; }
 .bjMore { border-block: var(--rule); margin-top: 26px; }
 .bjMore summary { cursor: pointer; padding-block: 15px; font-weight: 650; color: var(--sage); }
 .bjMore summary:hover { color: var(--accent); }

@@ -3,7 +3,9 @@
 import Link from 'next/link';
 import { useEnglish } from '../../challenges/ai4s-2026/Shared';
 import { base as shanghai, stable, teams, total } from '../../challenges/ai4s-2026/competition';
-import { Next, Table } from '../Guide';
+import { ProblemArt } from '../Art';
+import { folder, templates } from '../downloads';
+import { Downloads, Next, Table } from '../Guide';
 import { inquiry, label, ordinals, root, topics } from '../proposal';
 import './notice.css';
 
@@ -140,8 +142,8 @@ export default function Notice() {
         <p>{t('各题独立报名、独立评奖。每道赛题都有一页详细设计，写明任务、提交材料和评分办法。', 'Each problem has its own registration and awards, and its own guide to the task, deliverables and scoring.')}</p>
       </div>
       <div className="ntCards">
-        {topics.map(({ id, path, name, title, image: [file, width, height], alt }, i) => <article key={id} className="ntCard">
-          <img src={'/images/beijing-challenge/' + file + '.webp'} width={width} height={height} loading="lazy" alt={alt[lang]} />
+        {topics.map(({ id, path, name, title }, i) => <article key={id} className="ntCard">
+          <ProblemArt index={i} en={en} tag={ordinals[i][lang] + ' / ' + label(i, lang)} />
           <div>
             <small>{ordinals[i][lang]}　/　{label(i, lang)}</small>
             <h3>{name[lang]}</h3>
@@ -195,11 +197,12 @@ export default function Notice() {
         <div>
           <p className="shKicker">{t('五', '05')}　/　{t('报名方式', 'HOW TO ENTER')}</p>
           <h2>{t('报名拟于 3 月 1 日开放', 'Entry is planned to open on 1 March')}</h2>
-          <p>{t('报名通道和截止时间随正式通知公布。参赛团队须按要求填写赛事报名表；依托单位参赛的，一并提交加盖单位公章的授权书。现在可以先选题、组队，读一读三道赛题的详细设计。',
-            'The registration channel and deadline will come with the official notice. Teams fill in the entry form, and those entering for an institution add its stamped authorization. For now, pick a problem, form a team and read the three guides.')}</p>
+          <p>{t('报名通道和截止时间随正式通知公布。参赛团队须按要求填写赛事报名表；依托单位参赛的，一并提交加盖单位公章的授权书。现在可以先选题、组队，下载报名表模板，读一读三道赛题的详细设计。',
+            'The registration channel and deadline will come with the official notice. Teams fill in the entry form, and those entering for an institution add its stamped authorization. For now, pick a problem, form a team, download the entry form template and read the three guides.')}</p>
           <div className="shActions">
-            <a className="shButton" href={mail}>{t('邮件咨询', 'Email us')} <span aria-hidden>↗</span></a>
-            <a href="#problems">{t('先看赛题', 'Read the problems')}</a>
+            <a className="shButton" href={folder + templates[0].file} download={templates[0].save}>{t('下载报名表模板', 'Download the entry form')} <span aria-hidden>↓</span></a>
+            <a href={mail}>{t('邮件咨询', 'Email us')} <span aria-hidden>↗</span></a>
+            <a href="#templates">{t('全部模板', 'All templates')}</a>
           </div>
         </div>
         <ol className="bjSteps">
@@ -222,6 +225,10 @@ export default function Notice() {
         ]} />
       <div>
         <p>{t('材料命名、格式与版本要求详见各赛题的详细设计和模板文件。', 'Naming, format and version requirements are given in each problem guide and its templates.')}</p>
+      </div>
+      <div id="templates">
+        <h3>{t('配套模板下载', 'Templates to download')}</h3>
+        <Downloads en={en} />
       </div>
     </section>
 

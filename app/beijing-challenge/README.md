@@ -13,6 +13,16 @@ Planning pages of the Beijing AI and Fusion Challenge 2027 (discussion draft).
   (2026-12-30); the paths stay as first published.
 - `/beijing-challenge/notice` (`notice/Notice.tsx`, `notice/notice.css`) is the call
   for entries, a web version of the draft notice in its seven sections.
+- `Art.tsx` draws one illustration per problem (used by the overview and notice
+  cards): eight simplified fusion concepts, an equilibrium with its convergence, and
+  three traces through a pulse. `art-data.ts` holds flux surfaces of exact analytic
+  equilibria (Solov'ev profiles, Cerfon and Freidberg 2010), generated outside the
+  repository; they illustrate, they do not model a machine.
+- `downloads.ts` lists the templates in `public/downloads/beijing-challenge/`
+  (five Word files, one LaTeX file, two YAML files). The Problem 1 report and the
+  entry form follow the partner's draft attachments; the other templates and the
+  YAML formats are ENN drafts. All say they are drafts. After changing one, stage it
+  and run `node scripts/assets/runtime-assets.mjs refresh-lock`.
 - `layout.tsx` adds the site chrome and the chapter navigation from `Guide.tsx`.
   `proposal.ts` holds the chapters, the three problem cards and the schedule.
   `Formula.tsx` builds the MathML.

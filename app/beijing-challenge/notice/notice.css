@@ -14,7 +14,7 @@
 
 .ntCards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,2vw,36px); margin-top: 30px; }
 .ntCard { display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); border: var(--rule); border-radius: 5px; }
-.bjGuide .ntCard img { aspect-ratio: 16/9; object-fit: cover; border-radius: 0; }
+.ntCard .bjArt { border-radius: 0; }
 .ntCard > div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(16px,1.7vw,30px); }
 .ntCard small { color: var(--accent); font: 600 13px/1.5 var(--mono); letter-spacing: .06em; }
 .sh26 .ntCard h3 { margin: 0; font-size: clamp(22px,1.9vw,32px); }
@@ -55,14 +55,10 @@
   .ntTimeline li { padding-bottom: 22px; }
   .ntTimeline li:nth-child(n+3) { border-top: 2px solid var(--sage); }
   .ntCards { grid-template-columns: 1fr; }
-  .ntCard { flex-direction: row; }
-  .bjGuide .ntCard img { width: 38%; aspect-ratio: auto; }
   .ntSign { text-align: left; }
 }
 @media (max-width: 680px) {
   .sh26 .ntTiles, .sh26 .ntTimeline { grid-template-columns: 1fr; }
   .ntTiles > div + div { padding-left: 0; border-left: 0; }
   .ntTimeline li:nth-child(n+2) { border-top: 2px solid var(--sage); }
-  .ntCard { flex-direction: column; }
-  .bjGuide .ntCard img { width: 100%; aspect-ratio: 16/9; }
 }

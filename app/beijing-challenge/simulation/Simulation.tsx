@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEnglish } from '../../challenges/ai4s-2026/Shared';
 import { base as shanghai, total } from '../../challenges/ai4s-2026/competition';
 import { fence, Formula, frac, row, sqrt, sub, subsup, sum, sup, v } from '../Formula';
-import { Next, Status, Table, Weights } from '../Guide';
+import { Downloads, Next, Status, Table, Weights } from '../Guide';
 
 export const weights = [['计算精度', 'Accuracy', 30], ['计算速度', 'Speed', 40], ['泛化能力', 'Generalization', 30]] as const;
 
@@ -249,6 +249,7 @@ export default function Simulation() {
           'Teams upload an executable, source code, any model weights, a dependency list and run notes, and declare training data sources and precomputed content. Each team may submit three times in the preliminary round and keeps its best score. Failures caused by the platform do not count.')}</p>
         <p>{t('数据集按装置、放电编号或模拟参数序列划分。平台不反馈隐藏测试的逐例结果。禁止读取隐藏答案、调用未申报的外部服务或规避提交次数限制。入围程序由独立评审人员复核，初步结果公示后 3 个工作日内受理申诉。',
           'Data are split by machine, shot number or simulation parameter sequence. The platform gives no per-case feedback on hidden tests. Reading hidden answers, calling undeclared external services and evading the submission limit are prohibited. Independent reviewers check finalist programs, and appeals are accepted for three working days after preliminary results are posted.')}</p>
+        <Downloads en={en} problem={1} />
       </div>
       <div>
         <h3>{t('分项计时报告', 'Timing breakdown')}</h3>

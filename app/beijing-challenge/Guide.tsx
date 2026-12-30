@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useEnglish } from '../challenges/ai4s-2026/Shared';
+import { folder, templates } from './downloads';
 import { chapters, root } from './proposal';
 
 export function ChapterNav() {
@@ -57,4 +58,23 @@ export function Status({ en, children }: { en: boolean; children?: ReactNode }) 
   return <p className="bjDraft">{children ?? (en
     ? 'Discussion draft, December 2026. The official problem guide prevails. Registration is not open.'
     : '讨论稿，2026 年 12 月。任务、接口和评分以正式发布的赛题指南为准，暂未开放报名。')}</p>;
+}
+
+// Template downloads for one problem (0 to 2), the entry form (-1) or, with no `problem`, all of them.
+export function Downloads({ en, problem }: { en: boolean; problem?: -1 | 0 | 1 | 2 }) {
+  const items = problem === undefined ? templates : templates.filter(item => item.problem === problem);
+  return <div className="bjDownloadBlock">
+    <ul className="bjDownloads">
+      {items.map(({ file, save, format, name, note }) => <li key={file}>
+        <a href={folder + file} download={save}>
+          <b>{name[en ? 1 : 0]}</b>
+          <small>{note[en ? 1 : 0]}</small>
+          <span>{format} <i aria-hidden>↓</i></span>
+        </a>
+      </li>)}
+    </ul>
+    <p className="bjDownloadNote">{en
+      ? 'Templates are drafts, written in Chinese. Final versions come with the problem briefs.'
+      : '模板为讨论稿，正式版本随题面发布。'}</p>
+  </div>;
 }

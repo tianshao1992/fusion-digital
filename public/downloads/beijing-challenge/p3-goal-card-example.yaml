@@ -1,0 +1,30 @@
+# 实验目标卡（示例）
+# 2027 北京 AI 与聚变挑战赛 · 赛题三 实验运行 · 讨论稿 2026-12
+# 字段名和数值只用来说明格式，不代表正式赛题的取值；正式字段以赛题三指南为准。
+# 密度和储能用相对值表示。
+goal_card:
+  id: example-01
+  title: 平顶段密度台阶与辅助加热
+  shape:
+    type: diverted              # limiter | diverted | xpt
+    hold_from_ms: 300           # 自该时刻起保持目标位形
+  plasma_current:
+    flat_top_kA: 500            # 在 400–600 kA 范围内指定
+    min_flat_top_ms: 300        # 平顶不短于该时长
+  density:
+    unit: relative              # 相对于参考密度
+    steps:
+      - {at_ms: 300, target: 1.0}
+      - {at_ms: 420, target: 1.4, hold_ms: 100}
+    max_fraction_of_limit: 0.8  # 全程低于密度极限的该比例
+  heating:
+    window_ms: [400, 550]       # 允许投入辅助加热的时间窗
+    stored_energy_target: 1.5   # 相对于欧姆阶段的储能
+  termination:
+    withdraw_order: [heating, density, current]   # 加热和密度先于电流退出
+    controlled_ramp_down: true
+  tolerances:                   # 判定目标是否达成的容差
+    plasma_current_kA: 10
+    boundary_cm: 2
+    density_fraction: 0.10
+    stored_energy_fraction: 0.10

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEnglish } from '../../challenges/ai4s-2026/Shared';
-import { Next, Status, Table } from '../Guide';
+import { Downloads, Next, Status, Table } from '../Guide';
 
 const library = 'https://fusion30.com/FusionNexus/wiki/category/device';
 
@@ -123,6 +123,7 @@ export default function Design() {
           'The template comes in Word and LaTeX. An abstract of up to 300 Chinese characters covers the configuration, core parameters, main conclusions, expected performance and open issues.')}</p>
         <p>{t('主要参数表至少包括大半径、小半径、纵横比、环向磁场、等离子体电流、拉长比、三角形变、体积平均 β、能量约束时间、聚变增益和中子壁负载。惯性约束等其他路线可以换成靶丸尺寸、压缩比、驱动能量等对应参数。',
           'The parameter table lists at least major and minor radius, aspect ratio, toroidal field, plasma current, elongation, triangularity, volume-averaged β, energy confinement time, fusion gain and neutron wall load. Other concepts, such as inertial confinement, substitute target size, compression ratio, driver energy and the like.')}</p>
+        <Downloads en={en} problem={0} />
       </div>
       <ol className="bjSteps">
         {chapters.map(([zh, label, body, english]) => <li key={zh}><b>{en ? label : zh}</b>{en ? english : body}</li>)}

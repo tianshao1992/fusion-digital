@@ -27,8 +27,6 @@ type Topic = {
   name: Bilingual;
   title: Bilingual;
   question: Bilingual;
-  image: [file: string, width: number, height: number];
-  alt: Bilingual;
   caption: Bilingual;
   steps: [Bilingual, Bilingual, Bilingual];
   submission: Bilingual;
@@ -46,9 +44,7 @@ export const topics: Topic[] = [
     name: ['设计聚变装置', 'Design a fusion device'],
     title: ['聚变装置物理设计与三维建模', 'Physics design and 3D modelling of a fusion device'],
     question: ['评委改掉一项约束，你的方案还成立吗？', 'If the judges change one constraint, does your design still hold?'],
-    image: ['loadchain', 1400, 700],
-    alt: ['从物理工况、载荷和工程模型到设计裕度的校核流程', 'From physical scenarios and loads to engineering calculations and design margins'],
-    caption: ['示意：把物理计算给出的载荷传给工程模型，再根据应力与温度裕度修改设计。', 'Illustration: pass loads to engineering models and revise the design against stress and temperature margins.'],
+    caption: ['示意：八种聚变装置的简化图。赛题不限位形，也可以提出全新的方案。', 'Schematic: eight fusion concepts in simplified form. Any concept may enter, including a new one.'],
     steps: [
       ['初赛：说明位形选择的依据，列出主要参数，至少比较两组设计点，提交三维模型和设计方案书。', 'Preliminary: justify the configuration, tabulate the main parameters, compare at least two design points, and submit a 3D model with a design report.'],
       ['复赛：深化方案，并发布 30 秒至 3 分钟的装置介绍视频。现场抽取一项约束变化，说明哪些结果随之改变、哪些条件不再满足。', 'Semifinal: refine the design and publish a 30-second to 3-minute video. One constraint is drawn live: show which results change and which requirements no longer hold.'],
@@ -66,9 +62,7 @@ export const topics: Topic[] = [
     name: ['算快算准一帧平衡', 'Solve an equilibrium fast'],
     title: ['AI 辅助托卡马克自由边界平衡求解与放电模拟加速', 'AI-assisted free-boundary equilibrium solving and faster discharge simulation'],
     question: ['换一台没见过的装置，还能又快又准吗？', 'Still fast and accurate on a machine it has never seen?'],
-    image: ['eq', 801, 275],
-    alt: ['200 至 650 ms 的八帧等离子体平衡截面', 'Eight equilibrium cross sections from 200 to 650 ms'],
-    caption: ['橙线是等离子体边界，蓝线是装置内壁。每一帧都是一次自由边界平衡求解。', 'The orange plasma boundary sits inside the blue wall. Each frame is one free-boundary equilibrium solve.'],
+    caption: ['示意：计算网格上的一帧自由边界平衡，橙线是分离面，叉号是 X 点。右侧是残差下降的过程和四种不同形状的位形。', 'Schematic: one free-boundary equilibrium on the grid. The orange line is the separatrix and the crosses mark X-points. On the right, residuals falling and four equilibria of other shapes.'],
     steps: [
       ['初赛：给定装置几何、极向场线圈电流和等离子体剖面，求解静态自由边界 Grad–Shafranov 方程，输出磁通和环向电流密度分布。', 'Preliminary: solve the static free-boundary Grad–Shafranov equation for a given machine, coil currents and plasma profiles. Return the flux and the toroidal current density.'],
       ['复赛（拟）：给定初始平衡和线圈电压波形，耦合线圈与真空室的电路方程，推进平衡演化，检验长时间滚动预测是否漂移。', 'Semifinal (proposed): advance the equilibrium from an initial state and coil voltage waveforms, coupled to the coil and vessel circuits. Test long rollouts for drift.'],
@@ -86,9 +80,7 @@ export const topics: Topic[] = [
     name: ['运行一次完整实验', 'Run a full experiment'],
     title: ['聚变等离子体闭环控制', 'Closed-loop control of a fusion plasma'],
     question: ['电磁、密度和加热一起控，算法还能稳住整次放电吗？', 'With field, density and heating in one loop, can a controller still hold the whole pulse?'],
-    image: ['cam', 860, 860],
-    alt: ['玄龙装置内相机拍摄的等离子体辉光', 'In-vessel camera view of a glowing plasma'],
-    caption: ['玄龙-50U 相机画面。控制目标包括等离子体电流、位置和形状，以及密度和储能。', 'EXL-50U camera view. Targets include plasma current, position and shape, plus density and stored energy.'],
+    caption: ['示意：一次放电中的电流、密度和储能。虚线是目标，实线是控制结果，橙色色块是加热功率。', 'Schematic: current, density and stored energy through one pulse. Dashed lines are targets, solid lines the controlled result, and the orange block is heating power.'],
     steps: [
       ['平顶跟踪：从已建立的稳定平顶接管，用 12 路线圈电压跟踪电流、位置和形状，拟议平顶电流为 400–600 kA。', 'Flat-top: take over an established plateau and track current, position and shape with 12 coil voltages. The proposed plateau is 400–600 kA.'],
       ['爬升与成形：提前到电流爬升段接管，并闭合密度回路。充气量要让密度跟着电流上升，又不越过密度极限。', 'Ramp-up and shaping: start during the current ramp and close the density loop. Fuelling must raise density with the current without crossing the density limit.'],

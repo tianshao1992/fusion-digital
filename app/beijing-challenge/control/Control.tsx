@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEnglish } from '../../challenges/ai4s-2026/Shared';
 import { base as shanghai, codeFile, repositoryUrl, total } from '../../challenges/ai4s-2026/competition';
 import { Formula, frac, row, sub, subsup, sup, v } from '../Formula';
-import { Next, Status, Table } from '../Guide';
+import { Downloads, Next, Status, Table } from '../Guide';
 
 // One colour per control loop, shared by both figures.
 const LOOPS = { magnetic: '#f6f0e2', density: '#87e8cb', heating: '#ffad84' } as const;
@@ -399,6 +399,7 @@ export default function Control() {
         <h2>{t('交什么，怎么复核？', 'What to submit, and how it is checked')}</h2>
         <p>{t('可以用强化学习、模型预测控制，也可以把传统反馈和 AI 结合起来；三个回路可以各用一个控制器，也可以合成一个。入围控制器由独立评审人员在封存工况下复现，成绩公示期内受理申诉。',
           'Reinforcement learning, model predictive control and hybrids of conventional feedback with AI are all acceptable, with one controller per loop or a single controller for all three. Independent reviewers reproduce finalist controllers on sealed scenarios, and appeals are accepted during the results notice period.')}</p>
+        <Downloads en={en} problem={2} />
       </div>
       <dl className="bjList">{list(deliverables)}</dl>
     </section>

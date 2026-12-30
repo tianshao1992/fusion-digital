@@ -8,9 +8,9 @@
       "public/models/iter-high-detail-v1/",
       "public/models/exl50u-general-assembly-v1/*.glb"
     ],
-    "fileCount": 944,
-    "totalBytes": 437378257,
-    "treeSha256": "cdf4d220b73d83383a9af75c5fd3b64eb65958c359e934e81153826008aa30de",
+    "fileCount": 952,
+    "totalBytes": 437600934,
+    "treeSha256": "c88d28bd6c10d00ce4283b88b46dee32bdb5838c027236a81581c7ea03ba84a5",
     "files": [
       {
         "path": "public/FusionDigital-technical-roadmap-2026-08-15.docx",
@@ -3571,6 +3571,46 @@
         "path": "public/data/tokamak-engineering-tool-catalog.json",
         "bytes": 26947,
         "sha256": "b164d69896bb18935abf262e4e9f1a2d608386f220ffa37fc1d641aa49ea4a30"
+      },
+      {
+        "path": "public/downloads/beijing-challenge/entry-form-and-authorization.docx",
+        "bytes": 42134,
+        "sha256": "57d6ff3ce53196d5dff48b7599cc1f833fff4b17b8d62be115a435f6c54ec5d1"
+      },
+      {
+        "path": "public/downloads/beijing-challenge/p1-design-report-template.docx",
+        "bytes": 43722,
+        "sha256": "fecd1e01cc2b6aef1d3ab67f0aa808c5c369ee89026b36be1c6665f694c46ec5"
+      },
+      {
+        "path": "public/downloads/beijing-challenge/p1-design-report-template.tex",
+        "bytes": 8964,
+        "sha256": "d969dcd5e35e49a3fae7d272de3cf6ca1af9a6a415068b4427fc4780222da875"
+      },
+      {
+        "path": "public/downloads/beijing-challenge/p2-submission-notes-template.docx",
+        "bytes": 41763,
+        "sha256": "3574786d981af2ccfa786a71a5f82fbedde5f1326dd4ac9cf3e1e5e2545ea7f1"
+      },
+      {
+        "path": "public/downloads/beijing-challenge/p3-goal-card-example.yaml",
+        "bytes": 1306,
+        "sha256": "eabd47a647917516a5f4069ca25a62c5edf880fcccb5b52607963a5bf33fb97f"
+      },
+      {
+        "path": "public/downloads/beijing-challenge/p3-integration-fault-report-template.docx",
+        "bytes": 40672,
+        "sha256": "d9d40497492bf853d77b5bb579eb6cc2c4074ac62ac1e3bcf35cf7b05279400e"
+      },
+      {
+        "path": "public/downloads/beijing-challenge/p3-pulse-plan-template.yaml",
+        "bytes": 2290,
+        "sha256": "faa9fb91aaf52a85cdc7eee970ac2983b9cff996cd84bc1cbc83242daa799516"
+      },
+      {
+        "path": "public/downloads/beijing-challenge/p3-technical-report-template.docx",
+        "bytes": 41826,
+        "sha256": "ac06193354a2e097587d73c80d95e355818d45b24356a4801f7f9f6efb45ee7c"
       },
       {
         "path": "public/favicon.svg",

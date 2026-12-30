@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { main, minis } from '../app/beijing-challenge/art-data.ts';
+import { folder, templates } from '../app/beijing-challenge/downloads.ts';
 import { chapters, inquiry, label, ordinals, root, schedule, topics } from '../app/beijing-challenge/proposal.ts';
 import { points, sample, sampleTotal, tracking } from '../app/beijing-challenge/control/Control.tsx';
 import { details } from '../app/beijing-challenge/design/Design.tsx';
@@ -76,4 +78,31 @@ test('the call for entries stays a pre-announcement: site contact only, no host 
   for (const mark of ['预通知', '以正式通知为准', '报名尚未开放']) assert.ok(notice.includes(mark), mark);
   // The host authority is named only once it has issued the official notice.
   assert.doesNotMatch(notice, /产业局|经济开发区|经开区/);
+});
+
+test('every template offered for download is a tracked public file and stays a draft', () => {
+  assert.equal(folder, '/downloads/beijing-challenge/');
+  assert.equal(new Set(templates.map(({ file }) => file)).size, templates.length);
+  for (const { file, save } of templates) {
+    assert.match(file, /^[a-z0-9-]+\.(docx|tex|yaml)$/);
+    assert.equal(save.slice(save.lastIndexOf('.')), file.slice(file.lastIndexOf('.')), save);
+    assert.ok(readFileSync('public' + folder + file).length > 500, file);
+  }
+  for (const problem of [-1, 0, 1, 2]) assert.ok(templates.some(item => item.problem === problem), 'templates for ' + problem);
+  for (const { file } of templates.filter(item => item.format !== 'Word')) {
+    const text = readFileSync('public' + folder + file, 'utf8');
+    assert.match(text, /讨论稿/, file);
+    // The host authority is named only once it has issued the official notice.
+    assert.doesNotMatch(text, /产业局|经济开发区|经开区/, file);
+  }
+});
+
+test('illustration data describe closed flux surfaces and two X-points', () => {
+  assert.equal(main.xPoints.length, 2);
+  assert.equal(main.xPoints[0][0], main.xPoints[1][0]);
+  assert.ok(Math.abs(main.xPoints[0][1] + main.xPoints[1][1] - main.box[1]) < 0.11, 'X-points mirror about the midplane');
+  for (const path of [main.boundary, ...main.surfaces]) assert.match(path, /^M[-\d. L]+Z$/);
+  assert.ok(main.separatrix.length >= 2 && main.separatrix.every(path => path.startsWith('M')));
+  assert.deepEqual(minis.map(({ id }) => id), ['G1', 'G2', 'G3', 'G4']);
+  for (const { rings } of minis) for (const path of rings) assert.match(path, /^M[-\d. L]+Z$/);
 });

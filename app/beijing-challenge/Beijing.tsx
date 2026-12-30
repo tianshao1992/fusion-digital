@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEnglish } from '../challenges/ai4s-2026/Shared';
 import { base, onTarget, prototypeReplay, replay, stable, teams, total } from '../challenges/ai4s-2026/competition';
+import { ProblemArt } from './Art';
 import { Table, Weights } from './Guide';
 import { label, ordinals, root, schedule, topics } from './proposal';
 
@@ -19,7 +20,7 @@ function Challenges({ lang }: { lang: 0 | 1 }) {
         <span>{ordinals[i][lang]}</span>{label(i, lang)}<span aria-hidden>↓</span>
       </a>)}
     </nav>
-    {topics.map(({ id, path, image: [file, width, height], alt, caption, kind, name, title, question, steps, submission, review, basis, criteria }, i) =>
+    {topics.map(({ id, path, caption, kind, name, title, question, steps, submission, review, basis, criteria }, i) =>
       <article key={id} className="bjTrack" id={id}>
         <div>
           <p className="shKicker">{ordinals[i][lang]}　/　{label(i, lang)}</p>
@@ -37,7 +38,7 @@ function Challenges({ lang }: { lang: 0 | 1 }) {
         </div>
         <div className="bjVisual">
           <figure>
-            <img src={'/images/beijing-challenge/'+file+'.webp'} width={width} height={height} loading="lazy" alt={alt[lang]}/>
+            <ProblemArt index={i} en={en} tag={ordinals[i][lang] + ' / ' + label(i, lang)} />
             <figcaption>{caption[lang]}</figcaption>
           </figure>
           <h4>{en ? 'Proposed scoring weights' : '建议评分权重'} <small>{basis[lang]}</small></h4>
