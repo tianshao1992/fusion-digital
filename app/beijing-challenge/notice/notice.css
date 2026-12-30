@@ -1,0 +1,68 @@
+/* /beijing-challenge/notice: the call for entries (pre-announcement). */
+.sh26 .ntHero .shLead > .ntName { color: #f3a47f; font-weight: 650; font-size: clamp(15px,1.3vw,21px); line-height: 1.5; margin-top: 0; max-width: none; }
+.ntHero h1 { margin-block: .3em .25em; }
+.sh26 .ntFacts dd { font-size: clamp(30px,3.3vw,60px); }
+.ntFacts > div:nth-child(3) dd { color: var(--accent); }
+.sh26 .shStats.ntFacts > div:last-child dd { color: inherit; }
+
+.sh26 .ntTiles { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 28px; border-top: 2px solid var(--sage); }
+.ntTiles > div { padding: 22px 2.2vw 24px 0; border-bottom: var(--rule); }
+.ntTiles > div + div { padding-left: 2.2vw; border-left: var(--rule); }
+.ntTiles dt { color: var(--accent); font: 600 12px/1.5 var(--mono); letter-spacing: .1em; }
+.ntTiles dd { margin: 10px 0 0; color: var(--muted); font-size: clamp(15px,1.1vw,18px); line-height: 1.75; }
+.ntTiles dd b { display: block; margin-bottom: 8px; color: var(--ink); font-size: clamp(19px,1.55vw,26px); font-weight: 650; line-height: 1.3; }
+
+.ntCards { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,2vw,36px); margin-top: 30px; }
+.ntCard { display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); border: var(--rule); border-radius: 5px; }
+.bjGuide .ntCard img { aspect-ratio: 16/9; object-fit: cover; border-radius: 0; }
+.ntCard > div { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(16px,1.7vw,30px); }
+.ntCard small { color: var(--accent); font: 600 13px/1.5 var(--mono); letter-spacing: .06em; }
+.sh26 .ntCard h3 { margin: 0; font-size: clamp(22px,1.9vw,32px); }
+.ntCard p { color: var(--muted); font-size: clamp(15px,1.06vw,18px); line-height: 1.75; }
+.ntCard .ntOfficial { color: var(--sage); font-size: clamp(14px,1vw,16px); font-weight: 600; line-height: 1.5; }
+.ntCard .ntJudge { padding-top: 10px; border-top: var(--rule); align-self: stretch; color: var(--ink); font-size: clamp(14px,1vw,16px); font-weight: 600; }
+.ntCard .bjLink { margin-top: auto; }
+
+.sh26 .ntTimeline { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 34px; padding: 0; list-style: none; border-top: 2px solid var(--sage); }
+.ntTimeline li { position: relative; padding: 26px 2.2vw 4px 0; }
+.ntTimeline li::before { content: ''; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--color-accent); }
+.ntTimeline time { display: block; color: var(--accent); font: 500 clamp(21px,2.1vw,36px)/1.25 var(--mono); letter-spacing: -.04em; }
+.ntTimeline b { display: block; margin: 12px 0 6px; font-size: clamp(18px,1.4vw,24px); font-weight: 650; }
+.ntTimeline p { color: var(--muted); font-size: clamp(15px,1.05vw,18px); line-height: 1.75; }
+
+.ntRecord { align-items: center; }
+.ntRecord img { aspect-ratio: 16/10; object-fit: cover; object-position: 50% 30%; }
+
+.ntBand { color: #faf3e8; background: radial-gradient(ellipse at 22% 46%, #32473e 0%, transparent 48%), #101a17; }
+.ntBand > .shInner { align-items: start; padding-block: clamp(46px,5.4vw,92px); }
+.ntBand .shKicker, .ntBand .bjSteps li::before { color: #f3a47f; }
+.sh26 .ntBand .shInner > div > p:not(.shKicker) { color: #c8d3cc; font-size: clamp(16px,1.2vw,20px); line-height: 1.85; max-width: 34em; }
+.ntBand .shActions a:hover { color: #ffc7ab; }
+.ntBand .shButton:hover { background: #ffd1b5; color: #221a15; }
+.bjChallenge .ntBand .bjSteps { border-top-color: #6f8f80; }
+.ntBand .bjSteps li { border-bottom-color: #3c5248; color: #c8d3cc; }
+.ntBand .bjSteps b { color: #faf3e8; }
+
+.ntSign { align-self: end; padding: 26px 0 0; border-top: 2px solid var(--sage); text-align: right; }
+.sh26 .ntSign p { margin: 0; font-size: clamp(18px,1.45vw,24px); font-weight: 650; line-height: 1.7; max-width: none; color: var(--ink); }
+.sh26 .ntSign p:last-of-type { margin-top: 12px; color: var(--accent); font: 600 clamp(14px,1.05vw,17px)/1.6 var(--mono); }
+.ntSign small { display: block; margin-top: 8px; color: var(--muted); font-size: 14px; }
+#contact .shActions .shButton { font-family: var(--mono); letter-spacing: -.01em; }
+
+@media (max-width: 900px) {
+  .sh26 .ntTiles, .sh26 .ntTimeline { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ntTiles > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .ntTimeline li { padding-bottom: 22px; }
+  .ntTimeline li:nth-child(n+3) { border-top: 2px solid var(--sage); }
+  .ntCards { grid-template-columns: 1fr; }
+  .ntCard { flex-direction: row; }
+  .bjGuide .ntCard img { width: 38%; aspect-ratio: auto; }
+  .ntSign { text-align: left; }
+}
+@media (max-width: 680px) {
+  .sh26 .ntTiles, .sh26 .ntTimeline { grid-template-columns: 1fr; }
+  .ntTiles > div + div { padding-left: 0; border-left: 0; }
+  .ntTimeline li:nth-child(n+2) { border-top: 2px solid var(--sage); }
+  .ntCard { flex-direction: column; }
+  .bjGuide .ntCard img { width: 100%; aspect-ratio: 16/9; }
+}

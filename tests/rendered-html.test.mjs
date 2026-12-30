@@ -42,6 +42,7 @@ test('English presentation surfaces contain no source-language Han text', async 
     '/', '/digital-prototype', '/explore', '/vision', '/control/exl50u', '/physics', '/engineering', '/control', '/diagnostics', '/data-foundation', '/fusion-data', '/simulations', '/ai', '/facilities',
     '/platform', '/search', '/knowledge-graph', '/roadmap', '/account', '/research-review',
     '/challenges/ai4s-2026', '/challenges/ai4s-2026/algorithm', '/challenges/ai4s-2026/experiment', '/challenges/ai4s-2026/data',
+    '/beijing-challenge', '/beijing-challenge/design', '/beijing-challenge/simulation', '/beijing-challenge/control', '/beijing-challenge/notice',
   ];
   for (const pathname of routes) {
     const response = await render(pathname, { cookie: 'fusiondigital_locale=en' });
@@ -450,6 +451,39 @@ test('Beijing proposal preserves deep links and separates the Shanghai shot resu
   for (const label of ['建议评分权重', '硬件在环', '暂未开放报名']) assert.ok(html.includes(label), label);
   const summary = html.match(/<dl class="bjResults">([\s\S]*?)<\/dl>/)?.[1] ?? '';
   assert.deepEqual(Array.from(summary.matchAll(/<dd>(\d+)<\/dd>/g), match => match[1]), ['8', '23', '18', '16']);
+});
+
+test('Beijing has one guide per problem, each a labelled draft with its own heading', async () => {
+  const base = '/beijing-challenge';
+  const guides = {
+    '': ['拟定名称', '牵头出题', '1 月 29 日前', '6 月 1 日至 15 日', '装置设计', '计算模拟', '实验运行'],
+    '/design': ['三维设计图', '现场改题', '查看初赛的 14 个评分子项', 'https://fusion30.com/FusionNexus/wiki/category/device'],
+    '/simulation': ['Grad–Shafranov', '129 × 129', 'G4', '74.95', '先算后放'],
+    '/control': ['入围不等于获准上机', '硬件在环', 'C4', '68.2', '±1,500 V', '/challenges/ai4s-2026/experiment#communication', '密度', '加热', '智能体', '联调'],
+    '/notice': ['聚智逐日', '以正式通知为准', '3 月 1 日', 'mailto:', '联合主办', 'id="register"', 'id="contact"'],
+  };
+  const tables = { '/design': 2, '/simulation': 2, '/control': 2, '/notice': 1 };
+  const equations = { '/simulation': 4, '/control': 4 };
+  for (const [suffix, marks] of Object.entries(guides)) {
+    const html = await htmlFor(base + suffix);
+    const nav = html.match(/<nav class="shNav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+    assert.deepEqual(Array.from(nav.matchAll(/href="([^"]+)"/g), match => match[1]), Object.keys(guides).map(path => base + path), suffix);
+    const current = nav.match(/<a\b[^>]*aria-current="page"[^>]*>/)?.[0] ?? '';
+    assert.ok(current.includes('href="' + base + suffix + '"'), suffix + ' marks the current chapter');
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, suffix);
+    const status = suffix === '/notice' ? ['预通知', '报名尚未开放'] : ['讨论稿', '暂未开放报名'];
+    for (const mark of status) assert.ok(html.includes(mark), suffix + ' must stay labelled: ' + mark);
+    for (const mark of marks) assert.ok(html.includes(mark), suffix + ' ' + mark);
+    assert.ok((html.match(/<table class="bjTable"/g) || []).length >= (tables[suffix] ?? 0), suffix);
+    assert.ok((html.match(/<math\b/g) || []).length >= (equations[suffix] ?? 0), suffix);
+    // The host authority is named only once it has issued the official notice.
+    assert.doesNotMatch(html, /产业局/, suffix);
+  }
+  const overview = await htmlFor(base);
+  const tracks = overview.split('<article class="bjTrack"').slice(1);
+  for (const [i, suffix] of ['/design', '/simulation', '/control'].entries()) {
+    assert.ok(tracks[i].includes('href="' + base + suffix + '"'), 'problem ' + (i + 1) + ' links to its guide');
+  }
 });
 
 test('Shanghai competition has exactly four sections and direct shot links', async () => {

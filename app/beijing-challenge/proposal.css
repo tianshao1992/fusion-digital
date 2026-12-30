@@ -1,8 +1,11 @@
 .bjChallenge [id] { scroll-margin-top: 92px; }
 .bjChallenge :is(summary, a):focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 .bjChallenge .shNav a:hover { color: var(--accent); border-color: currentColor; }
+.bjChallenge .shNav .shInner { grid-template-columns: 1fr repeat(5, auto); gap: clamp(18px, 3vw, 58px); }
+.bjChallenge .shNav small { letter-spacing: .06em; }
 .bjPhoto img { width: 100%; aspect-ratio: 1.78; object-fit: cover; border-radius: 4px; }
 .bjChallenge .bjPhoto figcaption { color: #bed5ca; }
+.bjChallenge .shHosts dd span { color: #b7cabe; font-size: .88em; margin-right: 2px; }
 
 .bjIndex { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 30px; border-top: 2px solid var(--sage); }
 .bjIndex a { display: flex; gap: 14px; align-items: center; padding: 18px 1.8vw; font-size: clamp(16px,1.4vw,22px); font-weight: 650; }
@@ -13,6 +16,7 @@
 .bjTrack { display: grid; grid-template-columns: minmax(0,1.17fr) minmax(0,1fr); gap: 6%; border-top: var(--rule); padding-top: clamp(32px,4vw,65px); }
 .bjTrack + .bjTrack { margin-top: clamp(36px,4vw,65px); }
 .bjTrack h3 { font-size: clamp(26px,2.4vw,42px); margin-block: 10px; letter-spacing: -.03em; font-weight: 650; line-height: 1.25; }
+.bjOfficial { color: var(--muted); font-size: clamp(14px,1vw,16px); margin-bottom: 10px; }
 .bjQuestion { color: var(--sage); font-size: clamp(18px,1.45vw,23px); font-weight: 600; }
 .bjTrack ol, .bjEvidence, .bjRules p, .bjMachines dd, .bjStages li p { color: var(--muted); font-size: clamp(16px,1.13vw,19px); line-height: 1.75; }
 .bjTrack ol { margin-block: 20px; padding-left: 2.35em; list-style: decimal-leading-zero; }
@@ -26,10 +30,10 @@
 
 .bjVisual { align-self: start; }
 .bjVisual img { width: 100%; height: auto; border-radius: 4px; }
-#t2 .bjVisual img { aspect-ratio: 1.85; object-fit: cover; }
+#t3 .bjVisual img { aspect-ratio: 1.85; object-fit: cover; }
 .bjChallenge .bjVisual figcaption { line-height: 1.6; }
-.bjVisual h4 { margin: 30px 0 0; padding: 16px 0 8px; font-weight: 650; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--sage); }
-.bjVisual h4 small { font: 600 13px var(--mono); color: var(--accent); }
+.bjVisual h4, .bjBar { margin: 30px 0 0; padding: 16px 0 8px; font-weight: 650; display: flex; align-items: center; justify-content: space-between; border-top: 2px solid var(--sage); }
+.bjVisual h4 small, .bjBar small { font: 600 13px var(--mono); color: var(--accent); }
 .bjWeights div { display: grid; grid-template-columns: 36% 1fr; gap: 1em; align-items: center; padding-block: 9px; border-bottom: var(--rule); }
 .bjWeights dt { font-size: clamp(14px,1.06vw,17px); }
 .bjWeights dd { display: grid; grid-template-columns: 1fr 4ch; gap: 12px; align-items: center; font: 600 16px var(--mono); text-align: right; }
@@ -40,11 +44,14 @@
 .bjColumns { border-top: 2px solid var(--sage); }
 .bjColumns, .bjStages h3 { font-weight: 650; font-size: clamp(16px,1.15vw,19px); }
 .bjStages h3 span { color: var(--accent); font: 600 14px var(--mono); margin-right: 8px; }
+.bjStages h3 time { display: block; margin: 4px 0 0 30px; font: 600 13px var(--mono); color: var(--muted); }
 .bjStages ol { list-style: none; padding: 0; }
 .bjStages li b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .bjRules { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 6%; margin-top: 24px; }
 .bjRules summary { padding-block: 12px; cursor: pointer; font-weight: 650; color: var(--sage); }
 .bjRules summary:hover { color: var(--accent); }
+.bjRules details:has(.bjTable) { grid-column: 1 / -1; }
+.bjRules .bjScroll { margin: 12px 0 18px; }
 
 .bjDraft { border-left: 3px solid var(--accent); padding-left: 18px; }
 .bjMachines { border-top: 2px solid var(--sage); }
@@ -56,8 +63,68 @@
 .bjResults dd { color: var(--accent); font: 500 clamp(28px,2.8vw,44px)/1.25 var(--mono); }
 .bjResults dt { font-size: 14px; }
 .bjReview a { color: var(--accent); text-decoration: underline; text-underline-offset: 6px; }
+/* Problem guides: /design, /simulation and /control */
+.bjGuide.shSplit { align-items: start; }
+.bjGuide.shOpening { align-items: center; }
+.bjGuide.shOpening h1 { font-size: clamp(34px,3.9vw,64px); }
+.bjGuide.shOpening:lang(en) h1 { font-size: clamp(31px,3.4vw,56px); }
+.bjGuide h3 { font-size: clamp(20px,1.68vw,30px); line-height: 1.4; font-weight: 650; margin: 0 0 6px; }
+.bjGuide p + h3 { margin-top: 28px; }
+.bjGuide figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.bjGuide :is(.bjPair, .bjHead) > div > p, .bjMore > p { color: var(--muted); font-size: clamp(16px,1.2vw,20px); line-height: 1.85; margin-top: 14px; }
+.bjGuide .bjHead > div:first-child > p:not(.shKicker) { max-width: 34em; }
+.bjGuide .bjDraft { font-size: clamp(14px,1.02vw,17px); line-height: 1.7; margin-top: 22px; }
+.bjHead { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 7%; align-items: end; }
+.bjHead .bjBar { margin-top: 0; }
+.bjPair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(28px,5vw,90px); align-items: start; margin-top: clamp(30px,3.4vw,58px); }
+.bjGuide > .bjScroll, .bjGuide > div + div { margin-top: 26px; }
+.bjGuide.shSplit > div + div { margin-top: 0; }
+
+.bjScroll { overflow-x: auto; margin-top: 22px; }
+.bjTable { width: 100%; border-collapse: collapse; font-size: clamp(14px,1.05vw,17px); line-height: 1.6; }
+.bjTable caption { text-align: left; color: var(--accent); font-weight: 650; margin-bottom: 10px; }
+.bjTable tr { border-block: var(--rule); }
+.bjTable :is(th,td) { text-align: left; padding: 12px 10px; vertical-align: top; }
+.bjTable thead { background: var(--color-surface-muted); color: var(--muted); font-size: .9em; }
+.bjTable thead th { font-weight: 600; white-space: nowrap; }
+.bjTable tbody th { font-weight: 650; min-width: 7.6em; }
+@media (min-width: 901px) { .bjGuide > .bjScroll .bjTable tbody th { white-space: nowrap; } }
+.bjTable td { color: var(--muted); }
+.bjTable tbody [data-align=r] { text-align: right; color: var(--accent); font: 600 1em var(--mono); white-space: nowrap; }
+.bjTable thead [data-align=r] { text-align: right; }
+
+.bjChallenge .shEquation { container-type: inline-size; padding-block: 12px; margin-block: 20px; overflow-x: auto; }
+.bjChallenge .shEquation math { font-size: clamp(16px,4.6cqi,26px); padding: 6px 14px; }
+.bjChallenge .shEquation math + math { margin-top: 4px; }
+.bjChallenge var { font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif; font-style: italic; font-size: 1.1em; }
+.bjChallenge var sub { font-style: normal; font-size: .72em; }
+
+.bjChallenge .bjList { border-top: 2px solid var(--sage); }
+.bjList div { border-bottom: var(--rule); padding: 16px 0; }
+.bjList dt { color: var(--accent); font-weight: 650; font-size: clamp(17px,1.3vw,21px); margin-bottom: 6px; }
+.bjList dd, .bjOpen dd { margin: 0; color: var(--muted); font-size: clamp(16px,1.13vw,19px); line-height: 1.75; }
+.bjChallenge :is(.bjGates, .bjSteps) { list-style: none; padding: 0; margin: 24px 0; counter-reset: bj; border-top: 2px solid var(--sage); }
+.bjChallenge .bjSteps { margin: 0; }
+.bjGates li, .bjSteps li { counter-increment: bj; display: grid; grid-template-columns: 2.3em minmax(5.5em,.42fr) 1fr; gap: 12px; padding: 13px 0; border-bottom: var(--rule); color: var(--muted); font-size: clamp(15px,1.08vw,18px); line-height: 1.7; }
+.bjGates li::before, .bjSteps li::before { content: counter(bj, decimal-leading-zero); color: var(--accent); font: 600 14px/1.9 var(--mono); }
+.bjGates b, .bjSteps b { color: var(--ink); font-weight: 650; }
+.bjChallenge .bjOpen { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3.5%; border-top: 2px solid var(--sage); margin-top: 30px; padding-top: 20px; }
+.bjOpen dt { color: var(--accent); font-weight: 650; font-size: 19px; margin-bottom: 8px; }
+.bjRefs { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 22px; color: var(--accent); font-size: clamp(15px,1.05vw,17px); font-weight: 600; }
+.bjRefs a { border-bottom: 1px solid; padding-block: 4px; }
+.bjRefs a:hover { color: var(--sage); }
+.bjMore { border-block: var(--rule); margin-top: 26px; }
+.bjMore summary { cursor: pointer; padding-block: 15px; font-weight: 650; color: var(--sage); }
+.bjMore summary:hover { color: var(--accent); }
+.bjMore[open] { padding-bottom: 20px; }
+.sh26 .bjPulse figcaption { display: block; color: #c6ded1; line-height: 1.6; padding-bottom: 14px; }
+.bjDevice img { max-height: 560px; object-fit: contain; background: #fff; }
 @media (max-width: 900px) {
+  .bjChallenge .shNav .shInner { grid-template-columns: repeat(5, 1fr); gap: 0; }
   .bjTrack, .bjRules { grid-template-columns: 1fr; gap: 20px; }
+  .bjHead, .bjPair { grid-template-columns: 1fr; gap: 26px; }
+  .bjChallenge .bjOpen { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 5%; }
+  .bjGuide.shOpening h1 { font-size: clamp(30px,5.4vw,46px); }
   .bjVisual { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0 28px; }
   .bjVisual figure { grid-row: 1/3; }
   .bjVisual h4 { margin: 0; }
@@ -69,10 +136,20 @@
 }
 @media (max-width: 680px) {
   .bjIndex, .bjVisual { display: block; }
+  .bjChallenge .bjOpen { grid-template-columns: 1fr; }
+  .bjGates li, .bjSteps li { display: block; }
+  .bjGates li::before, .bjSteps li::before { margin-right: 10px; }
+  .bjGates li b, .bjSteps li b { display: inline-block; margin-right: 10px; }
+  .bjTable :is(th,td) { padding: 10px 6px; }
+  .bjTable thead th { white-space: normal; }
+  .bjStages h3 time { margin-left: 0; }
   .bjIndex a + a { border-left: 0; border-top: var(--rule); }
   .bjIndex a { padding-block: 12px; }
   .bjVisual h4 { margin-top: 22px; }
   .bjEvidence div { grid-template-columns: 1fr; gap: 4px; }
   .bjChallenge .bjResults { grid-template-columns: repeat(2,1fr); }
-  .bjChallenge:lang(en) .shNav a { font-size: 12px; }
+  .bjChallenge .shNav a { font-size: 12.5px; }
+  .bjChallenge .shNav small { font-size: 9.5px; letter-spacing: 0; }
+  .bjChallenge:lang(en) .shNav a { font-size: 11px; }
+  .bjChallenge:lang(en) .shNav small { font-size: 8.5px; }
 }
